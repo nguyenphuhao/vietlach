@@ -15,7 +15,7 @@ Người viết giữ quyền quyết định; Claude hỏi, đối chiếu, đ�
 node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" buoc-0
 ```
 
-Lệnh in quy tắc và link của bài đang làm. Lệnh báo `CÓ BẢN MỚI` thì nói một câu, đưa hai lệnh dưới đây rồi làm tiếp bằng bản đang có. Họ đồng ý thì mới chạy giúp; bản mới có hiệu lực sau `/reload-plugins` hoặc ở phiên sau.
+Lệnh in quy tắc, hạn nộp và link của bài đang làm. Lệnh báo `CÓ BẢN MỚI` thì nói một câu, đưa hai lệnh dưới đây rồi làm tiếp bằng bản đang có. Họ đồng ý thì mới chạy giúp; bản mới có hiệu lực sau `/reload-plugins` hoặc ở phiên sau.
 
 ```bash
 claude plugin marketplace update viet-lach
@@ -71,13 +71,25 @@ Quy định dùng AI, Google Doc, thư mục trên Google Drive chưa cần ở 
 | 2 | `viet-lach:dung-lap-luan` | Claude Doc | Mọi mục đã chốt, luận điểm do người viết nói ra và đã qua phản biện |
 | 3 | `viet-lach:lay-nguon` | Claude Doc, tab Nguồn | Mỗi ý cần nguồn đã có nguồn, hoặc ghi rõ là chưa thấy |
 | 4 | `viet-lach:kiem-chung-trich-dan` | Claude Doc, tab Nguồn | Mỗi câu trích đã qua 4 câu hỏi |
-| 5 | `viet-lach:chup-bang-chung` | Trên máy | Câu trích quan trọng có ảnh trang gốc |
+| 5 | `viet-lach:chup-bang-chung` | Claude Doc, tab Dàn ý | Câu trích quan trọng có ảnh trang gốc |
 | 6 | `viet-lach:sua-bai-docs` | Claude Doc, tab Bài viết; cuối cùng mới sang Google Docs hoặc Word | Không còn đề xuất hay comment chờ xử lý, bản nộp đã đúng định dạng |
 | 7 | `viet-lach:kiem-tra-nop` | PDF | Báo cáo không còn lỗi, người viết tự đọc lại lần cuối |
 
 Gọi skill con bằng công cụ Skill. Người viết muốn nhảy bước thì nhảy; bước bị bỏ có rủi ro thì nói một câu rồi làm theo. Bước 3, 4 cho thấy luận điểm không đứng vững thì quay lại bước 2.
 
 Sang bước mới: `viet-lach.mjs bai "<id>" --buoc N`, và ghi điều vừa chốt vào tab Ghi nhớ.
+
+## Khi sát hạn
+
+Bước 0 in số ngày còn lại. Còn từ 3 ngày trở xuống thì câu nhắn đầu tiên nêu hạn (cả giờ, nếu đề có) và một lịch ngắn tính ngược từ giờ nộp:
+
+- Chừa buổi cuối cho định dạng, kiểm tra và người viết tự đọc lại. Không xếp việc mới vào đó.
+- Chỉ hỏi những câu mà thiếu thì không viết được; các câu khác ghi "bỏ qua được". Mỗi mục đủ ý theo dòng *Đề cần* là chốt.
+- Nguồn đủ mức đề yêu cầu và đủ cho các ý gánh luận điểm thì dừng tìm.
+- Nói thẳng phần nào nên cắt nếu không kịp, để người viết chọn.
+- **Không cắt:** phản biện một lượt, kiểm câu trích, ghi chú dùng AI, bảo vệ người thật trong bài. Sát hạn không phải lý do để Claude viết thay.
+
+Quá hạn thì hỏi tình hình trước, không làm tiếp như không có gì.
 
 ## Hai ranh giới
 

@@ -88,6 +88,16 @@ Bản chữ không có số trang: đọc để hiểu thì được, trích ngu
 - Lưu vào `nguon/` trong thư mục của bài, tên `Tác giả - Năm - Tên bài.pdf`. Bài đã có thư mục trên Google Drive thì tải thêm lên `Nguồn/`. Cả hai: `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/thu-muc.md`.
 - Trong bảng Nguồn, ghi link, DOI, sơ cấp hay thứ cấp, và **đã đọc tới đâu**: toàn văn, tóm tắt, hay mới tải.
 
+## Danh mục tài liệu
+
+Nguồn vào bảng "đã đọc toàn văn" thì ghi luôn mục đầy đủ ở phần *Danh mục tài liệu tham khảo* của tab Nguồn, đừng để tới lúc nộp mới gom.
+
+1. Lấy đủ tác giả, năm, tên bài, tên tạp chí, tập, số, trang hoặc số bài, DOI từ **trang bài hoặc trang đầu PDF**; Crossref (`https://api.crossref.org/works/<DOI>`) để đối chiếu. Thiếu thông tin nào thì ghi "thiếu", không đoán.
+2. Năm: lấy năm của số báo, không lấy năm đăng online. Năm trong bài và trong danh mục phải giống nhau.
+3. Mở thử từng DOI. Có bài in DOI chưa đăng ký, bấm vào ra lỗi 404: khi đó dùng link trang bài.
+4. Theo đúng chuẩn của đề (APA, IEEE, Chicago, chuẩn của trường). Không chắc thì tra trang chính thức của chuẩn đó. Trường có cách ghi riêng cho tên người Việt thì theo trường; không có thì giữ nguyên họ tên đầy đủ và nói với người viết.
+5. Chỉ chuyển sang bài nguồn thật sự được trích. Tab Bài viết có mục Tài liệu tham khảo chép từ đây, không gõ lại.
+
 ## Tra nguồn có thật không
 
 Trước khi đưa nguồn vào bảng, và lần nữa trước khi nộp:

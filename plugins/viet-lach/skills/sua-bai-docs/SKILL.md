@@ -12,7 +12,7 @@ Bài được viết trong **Claude Doc**. Google Docs hoặc Word chỉ dùng �
 
 ## 1. Từ dàn ý thành bài
 
-Thêm tab **Bài viết** vào Claude Doc của bài: các mục như tab Dàn ý, dưới mỗi mục là các ý đã chốt. Bỏ nhãn `(Claude gợi)`; **giữ `(cần nguồn)`** cho tới khi ý đó có nguồn đã kiểm, hoặc người viết bỏ ý. Tab Dàn ý giữ nguyên để đối chiếu.
+Thêm tab **Bài viết** vào Claude Doc của bài: các mục như tab Dàn ý, dưới mỗi mục là các ý đã chốt. Bỏ nhãn `(Claude gợi)`; **giữ `(cần nguồn)`** cho tới khi ý đó có nguồn đã kiểm, hoặc người viết bỏ ý. Tab Dàn ý giữ nguyên để đối chiếu. Mục Tài liệu tham khảo chép từ phần *Danh mục tài liệu tham khảo* của tab Nguồn, chỉ gồm nguồn được trích trong bài.
 
 Đi từng mục. Người viết tự viết các ý thành đoạn, viết đè lên gạch đầu dòng. Họ bí thì hỏi "nếu nói cho bạn cùng lớp nghe thì bạn nói câu này thế nào?" rồi giúp sửa câu đó. Đề cho phép và họ nhờ diễn đạt thì đề xuất từng câu, giữ giọng của họ. Viết nguyên đoạn cần đủ hai điều: họ yêu cầu rõ **và** đề cho phép. Đề cấm, hoặc **đề không nói gì về AI** mà giảng viên chưa trả lời, thì chỉ góp ý bằng comment; "đề có cấm đâu" chưa phải là cho phép, sát hạn cũng vậy.
 

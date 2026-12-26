@@ -29,7 +29,9 @@ Dùng *Yêu cầu của đề* trong tab Ghi nhớ của Claude Doc. Số trang 
 - [ ] Trang bìa, font, cỡ chữ, giãn dòng, lề, đánh số trang
 - [ ] Mục lục khớp tiêu đề và số trang trong PDF
 - [ ] Không còn placeholder, chữ đỏ, comment chưa xử lý, nhãn `(cần nguồn)` `(Claude gợi)`, dòng *Đề cần* hay câu hỏi của Claude. Xoá nhãn `(cần nguồn)` mà không thêm nguồn thì vẫn là chưa đạt
+- [ ] Người thật trong bài không bị nhận ra qua tên, nơi ở, trường, nghề, ảnh, tên file, hay quan hệ với tên người viết trên bìa; hoặc họ đã đồng ý
 - [ ] Trích dẫn và danh mục khớp hai chiều
+- [ ] Mở từng link và DOI trong danh mục: đều ra đúng bài
 - [ ] Chạy lại `kiem-nguon` cho từng nguồn: không còn nguồn bị rút, lệch thông tin hoặc chưa rõ; nguồn "không thấy" đã được xác nhận bằng trang gốc
 - [ ] Chạy lại `kiem-trich` với `--bai` là **câu cuối cùng trong PDF**, vì bước 4 kiểm khi mới có dàn ý. Mọi câu gốc đã khớp nguyên văn hoặc ghi rõ là kiểm bằng mắt; cảnh báo còn lại đã được đọc và giải thích
 - [ ] Mọi câu trích đã qua `viet-lach:kiem-chung-trich-dan`, không còn "chưa kiểm" hay "không đạt"

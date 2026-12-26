@@ -43,6 +43,10 @@ async function buoc0() {
   else {
     console.log(JSON.stringify(all[0], null, 2));
     console.log(all[0].doc ? "Đọc tab Ghi nhớ rồi tab Dàn ý của Claude Doc trước khi làm tiếp." : "CHƯA CÓ CLAUDE DOC: tạo ngay.");
+    const con = daysLeft(all[0].han);
+    if (con === null) console.log("CHƯA CÓ HẠN NỘP: tìm trong đề, không có thì hỏi, rồi lưu bằng --han.");
+    else if (con < 0) console.log(`ĐÃ QUA HẠN NỘP ${-con} ngày (${all[0].han}): hỏi người viết bài đã nộp chưa hay được gia hạn.`);
+    else console.log(`HẠN NỘP: ${con === 0 ? "HÔM NAY" : `còn ${con} ngày`} (${all[0].han}).${con <= 3 ? " SÁT HẠN: làm theo mục \"Khi sát hạn\"." : ""}`);
     if (all[0].quyen === undefined) console.log("CHƯA XIN QUYỀN: hỏi một lần theo mục \"Xin quyền một lần\".");
     if (!all[0].nganh) console.log("CHƯA CÓ NGÀNH: xác nhận với người viết rồi lưu bằng --nganh.");
     const sources = path.join(folder(all[0].id), "nguon");
@@ -67,6 +71,13 @@ const makeFolders = (id) => ["de", "nguon", "bang-chung", "bai-nop"].forEach((d)
 const QUYEN = ["doc", "tai", "trinh-duyet", "agent", "drive"];
 
 const realDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+
+/** Số ngày từ hôm nay (giờ máy) tới hạn nộp; null khi chưa có hạn. */
+const daysLeft = (han) => {
+  if (!han || !realDate(han)) return null;
+  const now = new Date();
+  return Math.round((Date.parse(han) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+};
 
 function saveEssay() {
   const { values, positionals: [id] } = flags(["ten", "nganh", "doc", "google-doc", "drive", "sources", "han", "buoc", "quyen"]);

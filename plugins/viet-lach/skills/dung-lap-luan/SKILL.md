@@ -84,6 +84,7 @@ Mục có đủ ý theo dòng *Đề cần* thì:
 - [ ] *Luận điểm lúc này* là một câu, theo lời người viết, trả lời đúng câu hỏi của đề
 - [ ] Đã xét ít nhất hai cách giải thích khác, mỗi cách được giữ hay loại đều có lý do
 - [ ] Phản đối mạnh nhất đã có câu trả lời hoặc nằm ở phần hạn chế
+- [ ] Bài có người thật: đã chốt cách xưng hô, sự đồng ý và chi tiết phải đổi (quy tắc 15), ghi trong Ghi nhớ
 - [ ] Mỗi ý cần nguồn đều có nhãn `(cần nguồn)`
 - [ ] Tab Ghi nhớ có: luận điểm, phạm vi và giới hạn, điều gì sẽ khiến họ đổi luận điểm
 

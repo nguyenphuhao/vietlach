@@ -37,6 +37,16 @@ test("sổ link: thêm, sửa từng trường, bài vừa ghi thành bài đang
   assert.match(cli("buoc-0").stdout, /BÀI TỪ BẢN CŨ[^\n]*bai-cu/);
 });
 
+test("Bước 0 nói còn mấy ngày tới hạn nộp", () => {
+  const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, "0")).join("-"); };
+  const at = (n) => { assert.equal(cli("bai", "bai-han", "--ten", "Bài hạn", "--han", day(n)).status, 0); return cli("buoc-0").stdout; };
+  assert.match(at(0), /HẠN NỘP: HÔM NAY[^\n]*SÁT HẠN/);
+  assert.match(at(3), /còn 3 ngày[^\n]*SÁT HẠN/);
+  assert.doesNotMatch(at(4), /SÁT HẠN/);
+  assert.match(at(-2), /ĐÃ QUA HẠN NỘP 2 ngày/);
+  rmSync(path.join(tmp, "bai/bai-han.json"));
+});
+
 test("so-cau báo khi sửa làm đổi nghĩa, và không hứa là đúng", () => {
   assert.match(cli("so-cau", "--truoc", "Thiếu ngủ có thể làm giảm tập trung.", "--sau", "Thiếu ngủ làm giảm tập trung.").stdout, /Mất từ dè dặt/);
   assert.match(cli("so-cau", "--truoc", "đoạn thừa", "--sau", "").stdout, /Chưa phải là đúng/);
