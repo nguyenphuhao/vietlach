@@ -1,7 +1,7 @@
 ---
 name: lay-nguon
-description: Tìm và tải toàn văn bài báo, sách, báo cáo làm nguồn cho tiểu luận, ưu tiên nguồn sơ cấp, lưu lên thư mục Sources trên Google Drive và ghi thông tin nguồn. Dùng khi người viết nói "tìm nguồn", "tìm nghiên cứu về...", "tải bài này", "bài này có thật không", hoặc khi một luận cứ còn thiếu nguồn. Bước 3 của quy trình Viết Lách.
-allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
+description: Tìm và tải toàn văn bài báo, sách, báo cáo làm nguồn cho tiểu luận, ưu tiên nguồn sơ cấp, lưu lên thư mục Sources trên Google Drive và ghi vào bảng Nguồn của Claude Doc. Dùng khi người viết nói "tìm nguồn", "tìm nghiên cứu về...", "tải bài này", "bài này có thật không", hoặc khi một luận cứ còn thiếu nguồn. Bước 3 của quy trình Viết Lách.
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
 # Lấy nguồn
@@ -12,7 +12,7 @@ Một nguồn chỉ được ghi vào danh sách khi đã mở được trang c�
 
 ## Tìm
 
-- **Đi từng ý một** trong dàn bài, theo thứ tự trong bài, chỉ những ý `cần nguồn` (Bước 0 in danh sách). Với mỗi ý: chuyển sang `dang_tim`, tìm, ghi nguồn, gắn vào ý, rồi mới sang ý kế. Cách làm: `${CLAUDE_PLUGIN_ROOT}/skills/dong-bo-web/references/dan-bai.md`, giai đoạn 3. Người viết theo dõi được trên website, và phiên có đứt giữa chừng cũng không mất phần đã tìm.
+- **Đi từng ý một** trong tab Dàn ý, theo thứ tự trong bài, chỉ những ý có nhãn `(cần nguồn)`. Với mỗi ý: tìm, tra có thật, thêm một dòng vào bảng ở tab Nguồn, đổi nhãn thành `(Tác giả, năm)`, rồi mới sang ý kế. Người viết thấy bài đầy dần, và phiên có đứt giữa chừng cũng không mất phần đã tìm.
 - Một nguồn dùng được cho nhiều ý thì gắn cho từng ý, sau khi xem nó có thật sự ủng hộ ý đó không.
 - Chưa có dàn ý được duyệt thì chỉ tìm nhanh vài bài để định hướng, rồi quay về `viet-lach:dung-lap-luan`.
 - Nguồn sơ cấp trước. Bài tổng quan dùng để lần ra bài gốc, rồi đọc bài gốc.
@@ -44,15 +44,15 @@ File quá lớn để tải lên: `qpdf --compress-streams=y --object-streams=ge
 ## Lưu
 
 - Tên file: `Tác giả - Năm - Tên bài.pdf`.
-- Tải lên thư mục Sources (ID trong thông tin bài) bằng công cụ `create_file` của Google Drive: `parentId` là thư mục Sources, `disableConversionToGoogleType: true` để giữ nguyên PDF. Công cụ nhận tham chiếu file thì truyền `base64Content` dạng `sha256:<hex>:<đường dẫn tuyệt đối>`; không thì theo đúng mô tả của công cụ trong phiên.
-- Ghi vào `sources` bằng `viet-lach:dong-bo-web`. `fullTextRead` chỉ là `true` khi đã đọc toàn văn, không phải khi mới tải hay mới đọc tóm tắt.
+- Tải lên thư mục Sources (ID trong sổ link của bài; chưa có thì hỏi rồi lưu bằng `viet-lach.mjs bai "<id>" --sources "<ID>"`) bằng công cụ `create_file` của Google Drive: `parentId` là thư mục Sources, `disableConversionToGoogleType: true` để giữ nguyên PDF. Công cụ nhận tham chiếu file thì truyền `base64Content` dạng `sha256:<hex>:<đường dẫn tuyệt đối>`; không thì theo đúng mô tả của công cụ trong phiên.
+- Trong bảng Nguồn, ghi link, DOI, sơ cấp hay thứ cấp, và **đã đọc tới đâu**: toàn văn, tóm tắt, hay mới tải.
 
 ## Tra nguồn có thật không
 
-Sau khi ghi nguồn, và lần nữa trước khi nộp:
+Trước khi đưa nguồn vào bảng, và lần nữa trước khi nộp:
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-nguon "<id bài>"
+node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-nguon --tac-gia "Bowlby, J." --nam 1969 --ten "Attachment and loss" --doi ""
 ```
 
 Lệnh tra OpenAlex, Crossref, DataCite. Nó gửi đi DOI, tên bài, tác giả, năm, không gửi nội dung bài của người viết.
