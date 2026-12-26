@@ -7,7 +7,7 @@ Có **trước khi brainstorm**, để đề, nguồn và bản nộp có chỗ 
 `viet-lach.mjs bai "<id>" --ten "<tên bài>"` tự tạo, và in ra đường dẫn:
 
 ```
-~/viet-lach/bai/<id>/
+~/viet-lach/bai/<id>/      (máy đặt VIET_LACH_HOME thì ở đó; theo đường dẫn lệnh in ra)
   de/        đề, hướng dẫn trình bày, bài mẫu, slide
   nguon/     PDF nguồn: Tác giả - Năm - Tên bài.pdf
   bang-chung/ ảnh trang nguồn đã tô màu

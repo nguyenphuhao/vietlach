@@ -14,7 +14,7 @@ const cli = (...args) => spawnSync(process.execPath, [path.join(plugin, "scripts
 const doc = "https://claude.ai/artifact/abc";
 
 test("sổ link: thêm, sửa từng trường, bài vừa ghi thành bài đang làm", () => {
-  assert.match(cli("buoc-0").stdout, /# Quy tắc[^]*CHƯA CÓ BÀI NÀO/);
+  assert.match(cli("buoc-0").stdout, /# Quy tắc[^]*CHƯA CÓ BÀI NÀO[^]*CHƯA CÀI Pillow/);
   assert.equal(cli("bai", "bai-mot", "--ten", "Bài một", "--han", "2027-01-02").status, 0);
   assert.match(cli("buoc-0").stdout, /CHƯA CÓ CLAUDE DOC[^]*CHƯA CÓ NGÀNH/);
   assert.equal(JSON.parse(cli("bai", "bai-hai", "--ten", "Bài hai", "--nganh", "Luật").stdout.split("\nThư mục")[0]).nganh, "Luật");

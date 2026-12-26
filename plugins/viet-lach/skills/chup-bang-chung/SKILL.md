@@ -24,7 +24,7 @@ PDF tự đổi có thể ngắt trang khác bản gốc: **không dùng số tr
 
 ## Tạo ảnh
 
-Ảnh lưu vào `~/viet-lach/bai/<id bài>/bang-chung/`.
+Ảnh lưu vào `bang-chung/` trong thư mục của bài. `<thư mục bài>` là đường dẫn Bước 0 in ra ở dòng "Thư mục".
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" bang-chung \
@@ -32,7 +32,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" bang-chung \
   --vang "cụm từ được trích, chép đúng từ trang" \
   --xanh "cụm từ cần lưu ý" \
   --chu-thich "Tác giả (năm)" \
-  --ra "$HOME/viet-lach/bai/<id bài>/bang-chung/tac-gia-2020-tr215.png"
+  --ra "<thư mục bài>/bang-chung/tac-gia-2020-tr215.png"
 ```
 
 - `--vang` và `--xanh` lặp lại được. Mặc định cắt quanh chỗ tô; `--ca-trang` để giữ cả trang.

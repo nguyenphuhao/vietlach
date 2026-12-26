@@ -1,6 +1,6 @@
 {
   "name": "viet-lach",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Quy trình 7 bước làm tiểu luận trong Claude Doc: brainstorm từng phần, kiểm nguồn và trích dẫn, viết, rồi định dạng để nộp",
   "author": {
     "name": "nguyenphuhao"

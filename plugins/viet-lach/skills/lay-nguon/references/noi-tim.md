@@ -1,8 +1,8 @@
 # Danh sách nơi tìm nguồn, theo ngành
 
-Đọc phần **Dùng chung** và đúng một ngành của bài (`nganh` trong sổ link). Có file `~/viet-lach/noi-tim.md` thì đọc thêm: đó là nơi riêng của người viết, ưu tiên trước danh sách này.
+Đọc phần **Dùng chung** và ngành của bài (`nganh` trong sổ link); bài nằm giữa hai ngành thì đọc cả hai. Bước 0 in ra "Nơi tìm nguồn riêng" thì đọc thêm file đó: đó là nơi riêng của người viết, ưu tiên trước danh sách này.
 
-Tìm được một nơi mới dùng tốt, hoặc thấy một nơi đã hỏng: ghi một dòng vào `~/viet-lach/noi-tim.md` (ngành, tên, link tìm, dùng cho gì, ngày thử), để lần sau khỏi dò lại.
+Tìm được một nơi mới dùng tốt, hoặc thấy một nơi đã hỏng: ghi một dòng vào `noi-tim.md` trong thư mục dữ liệu (mặc định `~/viet-lach/`, hoặc `VIET_LACH_HOME`) (ngành, tên, link tìm, dùng cho gì, ngày thử), để lần sau khỏi dò lại.
 
 Cột *Mở bằng*: **lệnh** là `curl` chạy được, **trình duyệt** là phải mở trong trình duyệt của phiên. `<từ khoá>` phải mã hoá URL. Trạng thái thử ngày 26/12/2026; nơi ghi *chưa thử* thì thử một lượt trước khi tin.
 
@@ -90,4 +90,4 @@ PubMed nhận `[tiab]`, `[ti]`, dấu `*`, và `free full text[sb]`. Europe PMC 
 
 ## Ngành chưa có ở đây
 
-Dùng phần Dùng chung, rồi hỏi người viết hai điều: thầy cô hay dẫn tạp chí nào, và danh mục cuối giáo trình có những tên nào. Ghi lại vào `~/viet-lach/noi-tim.md`.
+Dùng phần Dùng chung, rồi hỏi người viết hai điều: thầy cô hay dẫn tạp chí nào, và danh mục cuối giáo trình có những tên nào. Ghi lại vào file `noi-tim.md` đó.

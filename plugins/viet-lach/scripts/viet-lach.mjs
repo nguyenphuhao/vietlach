@@ -52,8 +52,11 @@ async function buoc0() {
     const sources = path.join(folder(all[0].id), "nguon");
     const pdfs = existsSync(sources) ? readdirSync(sources).filter((f) => /\.pdf$/i.test(f)) : [];
     console.log(`Thư mục: ${folder(all[0].id)}. PDF nguồn: ${pdfs.join("; ") || "chưa có"}`);
+    const own = path.join(home, "noi-tim.md");
+    if (existsSync(own)) console.log(`Nơi tìm nguồn riêng của người viết: ${own}`);
     if (all.length > 1) console.log(`Bài khác: ${all.slice(1).map((e) => e.id).join(", ")}`);
   }
+  if (!existsSync(python)) console.log("CHƯA CÀI Pillow (để chụp ảnh bằng chứng ở bước 5): xin cài một lần cùng lúc xin quyền, lệnh cai-dat.");
   for (const f of brokenEssays()) console.log(`FILE HỎNG, không đọc được link: ${f}. Hỏi người viết link Doc rồi sửa file này, đừng tạo bài mới.`);
   const newer = await banMoi();
   if (newer) console.log(`CÓ BẢN MỚI ${newer} của plugin.`);
