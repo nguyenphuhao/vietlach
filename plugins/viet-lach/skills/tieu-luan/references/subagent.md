@@ -1,6 +1,6 @@
 # Chia việc cho subagent
 
-Chỉ cho bước 3 (lấy nguồn), bước 4 (kiểm chứng trích dẫn) và lượt đọc phản biện ở bước 7. **Brainstorm và viết bài luôn làm trong phiên chính**: hai việc đó cần mạch trò chuyện và giọng của người viết, agent con không có.
+Chỉ cho bước 3 (lấy nguồn), bước 4 (kiểm chứng trích dẫn) và lượt đọc độc lập ở bước 7 (một agent, bài nào cũng mời). **Brainstorm và viết bài luôn làm trong phiên chính**: hai việc đó cần mạch trò chuyện và giọng của người viết, agent con không có.
 
 ## Khi nào
 

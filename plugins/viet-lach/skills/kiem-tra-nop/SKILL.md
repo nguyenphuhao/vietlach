@@ -40,7 +40,7 @@ Dùng *Yêu cầu của đề* trong tab Ghi nhớ của Claude Doc. Số trang 
 
 Xem PDF bằng mắt (dựng ảnh từng trang bằng `pdftoppm`) để thấy bảng vỡ, tiêu đề rơi cuối trang.
 
-Bài dài hoặc điểm cao thì giao cho một subagent đọc PDF như một giảng viên khó tính, chỉ đưa đề và bài, không đưa quá trình làm: 5 chỗ yếu nhất, mỗi chỗ kèm câu trong bài. Cách giao: `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/subagent.md`. Người viết quyết định sửa chỗ nào.
+**Một lượt đọc độc lập.** Phiên đã cùng viết và sửa bài thì dễ bỏ sót lỗi của chính mình. Bài nào cũng mời lượt này: giao cho một subagent đọc PDF như một giảng viên khó tính, chỉ đưa đề và bài, không đưa quá trình làm, và nhận về 5 chỗ yếu nhất, mỗi chỗ kèm câu trong bài. Nói trước là tốn thêm hạn mức. Đã có quyền `agent` thì làm luôn; chưa có thì hỏi riêng cho lượt này. Bài có người thật thì chỉ đưa bản đã ẩn danh. Lượt này xét lập luận, không thay việc đối chiếu nguồn. Không làm thì báo cáo ghi "chưa có ai đọc độc lập" ở *Chưa kiểm được*. Cách giao: `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/subagent.md`. Người viết quyết định sửa chỗ nào.
 
 ## 3. Ghi chú sử dụng AI
 
