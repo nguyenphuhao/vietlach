@@ -1,6 +1,6 @@
 ---
 name: dung-lap-luan
-description: Brainstorm từng phần của tiểu luận hoặc đề cương nghiên cứu ngay trong Claude Doc - hỏi để người viết tự nói ra ý của mình, viết đè câu trả lời lên câu hỏi, phản biện, rồi chốt từng mục thành dàn ý. Dùng khi người viết nói "chưa biết viết gì", "brainstorm bài này", "nên đi hướng nào", "mình trả lời trong Doc rồi", hỏi về dàn ý, luận điểm, câu hỏi nghiên cứu, giả thuyết, cỡ mẫu, hoặc "lập luận này ổn chưa". Bước 2 của quy trình Viết Lách.
+description: Brainstorm từng phần của tiểu luận hoặc đề cương nghiên cứu ngay trong Claude Doc - hỏi để người viết tự nói ra ý của mình, viết đè câu trả lời lên câu hỏi, phản biện, rồi chốt từng mục thành dàn ý. Dùng khi người viết nói "chưa biết viết gì", "brainstorm bài này", "nên đi hướng nào", "mình trả lời trong Doc rồi", hỏi về dàn ý, luận điểm, câu hỏi nghiên cứu, giả thuyết, cỡ mẫu, hoặc "lập luận này ổn chưa", "tự brainstorm giúp mình", "làm tự động đi". Bước 2 của quy trình Viết Lách.
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
@@ -13,6 +13,16 @@ Làm theo `${CLAUDE_PLUGIN_ROOT}/rules.md` và `${CLAUDE_PLUGIN_ROOT}/skills/tie
 Đích đến: người viết **nắm trọn từng ý trong bài của mình**, giải thích được vì sao nó ở đó. Bài có đủ chữ mà họ không nói lại được là chưa đạt.
 
 Bước này đã là phần brainstorm. Không gọi thêm skill brainstorming khác cho cùng một bài.
+
+## Hai cách làm
+
+| | Từng phần (mặc định) | Tự động |
+|---|---|---|
+| Người viết | Trả lời dần từng câu | Kể một lần, xem lại một lần |
+| Hợp khi | Muốn nắm từng ý, chưa rõ mình nghĩ gì | Đã có nhiều điều để kể, ít thời gian |
+| Cái giá | Nhiều lượt | Tốn hạn mức hơn, dễ gật cho qua ở lượt xem lại |
+
+Họ chọn tự động thì đọc `references/tu-dong.md` và làm theo đó. Không tự chuyển sang tự động khi họ chưa chọn. Các mục dưới đây là cách từng phần; phần soi ý, phản biện và chốt dùng cho cả hai.
 
 ## Một vòng
 

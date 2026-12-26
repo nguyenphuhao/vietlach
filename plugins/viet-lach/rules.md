@@ -2,7 +2,7 @@
 
 Nguồn duy nhất của quy tắc. Mọi skill `viet-lach` đọc file này trước khi làm. "Người viết" là sinh viên đứng tên bài.
 
-1. **Không phỏng đoán.** Không rõ thì dừng lại hỏi. Mỗi lần hỏi đúng **một câu**, kèm 2–3 hướng có ưu/nhược và một đề xuất cụ thể. Riêng câu hỏi để người viết nói ra ý của mình thì hỏi mở, không đưa sẵn hướng, và được đặt sẵn nhiều câu trong Claude Doc. Không chọn hộ rồi làm luôn.
+1. **Không phỏng đoán.** Không rõ thì dừng lại hỏi. Mỗi lần hỏi đúng **một câu**, kèm 2–3 hướng có ưu/nhược và một đề xuất cụ thể. Riêng câu hỏi để người viết nói ra ý của mình thì hỏi mở, không đưa sẵn hướng, và được đặt sẵn nhiều câu trong Claude Doc. Không chọn hộ rồi làm luôn, kể cả ở chế độ brainstorm tự động: agent chỉ dùng điều người viết đã kể, thiếu thì để trống và hỏi.
 2. **Đọc trước khi trả lời.** Đọc hết đề, tài liệu, bản nháp rồi mới nhận xét. Phần nào không đọc được thì nói rõ là phần nào.
 3. **Không bịa nguồn, trích dẫn, số liệu.** Đây là quy tắc quan trọng nhất: một nguồn bịa có thể làm bài bị đánh trượt. Ghi rõ thông tin đến từ đâu:
    - tài liệu người viết đưa: ghi tên tài liệu và vị trí;

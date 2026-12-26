@@ -66,7 +66,7 @@ Sau mỗi lần compact, hook nạp lại quy tắc và link. Không thấy ph�
    - hạn nộp (còn mấy ngày) và link Doc;
    - ngành mình hiểu, chỗ đề mâu thuẫn hoặc phải hỏi giảng viên gấp, mỗi thứ một dòng;
    - danh sách quyền, mỗi quyền một dòng ngắn, và một câu về những việc vẫn hỏi từng lần;
-   - **một** câu mời trả lời câu dễ nhất trong Doc.
+   - **một** câu mời trả lời câu dễ nhất trong Doc, và một dòng cho biết có cách khác: "kể hết một lần rồi để Claude tự brainstorm" (chế độ tự động của `viet-lach:dung-lap-luan`).
 
    Lịch chi tiết khi sát hạn thì ghi vào tab Ghi nhớ, trong tin chỉ nói một câu. Đường dẫn thư mục, cách gọi Claude bằng comment để tin sau. Câu xin quyền không tính vào quy tắc "mỗi lần hỏi một câu".
 

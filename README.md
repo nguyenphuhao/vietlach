@@ -52,6 +52,8 @@ Doc của bài có bốn tab:
 
 Trả lời ngay dưới câu hỏi, comment vào một câu, hoặc nhắn trong chat đều được. Muốn comment tự gọi Claude thì dán link Doc vào chat một lần; không thì trả lời xong nhắn "xem Doc".
 
+**Brainstorm tự động:** đã có nhiều điều để kể mà ít thời gian thì kể hết một lần rồi nhắn "làm tự động đi". Ba agent hỏi, trả lời, phản biện nhau, chỉ dùng điều bạn đã kể; chỗ thiếu để trống và hỏi lại bạn. Bạn xem lại dàn ý rồi mới chốt. Cách này tốn hạn mức hơn.
+
 | Bước | Skill | Việc |
 |---|---|---|
 | 1 | `doc-de` | Đọc đề, tạo Doc có khung và câu hỏi |
@@ -69,7 +71,7 @@ Trả lời ngay dưới câu hỏi, comment vào một câu, hoặc nhắn tron
 | `kiem-nguon` | Nguồn có trong OpenAlex, Crossref, DataCite không, thông tin có khớp không, bài có bị rút không |
 | `kiem-trich` | Câu gốc có đúng nguyên văn trong PDF không, kể cả dấu âm, `<` `>` và phần bị lược; câu trong bài có lệch số, chiều, nhân quả so với câu gốc không |
 | `kiem-tra-nop` | Bản PDF còn nhãn hay chỗ trống không, trích dẫn có khớp tên và năm với danh mục không |
-| `so-cau` | Sửa câu có đổi số, mất trích dẫn, mất từ dè dặt, đảo ý không |
+| `so-cau` | Sửa câu có đổi số, mất trích dẫn, mất từ dè dặt, đảo ý, nói mạnh hay nhẹ hơn không |
 
 Ba phép sau so chữ, không hiểu nghĩa: chúng chỉ ra chỗ cần đọc lại, không thay được việc đọc. `kiem-nguon` gửi tác giả, năm, tên bài, DOI tới ba dịch vụ trên, không gửi nội dung bài.
 

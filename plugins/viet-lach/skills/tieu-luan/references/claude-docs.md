@@ -64,7 +64,7 @@ Doc đi từ câu hỏi thành ý, từ ý thành dàn ý. Sau **mỗi** lượt
 
 Được viết đè: câu hỏi và dòng do Claude viết. **Chữ của người viết là bản đúng**: muốn gọn lại, gộp hay đổi thì để ở chế độ đề xuất (suggestion). Họ vừa sửa một chi tiết thì soát lại câu hỏi và ý nào đang dựa vào chi tiết cũ, và nói ra.
 
-Nhãn ở cuối ý, trong ngoặc: `(Claude gợi)` cho ý Claude đưa ra mà họ đồng ý, `(cần nguồn)` cho khái niệm, lý thuyết hay nhận định chung, `(Tác giả, năm)` khi đã có nguồn. Một ý mang được cả hai nhãn đầu. Gắn `(Claude gợi)` thì ghi ngay ý đó vào *Claude đã góp gì*; dòng ghi này ở lại kể cả khi nhãn đã bỏ. Họ viết lại ý Claude gợi thì bỏ nhãn đó; ý có nguồn mà nghĩa đổi thì về lại `(cần nguồn)`. Nhãn là chữ của Claude: gắn sai (điều người viết tận mắt thấy thì không cần nguồn) thì gỡ và nói lại.
+Nhãn ở cuối ý, trong ngoặc: `(Claude gợi)` cho ý Claude đưa ra mà họ đồng ý, `(cần nguồn)` cho khái niệm, lý thuyết hay nhận định chung, `(Tác giả, năm)` khi đã có nguồn. Một ý mang được cả hai nhãn đầu. Chế độ tự động có thêm `(từ hồ sơ)` và `(cần bạn kể)`; người viết đã xem và giữ ý thì bỏ `(từ hồ sơ)`. Gắn `(Claude gợi)` thì ghi ngay ý đó vào *Claude đã góp gì*; dòng ghi này ở lại kể cả khi nhãn đã bỏ. Họ viết lại ý Claude gợi thì bỏ nhãn đó; ý có nguồn mà nghĩa đổi thì về lại `(cần nguồn)`. Nhãn là chữ của Claude: gắn sai (điều người viết tận mắt thấy thì không cần nguồn) thì gỡ và nói lại.
 
 Mục đã đủ: hỏi họ chốt chưa. Chốt rồi thì thêm "đã chốt" vào dòng *Đề cần* và ghi vào Ghi nhớ.
 

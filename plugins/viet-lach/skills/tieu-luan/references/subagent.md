@@ -1,6 +1,6 @@
 # Chia việc cho subagent
 
-Chỉ cho bước 3 (lấy nguồn), bước 4 (kiểm chứng trích dẫn) và lượt đọc độc lập ở bước 7 (một agent, bài nào cũng mời). **Brainstorm và viết bài luôn làm trong phiên chính**: hai việc đó cần mạch trò chuyện và giọng của người viết, agent con không có.
+Chỉ cho bước 3 (lấy nguồn), bước 4 (kiểm chứng trích dẫn) và lượt đọc độc lập ở bước 7 (một agent, bài nào cũng mời). **Viết bài luôn làm trong phiên chính**, brainstorm cũng vậy, vì cần mạch trò chuyện và giọng của người viết. Ngoại lệ duy nhất: người viết chọn brainstorm tự động, khi đó theo `${CLAUDE_PLUGIN_ROOT}/skills/dung-lap-luan/references/tu-dong.md` thay cho file này.
 
 ## Khi nào
 
