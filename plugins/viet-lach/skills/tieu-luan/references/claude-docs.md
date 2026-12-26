@@ -76,6 +76,7 @@ Mục đã đủ: hỏi họ chốt chưa. Chốt rồi thì thêm "đã chốt"
   - Chốt rồi: ghi một dòng vào *Đã chốt*, rồi mới nêu câu kế. Không hỏi lại ý đã chốt, trừ khi nguồn hoặc chi tiết mới làm nó lung lay.
   - Họ chuyển sang ý khác mà chưa trả lời: đi theo họ, ghi ý đang dở vào *Đang chờ quyết*, và nhắc lại khi chốt mục.
   - Nhiều luồng cùng lúc: hỏi trong từng luồng; trong chat chỉ nhắc một luồng quan trọng nhất.
+  - Người viết **tự đóng luồng** thì coi là đã chốt ý theo câu cuối đã thống nhất trong luồng: ghi *Đã chốt*, không hỏi lại. Đóng khi Claude còn đang hỏi dở thì chưa phải chốt, hỏi lại trong chat.
   - Chỉ hỏi khi ý có đổi. Comment hỏi thông tin ("ý này là lý thuyết gì") thì trả lời, không hỏi chốt.
 - Claude hỏi về **một câu cụ thể** đã có trong Doc thì đặt comment ở câu đó. Câu để lấy ý mới thì viết thẳng vào mục như trên.
 - **Comment tự gọi được phiên** chỉ khi người viết tự dán link Doc vào tin nhắn rồi Claude bật theo dõi (công cụ `watch` của Claude Artifacts). Mời họ làm việc này một lần, ở tin sau tin đầu. Không bật được thì nói rõ: trả lời xong nhắn "xem Doc". Không thăm dò định kỳ khi họ chưa nhờ.
