@@ -12,7 +12,7 @@ Bài được viết trong **Claude Doc**. Google Docs hoặc Word chỉ dùng �
 
 ## 1. Từ dàn ý thành bài
 
-Thêm tab **Bài viết** vào Claude Doc của bài: các mục như tab Dàn ý, dưới mỗi mục là các ý đã chốt. **Giữ `(Claude gợi)`** cho tới khi người viết viết lại ý đó bằng lời của mình; câu do Claude viết sẵn, kể cả từ phiên khác, thì không chép sang. **Giữ `(cần nguồn)`** cho tới khi ý đó có nguồn đã kiểm, hoặc người viết bỏ ý. Tab Dàn ý giữ nguyên để đối chiếu. Mục Tài liệu tham khảo chép từ phần *Danh mục tài liệu tham khảo* của tab Nguồn, chỉ gồm nguồn được trích trong bài. Đề đòi ghi chú sử dụng AI thì tạo sẵn mục đó ở cuối tab, chép các dòng trong *Claude đã góp gì*, để người viết viết lại thành câu của mình; cập nhật khi có việc mới.
+Thêm tab **Bài viết** vào Claude Doc của bài: các mục như tab Dàn ý, dưới mỗi mục là **đủ mọi** ý đã chốt, không ghi "xem tab Dàn ý" thay cho ý; chép xong đếm lại hai bên. **Giữ `(Claude gợi)`** cho tới khi người viết viết lại ý đó bằng lời của mình; câu do Claude viết sẵn, kể cả từ phiên khác, thì không chép sang. **Giữ `(cần nguồn)`** cho tới khi ý đó có nguồn đã kiểm, hoặc người viết bỏ ý. Tab Dàn ý giữ nguyên để đối chiếu. Mục Tài liệu tham khảo chép từ phần *Danh mục tài liệu tham khảo* của tab Nguồn, chỉ gồm nguồn được trích trong bài. Đề đòi ghi chú sử dụng AI thì tạo sẵn mục đó ở cuối tab, chép các dòng trong *Claude đã góp gì*, để người viết viết lại thành câu của mình; cập nhật khi có việc mới.
 
 Đi từng mục. Người viết tự viết các ý thành đoạn, viết đè lên gạch đầu dòng. Họ bí thì hỏi "nếu nói cho bạn cùng lớp nghe thì bạn nói câu này thế nào?" rồi giúp sửa câu đó. Đề cho phép và họ nhờ diễn đạt thì đề xuất từng câu, giữ giọng của họ. Viết nguyên đoạn cần đủ hai điều: họ yêu cầu rõ **và** đề cho phép. Đề cấm, hoặc **đề không nói gì về AI** mà giảng viên chưa trả lời, thì **mọi việc sửa chữ trong tab Bài viết chỉ góp ý bằng comment**: nói câu đó vướng gì, không viết sẵn câu thay, không dùng chế độ đề xuất ở mục 2; "đề có cấm đâu" chưa phải là cho phép, sát hạn cũng vậy.
 
@@ -24,7 +24,11 @@ Họ muốn viết trước khi dàn ý xong (thường vì sát hạn): mở ta
 
 ## 2. Đề xuất
 
-Đầu mỗi lượt, đọc phần vừa đổi trước. Rồi với mỗi chỗ cần sửa:
+Đầu mỗi lượt, đọc phần vừa đổi trước.
+
+**Đủ ý rồi mới sửa câu.** Người viết viết xong mục nào thì so với tab Dàn ý của mục đó: liệt kê ý đã chốt mà bài chưa có, hỏi họ thêm hay bỏ. Bỏ thì ghi vào Ghi nhớ. Không tự viết thêm ý thiếu vào bài. Tiện thể nói mục đó dài bao nhiêu so với độ dài đề cần.
+
+Rồi với mỗi chỗ cần sửa:
 
 1. So nghĩa trước khi ghi:
 
