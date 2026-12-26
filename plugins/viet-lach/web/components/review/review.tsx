@@ -20,8 +20,8 @@ const RAIL: { id: Panel | null; label: string; icon: IconName }[] = [
 ];
 const GAP = 12;
 
-export function Review({ essay, doc, changes, evidence, sources, questions, due, sync }: {
-  essay: Essay; doc: DocCopy | null; changes: Change[]; evidence: Evidence[]; sources: Source[]; questions: Question[]; due: string; sync: string;
+export function Review({ essay, doc, argument, changes, evidence, sources, questions, due, sync }: {
+  essay: Essay; doc: DocCopy | null; argument: string; changes: Change[]; evidence: Evidence[]; sources: Source[]; questions: Question[]; due: string; sync: string;
 }) {
   const router = useRouter();
   const [panel, setPanel] = useState<Panel | null>(null);
@@ -193,7 +193,7 @@ export function Review({ essay, doc, changes, evidence, sources, questions, due,
             </div>
             {panel ? (
               <div className="min-w-0 min-[940px]:sticky min-[940px]:top-20 min-[940px]:max-h-[calc(100vh-6rem)] min-[940px]:w-[26rem] min-[940px]:shrink-0 min-[940px]:overflow-y-auto min-[940px]:max-[1100px]:w-[20rem]">
-                <SidePanel panel={panel} essay={essay} changes={changes} current={current} evidence={evidence} sources={sources} questions={questions} busy={busy} onClose={() => setPanel(null)} onDecide={decide} />
+                <SidePanel panel={panel} essay={essay} argument={argument} changes={changes} current={current} evidence={evidence} sources={sources} questions={questions} busy={busy} onClose={() => setPanel(null)} onDecide={decide} />
               </div>
             ) : (
               <div aria-label="Đề xuất của Claude" role="region" className="flex min-w-0 flex-col gap-3 min-[940px]:relative min-[940px]:w-75 min-[940px]:shrink-0">

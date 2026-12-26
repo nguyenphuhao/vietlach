@@ -11,8 +11,9 @@ Một nguồn chỉ được ghi vào danh sách khi đã mở được trang c�
 
 ## Tìm
 
+- Bám theo bản lập luận, nhất là các dòng `[THIẾU NGUỒN]`. Chưa có bản đã chốt thì chỉ tìm nhanh vài bài để định hướng, rồi quay về `viet-lach:dung-lap-luan`.
 - Nguồn sơ cấp trước. Bài tổng quan dùng để lần ra bài gốc, rồi đọc bài gốc.
-- Tìm cả nghiên cứu cho kết quả ngược, và nghiên cứu trên mẫu gần với đề tài (cùng nước, cùng lứa tuổi).
+- Tìm cả nghiên cứu cho kết quả ngược (nguồn làm lung lay luận cứ thì báo người viết và quay lại bước 2, không giấu), và nghiên cứu trên mẫu gần với đề tài (cùng nước, cùng lứa tuổi).
 - Báo người viết danh sách ngắn kèm link và một dòng "vì sao hợp", để họ chọn trước khi tải nhiều.
 
 ## Tải toàn văn

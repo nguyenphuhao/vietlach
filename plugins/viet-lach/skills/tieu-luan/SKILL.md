@@ -39,7 +39,7 @@ Tạo bài theo mẫu trong `viet-lach:dong-bo-web`, rồi đồng bộ Google D
 | Bước | Skill | Xong khi |
 |---|---|---|
 | 1 | `viet-lach:doc-de` | Có danh sách yêu cầu, hạn nộp, quy định trình bày, câu cần hỏi giảng viên |
-| 2 | `viet-lach:dung-lap-luan` | Người viết đã chọn hướng và chốt cây lập luận |
+| 2 | `viet-lach:dung-lap-luan` | Người viết đã tự nói ra luận điểm, trả lời phản đối mạnh nhất và chốt bản lập luận một trang |
 | 3 | `viet-lach:lay-nguon` | Mỗi luận cứ có nguồn đã tải toàn văn, hoặc ghi rõ là thiếu |
 | 4 | `viet-lach:kiem-chung-trich-dan` | Mỗi câu trích đã qua 4 câu hỏi |
 | 5 | `viet-lach:chup-bang-chung` | Mỗi câu trích quan trọng có ảnh trang gốc |
@@ -47,6 +47,8 @@ Tạo bài theo mẫu trong `viet-lach:dong-bo-web`, rồi đồng bộ Google D
 | 7 | `viet-lach:kiem-tra-nop` | Báo cáo kiểm tra không còn lỗi, người viết tự đọc lại lần cuối |
 
 Gọi skill con bằng công cụ Skill với đúng tên trong bảng. Người viết yêu cầu nhảy bước thì nhảy; nếu bước bị bỏ có rủi ro (vd. sửa bài khi trích dẫn chưa kiểm), nói một câu rồi làm theo.
+
+Bước 3 hoặc 4 có thể cho thấy luận điểm không đứng vững. Khi đó quay lại bước 2 để người viết sửa bản lập luận, không cố đi tiếp.
 
 ## Sau mỗi bước, và sau mỗi quyết định của người viết
 

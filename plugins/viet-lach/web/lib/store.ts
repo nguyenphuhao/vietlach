@@ -278,6 +278,17 @@ export const putState = (id: string, body: unknown) =>
     return { ok: true };
   });
 
+export async function getArgument(id: string) {
+  await getEssay(id);
+  return (await readText(path.join(dir(id), "lap-luan.md"))) ?? "";
+}
+export const putArgument = (id: string, body: unknown) =>
+  locked(async () => {
+    await getEssay(id);
+    await writeAtomic(path.join(dir(id), "lap-luan.md"), markdown(body));
+    return { ok: true };
+  });
+
 export async function getRules() {
   const t = (await readText(RULES)) ?? (await readText(DEFAULT_RULES));
   if (t === null) throw new ApiError(500, "Không thấy rules.md");

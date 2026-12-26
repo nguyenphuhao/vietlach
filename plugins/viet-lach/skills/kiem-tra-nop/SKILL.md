@@ -22,6 +22,7 @@ Lấy tiêu đề mục từ Doc, chép đúng nguyên văn. Con số lấy từ
 
 Dùng danh sách yêu cầu từ `viet-lach:doc-de`. Số trang tính phần nào (có gồm bìa, mục lục, danh mục không) thì theo đề; đề không nói thì báo cả hai cách tính.
 
+- [ ] Bài viết đúng luận điểm trong bản lập luận đã chốt, có trả lời phản đối mạnh nhất hoặc nêu nó ở phần hạn chế
 - [ ] Độ dài, cấu trúc, các mục bắt buộc
 - [ ] Trang bìa, font, cỡ chữ, giãn dòng, lề, đánh số trang
 - [ ] Mục lục khớp tiêu đề và số trang trong PDF
@@ -37,7 +38,7 @@ Xem PDF bằng mắt (dựng ảnh từng trang bằng `pdftoppm`) để thấy 
 
 ## 3. Ghi chú sử dụng AI
 
-So ghi chú trong bài với những gì đã làm thật: lịch sử `changes` trên website cho biết bao nhiêu câu do AI đề xuất và đã áp dụng. Ghi chú nói nhẹ hơn thực tế thì báo người viết và đề xuất câu đúng. Đề không có quy định thì nhắc hỏi giảng viên.
+So ghi chú trong bài với những gì đã làm thật: lịch sử `changes` trên website cho biết bao nhiêu câu do AI đề xuất và đã áp dụng. Các ý đánh dấu `[CLAUDE GỢI Ý]` trong bản lập luận cũng phải được kể tới. Ghi chú nói nhẹ hơn thực tế thì báo người viết và đề xuất câu đúng. Đề không có quy định thì nhắc hỏi giảng viên.
 
 ## 4. Báo cáo
 

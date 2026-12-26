@@ -54,7 +54,7 @@ Phím tắt: `A` duyệt, `E` trả lời để Claude sửa lại, `R` bác, `U
 | Bước | Skill | Việc |
 |---|---|---|
 | 1 | `doc-de` | Đọc đề, hạn nộp, quy định |
-| 2 | `dung-lap-luan` | Cây lập luận |
+| 2 | `dung-lap-luan` | Hỏi từng câu để bạn tự ra luận điểm, phản biện, chốt bản lập luận một trang |
 | 3 | `lay-nguon` | Tìm và tải toàn văn |
 | 4 | `kiem-chung-trich-dan` | Đối chiếu trích dẫn theo 4 câu hỏi |
 | 5 | `chup-bang-chung` | Ảnh trang gốc có tô màu |
@@ -80,6 +80,7 @@ Hai phép sau so chữ, không hiểu nghĩa: chúng chỉ ra chỗ cần đọc
   <id bài>/
     essay.json         # môn, đề, docId, hạn nộp, bước hiện tại, quy định dùng AI
     state.md           # trạng thái để nạp lại sau compact
+    lap-luan.md        # bản lập luận
     document.json      # bản sao Google Doc và trạng thái các đề xuất
     changes.json       # thay đổi: before, after, reason, status, note, decidedVia, revisionOf, suggestionId
     sources.json       # nguồn

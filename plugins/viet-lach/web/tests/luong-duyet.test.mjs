@@ -90,6 +90,14 @@ test("kết quả kiểm bị xoá khi nội dung đổi, cảnh báo do máy ch
   assert.equal(c.status, 400, "không tự khai cảnh báo được");
 });
 
+test("bản lập luận: ghi, đọc lại, và Bước 0 in ra", async () => {
+  assert.equal((await api("GET", "essays/thu/argument")).json.content, "");
+  assert.equal(cli(["put-lap-luan", "thu"], "# Bản lập luận\n**Luận điểm:** thử\n").status, 0);
+  assert.match((await api("GET", "essays/thu/argument")).json.content, /Luận điểm:\*\* thử/);
+  assert.match(cli(["buoc-0"]).stdout, /===== Bản lập luận =====\n# Bản lập luận/);
+  assert.equal((await api("PUT", "essays/thu/argument", { content: " " })).status, 400);
+});
+
 test("ghi cùng lúc không mất dữ liệu", async () => {
   const n = (await api("GET", "essays/thu/questions")).json.length;
   await Promise.all(Array.from({ length: 40 }, (_, i) => api("POST", "essays/thu/questions", { question: `câu ${i}` })));

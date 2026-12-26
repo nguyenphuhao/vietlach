@@ -12,8 +12,8 @@ export type Panel = "evidence" | "sources" | "progress";
 export const PANEL_TITLE: Record<Panel, string> = { evidence: "Bằng chứng", sources: "Nguồn", progress: "Tiến độ" };
 const VIA = { web: "trên website", docs: "trong Google Docs", chat: "trong chat" };
 
-export function SidePanel({ panel, essay, changes, current, evidence, sources, questions, busy, onClose, onDecide }: {
-  panel: Panel; essay: Essay; changes: Change[]; current: Change | null; evidence: Evidence[]; sources: Source[]; questions: Question[];
+export function SidePanel({ panel, essay, argument, changes, current, evidence, sources, questions, busy, onClose, onDecide }: {
+  panel: Panel; essay: Essay; argument: string; changes: Change[]; current: Change | null; evidence: Evidence[]; sources: Source[]; questions: Question[];
   busy: boolean; onClose: () => void; onDecide: Decide;
 }) {
   const sourceOf = (id: string) => sources.find((s) => s.id === id);
@@ -89,6 +89,12 @@ export function SidePanel({ panel, essay, changes, current, evidence, sources, q
               </li>
             ))}
           </ol>
+          {argument && (
+            <details className="mt-5">
+              <summary className="cursor-pointer font-medium">Bản lập luận</summary>
+              <p className="mt-2 rounded-lg bg-muted px-3 py-2.5 whitespace-pre-wrap [overflow-wrap:anywhere]">{argument.replace(/^#+ /gm, "").replaceAll("**", "")}</p>
+            </details>
+          )}
           <h3 className="mt-5 mb-1 font-medium">Câu hỏi đang mở</h3>
           {open.length === 0 && <p className="text-muted-foreground">Không có câu hỏi nào.</p>}
           {open.map((q) => (

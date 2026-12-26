@@ -36,6 +36,8 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-trich "<id bài>" bc-1 "
 
 4. Ghi cả **trang in** (số in trên giấy, dùng để trích) và **trang PDF** (để mở nhanh).
 
+Nguồn không ủng hộ một luận cứ trong bản lập luận thì đó là việc của bước 2, không phải của câu chữ: quay lại `viet-lach:dung-lap-luan`, phần 5.
+
 ## Câu "khoảng trống nghiên cứu"
 
 "Chưa có nghiên cứu nào..." là câu dễ sai nhất. Tìm lại bằng cả tiếng Việt và tiếng Anh, ghi đã tìm ở đâu, từ khoá gì, ngày nào. Thường nên viết hẹp lại: "trong phạm vi tài liệu người viết tiếp cận được...".

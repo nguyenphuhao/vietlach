@@ -33,6 +33,7 @@ Luôn dùng heredoc có nháy (`<<'JSON'`) để dấu nháy và `$` trong bài 
 | `essays/<id>/sources` | get, post | `authors`, `year`, `title`, `venue`, `doi`, `url`, `driveFileId`, `primary`, `fullTextRead`, `citedIn[]` |
 | `essays/<id>/evidence` | get, post | `sourceId`, `claimInEssay`, `quote` (câu gốc nguyên văn), `images[{path, printedPage, pdfPage, caption}]`, `checks{concept, population, direction, primary}` mỗi mục `{result, note}`, `verdict` |
 | `essays/<id>/changes` | get, post | `section`, `location`, `before`, `after`, `reason`, `sourceIds[]`, `evidenceIds[]`, `revisionOf` |
+| `essays/<id>/argument` | get | Bản lập luận. Ghi bằng lệnh `put-lap-luan`, xem `viet-lach:dung-lap-luan` |
 | `essays/<id>/document` | get | Lần đồng bộ gần nhất và việc cần làm trong Doc. Ghi bằng lệnh `dong-bo-doc`, xem `viet-lach:sua-bai-docs` |
 | `essays/<id>/questions` | get, post | `question`, `context`, `askedTo` (`nguoi-viet`, `giang-vien`), `status` (`open`, `answered`), `answer` |
 

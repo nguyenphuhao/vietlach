@@ -17,6 +17,7 @@ const HELP = `Cách dùng: node viet-lach.mjs <lệnh>
   post   <đường dẫn>         thêm; JSON đọc từ stdin
   patch  <đường dẫn>         sửa; JSON đọc từ stdin
   put-state <id>             ghi state.md; nội dung Markdown đọc từ stdin
+  put-lap-luan <id>          ghi bản lập luận; nội dung Markdown đọc từ stdin
   dong-bo-doc <id> [file]    nạp kết quả đọc Google Doc (từ file, hoặc stdin)
   kiem-nguon <id> [ng-1 …]   tra nguồn có thật, có bị rút không (mặc định: nguồn chưa tra xong)
   kiem-trich <id> <bc-1> <file.pdf>   kiểm câu gốc có đúng nguyên văn trong PDF
@@ -171,17 +172,19 @@ async function buoc0() {
   const { activeEssayId: id, essays } = await api("GET", "essays");
   console.log(`===== Website: ${base} · thư mục dữ liệu: ${data} =====`);
   if (!id) return console.log("CHƯA CÓ BÀI NÀO.");
-  const [essay, state, changes, questions, doc, sources, evidence] = await Promise.all([
+  const [essay, state, changes, questions, doc, sources, evidence, argument] = await Promise.all([
     api("GET", `essays/${id}`), api("GET", `essays/${id}/state`),
     api("GET", `essays/${id}/changes`), api("GET", `essays/${id}/questions`),
     api("GET", `essays/${id}/document`),
     api("GET", `essays/${id}/sources`), api("GET", `essays/${id}/evidence`),
+    api("GET", `essays/${id}/argument`),
   ]);
   const by = (s) => changes.filter((c) => c.status === s);
   const revised = new Set(changes.map((c) => c.revisionOf));
   console.log(`Bài đang làm: ${JSON.stringify(essay, null, 2)}`);
   if (essays.length > 1) console.log(`Các bài khác: ${essays.filter((e) => e.id !== id).map((e) => e.id).join(", ")}`);
   console.log(`\n===== state.md =====\n${state.content || "(chưa có)"}`);
+  console.log(`===== Bản lập luận =====\n${argument.content || "(chưa có: làm bước 2, viet-lach:dung-lap-luan)"}\n`);
   console.log(`===== Thay đổi =====\nChờ duyệt: ${by("pending").map((c) => `${c.id} (${c.section}: ${c.reason})`).join("; ") || "không"}`);
   console.log(`Bản sao Google Doc: ${doc.syncedAt ? `đồng bộ lúc ${doc.syncedAt}` : "CHƯA CÓ"}`);
   printWork(doc.work);
@@ -216,5 +219,6 @@ else if (cmd === "patch") print(await api("PATCH", need(), jsonIn()));
 else if (cmd === "dong-bo-doc") await syncDoc(need(), process.argv[4]);
 else if (cmd === "kiem-nguon") await checkSources(need(), process.argv.slice(4));
 else if (cmd === "kiem-trich") await checkQuote(need(), process.argv[4], process.argv[5]);
+else if (cmd === "put-lap-luan") print(await api("PUT", `essays/${need()}/argument`, { content: stdin() }));
 else if (cmd === "put-state") print(await api("PUT", `essays/${need()}/state`, { content: stdin() }));
 else die(HELP);
