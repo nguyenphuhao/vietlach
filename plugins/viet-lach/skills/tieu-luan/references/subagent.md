@@ -6,6 +6,10 @@ Chỉ cho bước 3 (lấy nguồn), bước 4 (kiểm chứng trích dẫn) và
 
 Có từ 4 ý cần nguồn, hoặc từ 4 nguồn cần đọc. Ít hơn thì làm thẳng. Tối đa **3 agent một lúc**; nói với người viết trước một câu là sẽ chia mấy agent, mỗi agent lo nguồn nào, vì mỗi agent tốn thêm hạn mức.
 
+## Cho người viết thấy tiến độ
+
+Trước khi giao, hiện danh sách việc ngay trong phiên: mỗi agent một dòng ghi rõ lo nguồn nào, cộng các bước tải, kiểm lại bằng máy, ghi vào Doc. Có công cụ todo thì dùng, không có thì in danh sách `- [ ]` trong chat. Mỗi khi một agent xong hoặc một bước bị vướng thì cập nhật danh sách, kèm một câu kết quả hoặc lý do vướng.
+
 ## Chia thế nào
 
 - Bước 3: mỗi agent một nhóm ý gần nhau. Các ý dùng chung nguồn thì về cùng một agent.

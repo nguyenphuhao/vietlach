@@ -67,7 +67,21 @@ a.click();
 
 File nằm trong `~/Downloads`, có khi mang tên tạm `.com.google.Chrome.XXXX`: kiểm tra đúng file rồi mới đổi tên và chuyển đi.
 
-3. **Gặp CAPTCHA hoặc paywall thì dừng, không vượt.** Tìm bản tác giả tự đăng: trang ResearchGate của tác giả, kho lưu trữ của trường, phụ lục luận án. Vẫn không có thì báo người viết tìm qua thư viện trường.
+Trình duyệt trong app hiện hộp thoại lưu file, Claude không bấm được: nói với người viết tên file và thư mục cần lưu.
+
+### Bị chặn
+
+Xem bị chặn kiểu nào rồi làm đúng kiểu đó. **Không vượt CAPTCHA, chốt chống bot, đăng nhập hay paywall; không dùng trang lậu.**
+
+| Dấu hiệu | Cách làm |
+|---|---|
+| Lệnh không kết nối được hoặc trả trang HTML, trình duyệt mở bình thường | Tải bằng trình duyệt như trên |
+| 403, trang "Attention Required", "Just a moment", CAPTCHA | Dừng ở trang đó. Tìm bản mở ở nơi khác: PubMed Central (`https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/<PMCID>/unicode` cho chữ toàn văn), kho lưu trữ của trường tác giả, trang tác giả tự đăng |
+| 429, 5xx | Đợi, thử lại một lần. Vẫn lỗi thì để cuối lượt |
+| Đòi trả tiền hoặc đăng nhập | Thư viện trường của người viết, hoặc soạn thư xin tác giả |
+| Không cách nào ở trên được | Gửi người viết link trang bài và tên file cần đặt, họ tải bằng trình duyệt của mình rồi bỏ vào `nguon/` |
+
+Bản chữ không có số trang: đọc để hiểu thì được, trích nguyên văn thì phải có số trang từ PDF, hoặc trích theo mục và đoạn đúng chuẩn trích dẫn của bài. Không có toàn văn thì ghi "mới đọc tóm tắt", và không dùng làm căn cứ cho luận điểm.
 
 ## Lưu
 
