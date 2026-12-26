@@ -11,12 +11,13 @@ test("bắt được khi sửa câu làm đổi nghĩa", () => {
   has(changeWarnings("Áp lực có liên quan đến kiệt sức.", "Áp lực gây ra kiệt sức."), /mạnh hơn: gây ra/);
   has(changeWarnings("Kết quả không có ý nghĩa thống kê.", "Kết quả có ý nghĩa thống kê."), /phủ định/);
   has(changeWarnings("Nhóm can thiệp có điểm cao hơn.", "Nhóm can thiệp có điểm thấp hơn."), /đảo/);
+  has(changeWarnings("Mất ngủ gây ra điểm thấp ở mọi sinh viên.", "Mất ngủ có liên quan đến điểm thấp ở một nhóm sinh viên."), /nhẹ hơn.*mọi.*gây ra/);
+  has(changeWarnings("Thiếu ngủ làm giảm tập trung.", "Thiếu ngủ có thể làm giảm tập trung."), /nhẹ hơn.*có thể/);
   has(changeWarnings("", "Có 45% học sinh thấy mệt."), /không kèm trích dẫn/);
 });
 
 test("không báo nhầm khi sửa bình thường", () => {
   for (const [a, b] of [
-    ["gây ra giảm", "có liên quan đến việc giảm"],
     ["Vì vậy đề tài tìm hiểu mối liên hệ này.", "Vì vậy, đề tài tìm hiểu mối liên hệ này."],
     ["Có 10.000 học sinh, điểm trung bình 0,5.", "Khảo sát có 10,000 học sinh và điểm trung bình là 0.5."],
     ["Không chỉ học sinh mà phụ huynh cũng lo.", "Cả học sinh và phụ huynh đều lo."],

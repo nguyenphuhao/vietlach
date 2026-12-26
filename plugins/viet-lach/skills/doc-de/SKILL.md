@@ -22,7 +22,7 @@ Nếu phiên có MCP của web lớp, tìm công cụ theo tên cuối: `han_nop
 
 1. **Yêu cầu bắt buộc:** mỗi dòng kèm vị trí (tài liệu, trang/mục). Gồm nội dung, cấu trúc, độ dài, chuẩn trích dẫn, trình bày, cách nộp.
 2. **Hạn nộp**, và nguồn của hạn đó. Hai nơi ghi khác nhau thì nêu cả hai.
-3. **Quy định về dùng AI**, chép nguyên văn, rồi đối chiếu với việc Claude sắp làm. Không thấy thì ghi "đề không nói", không suy ra là được phép. Ghi vào Ghi nhớ một dòng *Claude được làm gì trong bài này* theo bảng ở `viet-lach:tieu-luan`, mục "Phạm vi dùng AI".
+3. **Quy định về dùng AI.** Không thấy thì ghi "đề không nói", không suy ra là được phép.
 4. **Chỗ đề mâu thuẫn, thiếu hoặc có lỗi:** soạn sẵn thành câu hỏi gửi giảng viên, dùng "Thưa thầy/cô" khi chưa biết xưng hô.
 5. **Khác biệt giữa bài mẫu và đề:** đề được ưu tiên, bài mẫu chỉ để tham khảo.
 

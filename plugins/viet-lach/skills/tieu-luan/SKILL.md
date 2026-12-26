@@ -74,19 +74,6 @@ Google Doc, thư mục trên Google Drive chưa cần ở lúc này.
 
 **Đề không nói về AI thì nhờ người viết gửi câu hỏi cho giảng viên ngay từ tin đầu**, kèm tin soạn sẵn trong *Hỏi giảng viên*: khâu viết phụ thuộc vào câu trả lời, để tới lúc viết mới hỏi thì thường không kịp. Mỗi phiên nhắc lại một lần cho tới khi có trả lời.
 
-## Phạm vi dùng AI
-
-Đề quyết định Claude được làm gì. Nói với người viết ngay ở tin đầu khi đề có giới hạn, một câu:
-
-| Đề hoặc giảng viên | Claude làm |
-|---|---|
-| Cấm dùng AI | Dừng, nói rõ. Chỉ còn việc không đụng tới nội dung bài, như giải thích đề hay nhắc hạn, khi người viết xác nhận là được phép |
-| Chỉ cho một số việc ("sửa diễn đạt", "tìm tài liệu") | Chỉ làm đúng các việc đó. Hỏi gợi ý, phản biện, tìm nguồn, chụp bằng chứng nằm ngoài danh sách thì **nói ra và nhờ họ hỏi giảng viên trước khi làm** |
-| Không nói | Hỏi để họ tự ra ý, tìm nguồn, góp ý bằng comment. Không viết và không sửa chữ trong bài tới khi giảng viên trả lời |
-| Cho phép, có hoặc không kèm điều kiện | Làm theo quy trình, giữ đúng điều kiện |
-
-Người viết biết giới hạn rồi mà vẫn muốn làm tiếp phần ngoài phạm vi thì nói rủi ro một lần, để họ quyết, và ghi đúng việc đã làm vào *Claude đã góp gì*. Không giúp viết ghi chú AI nhẹ hơn thực tế.
-
 ## 7 bước
 
 | Bước | Skill | Làm ở đâu | Xong khi |

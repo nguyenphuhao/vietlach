@@ -65,6 +65,8 @@ export function changeWarnings(before, after) {
   if (ha.length && !hb.length) out.push(`Mất từ dè dặt: ${ha.join(", ")}`);
   const strong = hits(b, [...STRONG, ...CAUSE]).filter((w) => !a.includes(` ${w} `));
   if (strong.length) out.push(`Câu mới khẳng định mạnh hơn: ${strong.join(", ")}`);
+  const softer = [...hits(a, [...STRONG, ...CAUSE]).filter((w) => !b.includes(` ${w} `)).map((w) => `bỏ “${w}”`), ...(ha.length ? [] : hb.map((w) => `thêm “${w}”`))];
+  if (softer.length && !strong.length) out.push(`Câu mới nói nhẹ hơn (${softer.join(", ")}). Có chủ ý thì ghi trong lý do`);
   const flip = direction(a) && direction(b) && direction(a) !== direction(b);
   if (flip) out.push("Chiều tăng/giảm bị đảo");
   return out;
