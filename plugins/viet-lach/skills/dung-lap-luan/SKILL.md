@@ -91,4 +91,4 @@ Chưa tới đây thì chưa tìm nguồn hàng loạt, chưa viết thành đo�
 
 ## Quay lại khi nguồn nói khác
 
-Bước 3 hoặc 4 cho thấy nguồn không ủng hộ một ý, hoặc chạm vào "điều gì sẽ khiến mình đổi luận điểm": dừng lại, đặt comment ở đúng ý đó, nói nguồn viết gì và có mấy hướng. Không đi tìm nguồn khác chỉ để vừa với luận điểm cũ. Đổi thì ghi vào Ghi nhớ, kèm ngày và lý do.
+Bước 3 hoặc 4 cho thấy nguồn không ủng hộ một ý, hoặc chạm vào "điều gì sẽ khiến mình đổi luận điểm": dừng lại, đặt comment ở đúng ý đó, nói nguồn viết gì và có mấy hướng (bốn cách xử lý nằm ở `viet-lach:kiem-chung-trich-dan`, mục "Khi nguồn nói ngược ý của bài"). Không đi tìm nguồn khác chỉ để vừa với luận điểm cũ. Đổi thì ghi vào Ghi nhớ, kèm ngày và lý do.

@@ -43,7 +43,18 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-trich --pdf "/đường/
 
 4. Ghi cả **trang in** (số in trên giấy, dùng để trích) và **trang PDF** (để mở nhanh).
 
-Nguồn không ủng hộ một ý trong dàn ý thì đó là việc của bước 2, không phải của câu chữ: quay lại `viet-lach:dung-lap-luan`, mục "Quay lại khi nguồn nói khác".
+## Khi nguồn nói ngược ý của bài
+
+Không lờ đi, không chỉ đi tìm nguồn thuận cho đủ. Trước hết xem có ngược thật không: nguồn có đo **cùng một thứ**, trên **cùng đối tượng** không, và nói về **xu hướng chung** hay về đúng trường hợp trong bài? Rồi đề xuất một trong bốn cách, kèm lý do:
+
+| Tình huống | Cách xử lý |
+|---|---|
+| Nguồn nói chuyện khác, chỉ trông giống | Giữ ý, viết rõ khác ở đâu |
+| Nguồn đúng một phần | Thu hẹp ý: thêm điều kiện, "có thể", "trong trường hợp này" |
+| Hai cách giải thích đều đứng được | Nêu cả hai, chỉ ra chi tiết nào trong bài nghiêng về bên nào, và điều chưa đủ cơ sở kết luận |
+| Nguồn mạnh, bài không có chi tiết nào đỡ | Bỏ ý, hoặc chuyển sang phần hạn chế |
+
+Đặt comment ở đúng ý đó: nguồn nói gì, và **một câu hỏi về chi tiết chỉ người viết biết** để chọn. Người viết quyết định. Nguồn ngược vẫn ở lại bảng Nguồn, và được nêu trong bài nếu ý được giữ. Ý bị đổi là ý gánh luận điểm thì quay lại `viet-lach:dung-lap-luan`, mục "Quay lại khi nguồn nói khác".
 
 ## Câu "khoảng trống nghiên cứu"
 

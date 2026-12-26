@@ -28,10 +28,31 @@ Một nguồn chỉ được ghi vào danh sách khi đã mở được trang c�
 |---|---|---|
 | PubMed | Tâm lý, y khoa, trẻ em | `curl -sG https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi --data-urlencode 'term=(temper tantrum*[tiab]) AND (preschool*[tiab]) AND free full text[sb]' -d 'db=pubmed&retmode=json&retmax=10&sort=relevance'` |
 | Europe PMC | Biết ngay bài nào có toàn văn mở | `curl -sG https://www.ebi.ac.uk/europepmc/webservices/rest/search --data-urlencode 'query=DOI:"<doi>"' -d 'format=json&resultType=core'`, xem `isOpenAccess`, `pmcid`; `query` nhận cả từ khoá |
-| Google Scholar | Rộng nhất, có bài tiếng Việt và bản tác giả tự đăng | Scholar chặn truy cập tự động. Soạn sẵn link `https://scholar.google.com/scholar?q=...` để người viết tự mở: link **[PDF]** bên phải và **Tất cả phiên bản** bên dưới thường dẫn tới bản miễn phí. Họ tải về thì bỏ vào `nguon/` |
+| Google Scholar | Rộng nhất, có bài tiếng Việt và bản tác giả tự đăng | `curl` bị chặn. Mở `https://scholar.google.com/scholar?q=...` trong trình duyệt của phiên, vài lượt tìm cho mỗi ý; gặp CAPTCHA thì dừng và gửi link cho người viết tự mở. link **[PDF]** bên phải và **Tất cả phiên bản** bên dưới thường dẫn tới bản miễn phí. Người viết tải về thì bỏ vào `nguon/` |
 | Tạp chí trong nước | Mẫu Việt Nam | Tìm trên web tên bài hoặc từ khoá tiếng Việt, mở trang tạp chí |
 
 Kết quả tìm kiếm chỉ cho biết bài tồn tại. Có trong PubMed hay Scholar không có nghĩa là bài ủng hộ ý đang cần.
+
+## Chưa tìm thấy nguồn
+
+"Không thấy" là kết quả hợp lệ. Không gắn tạm một bài gần giống, và subagent không được điền cho đủ. Với từng ý, làm lần lượt, có nguồn dùng được thì dừng:
+
+1. **Đổi từ khoá.** Lời kể đời thường khác thuật ngữ: "ba mẹ mỗi người một ý" là *coparenting*, "chiều theo cho nín" là *coercion, negative reinforcement*, "ôm dỗ rồi nói chuyện" là *emotion coaching, emotion socialization*. Thử ít nhất ba cách gọi, cả tiếng Anh lẫn tiếng Việt.
+2. **Tìm đủ nơi:** PubMed hoặc Europe PMC, Google Scholar, tạp chí trong nước. Thêm *meta-analysis* hay *systematic review*: một bài tổng hợp thường thay được nhiều bài lẻ.
+3. **Lần theo bài đã có:** danh mục tài liệu của nó, và **Cited by**, **Related articles** trên Scholar.
+4. **Tách ý.** Ý ghép nhiều vế thì tìm nguồn cho từng vế, rồi viết rõ chỗ nối là suy luận của người viết.
+5. **Lên một bậc:** không có nghiên cứu cho đúng tình huống thì dùng lý thuyết trong sách cho cơ chế chung, và ghi là áp dụng.
+
+Đã qua cả năm mà chưa có thì **đưa người viết danh sách việc tự làm**, xếp theo khả năng ra kết quả, cụ thể cho ý đó:
+
+- Link tìm soạn sẵn trên Scholar, kèm từ khoá và loại bài cần chọn.
+- Thư viện trường (cổng tạp chí thường mở được bài bị khoá), mượn sách nào, chương nào.
+- Hỏi giảng viên hoặc thủ thư: soạn sẵn câu hỏi.
+- Bài bị khoá: tìm bản tác giả tự đăng, hoặc viết thư xin tác giả, Claude soạn giúp.
+
+Sát hạn mà vẫn chưa có thì đề xuất: viết lại thành quan sát của người viết, thu hẹp thành "có thể", đưa vào phần hạn chế, hoặc bỏ. Người viết chọn. Ý gánh luận điểm mà không có nguồn thì nói thẳng, và quay lại bước 2.
+
+Ghi ở cuối tab Nguồn: ý nào chưa có, đã tìm ở đâu, từ khoá gì, ngày nào.
 
 ## Tải toàn văn
 
