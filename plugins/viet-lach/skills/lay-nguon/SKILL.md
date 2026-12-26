@@ -13,6 +13,7 @@ Một nguồn chỉ được ghi vào danh sách khi đã mở được trang c�
 ## Tìm
 
 - **Đi từng ý một** trong tab Dàn ý, theo thứ tự trong bài, chỉ những ý có nhãn `(cần nguồn)`. Với mỗi ý: tìm, tra có thật, thêm một dòng vào bảng ở tab Nguồn, đổi nhãn thành `(Tác giả, năm)`, rồi mới sang ý kế. Người viết thấy bài đầy dần, và phiên có đứt giữa chừng cũng không mất phần đã tìm.
+- Từ 4 ý cần nguồn trở lên thì chia cho subagent tìm song song: đọc `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/subagent.md`. Chỉ phiên chính ghi vào Doc.
 - Một nguồn dùng được cho nhiều ý thì gắn cho từng ý, sau khi xem nó có thật sự ủng hộ ý đó không.
 - Chưa có dàn ý được duyệt thì chỉ tìm nhanh vài bài để định hướng, rồi quay về `viet-lach:dung-lap-luan`.
 - Nguồn sơ cấp trước. Bài tổng quan dùng để lần ra bài gốc, rồi đọc bài gốc.
@@ -60,7 +61,7 @@ Lệnh tra OpenAlex, Crossref, DataCite. Nó gửi đi DOI, tên bài, tác gi�
 | Kết quả | Làm gì |
 |---|---|
 | KHỚP | Dùng được. Lệnh tìm ra DOI mà nguồn chưa ghi thì hỏi người viết có thêm không |
-| LỆCH THÔNG TIN | Mở trang gốc, xem DOI sai hay phần ghi sai, rồi sửa nguồn và tra lại |
+| LỆCH THÔNG TIN | Mở trang gốc, xem DOI sai hay phần ghi sai, rồi sửa nguồn và tra lại. "Không thấy" một tác giả nghĩa là tên đó không có trong bản ghi: có thể ghi nhầm người, hoặc bản ghi thiếu |
 | KHÔNG THẤY | **Chưa phải là bịa**: nhiều bài tiếng Việt, sách, báo cáo không có trong ba nơi này. Phải mở được trang gốc hoặc bản PDF. Không mở được gì thì không dùng |
 | CHƯA RÕ | Lỗi mạng hoặc máy chủ quá tải. Chạy lại sau, không coi là đạt |
 | BÀI ĐÃ BỊ RÚT | Báo người viết ngay và đề xuất nguồn thay. Chỉ giữ khi bài viết nói về chính việc bị rút |

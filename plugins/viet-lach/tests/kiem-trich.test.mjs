@@ -28,3 +28,19 @@ test("sai một chữ thì chỉ ra chỗ sai; trang quét thì chưa rõ", () =
   assert.equal(check(["", ""], "parental expectations were related to burnout").status, "chua_ro");
   assert.equal(check([pad], "quá ngắn").status, "chua_ro");
 });
+
+test("dấu âm, dấu so sánh, dấu thập phân khác bản gốc thì không được coi là nguyên văn", () => {
+  const p = [`${pad} The correlation between expectation and anxiety was r = -0.30, p > .05, in 1.5 percent of cases from 2019-2020 cohorts.`];
+  assert.equal(check(p, "expectation and anxiety was r = −0.30, p > .05, in 1.5 percent of cases from 2019–2020 cohorts").status, "khop");
+  for (const bad of ["expectation and anxiety was r = 0.30, p > .05", "expectation and anxiety was r = -0.30, p < .05", "0.30, p > .05, in 1.5 percent", ".05, in 15 percent of cases"]) {
+    const r = check(p, bad);
+    assert.equal(r.status, "khac_dau", bad); assert.match(r.note, /bản gốc/);
+  }
+});
+test("phần lược bỏ: nói rõ đã lược gì, không ghép các đoạn ở xa nhau", () => {
+  const p = [`${pad} Academic stress was not a direct cause of burnout.`, pad.repeat(5), `${pad} It predicts severe depression only in clinical groups.`];
+  const r = check(p, "Academic stress was ... a direct cause of burnout");
+  assert.deepEqual([r.status, r.luoc], ["khop", ["not"]]); assert.match(r.note, /đổi nghĩa.*not/);
+  assert.equal(check(p, "Academic stress was ... predicts severe depression").status, "chua_ro");
+  assert.match(check(p, "Academic ... direct ... cause ... of burnout").note, /ít nhất 3 từ/);
+});

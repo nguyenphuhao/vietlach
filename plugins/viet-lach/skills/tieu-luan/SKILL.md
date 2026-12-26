@@ -15,7 +15,17 @@ Người viết giữ quyền quyết định; Claude hỏi, đối chiếu, đ�
 node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" buoc-0
 ```
 
-Lệnh in quy tắc và link của bài đang làm. Rồi:
+Lệnh in quy tắc và link của bài đang làm. Lệnh báo `CÓ BẢN MỚI` thì nói một câu, đưa hai lệnh dưới đây rồi làm tiếp bằng bản đang có. Họ đồng ý thì mới chạy giúp; bản mới có hiệu lực sau `/reload-plugins` hoặc ở phiên sau.
+
+```bash
+claude plugin marketplace update viet-lach
+```
+
+```bash
+claude plugin update viet-lach@viet-lach
+```
+
+Rồi:
 
 1. Đọc `references/claude-docs.md` nếu chưa có trong phiên.
 2. Đọc tab Ghi nhớ và tab Dàn ý của Claude Doc. Người viết có thể đã trả lời hay sửa từ lần trước: xử lý phần đó trước.

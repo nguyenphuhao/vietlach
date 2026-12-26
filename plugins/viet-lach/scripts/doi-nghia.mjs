@@ -4,6 +4,8 @@
  */
 
 const CITE = /\([^()]*?(?:19|20)\d{2}[a-z]?[^()]*\)|\[\d{1,3}[^\]]*\]/g;
+/** Như CITE, nhưng dạng kể "Bowlby (1969)" thì lấy cả tên đứng trước. */
+const CITE_NAMED = /\p{Lu}[\p{L}'’-]*\s+\((?:19|20)\d{2}[a-z]?\)|\([^()]*?(?:19|20)\d{2}[a-z]?[^()]*\)|\[\d{1,3}[^\]]*\]/gu;
 const flat = (s) => ` ${s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
 const hits = (s, words) => {
   const found = words.filter((w) => s.includes(` ${w} `));
@@ -24,11 +26,11 @@ const negations = (s) => hits(s.replace(NOT_FALSE, " "), NOT).length > 0;
 /** "10.000" có thể là mười nghìn hoặc mười: giữ cả hai cách đọc, chỉ cần một cách khớp. */
 function numbers(text) {
   const out = [];
-  for (const m of text.replace(CITE, " ").matchAll(/(?<![\p{L}\d.,])(?:\d+(?:[.,]\d+)*|[.,]\d+)(?![\p{L}])/gu)) {
-    const raw = m[0];
-    const values = [Number(raw.replace(/,/g, ".").replace(/\.(?=.*\.)/g, ""))];
-    if (/^\d{1,3}([.,]\d{3})+$/.test(raw)) values.push(Number(raw.replace(/[.,]/g, "")));
-    out.push({ raw, values });
+  for (const m of text.replace(CITE, " ").matchAll(/(?<![\p{L}\d.,)%])([-−–]?)(\d+(?:[.,]\d+)*|[.,]\d+)(?![\p{L}])/gu)) {
+    const [raw, minus, digits] = m;
+    const values = [Number(digits.replace(/,/g, ".").replace(/\.(?=.*\.)/g, ""))];
+    if (/^\d{1,3}([.,]\d{3})+$/.test(digits)) values.push(Number(digits.replace(/[.,]/g, "")));
+    out.push({ raw, values: minus ? values.map((v) => -v) : values });
   }
   return out;
 }
@@ -36,7 +38,8 @@ const missingNumbers = (from, to) => {
   const have = numbers(to).flatMap((n) => n.values);
   return [...new Set(numbers(from).filter((n) => !n.values.some((v) => have.includes(v))).map((n) => n.raw))];
 };
-const cites = (s) => new Map((s.match(CITE) ?? []).map((c) => [flat(c), c]));
+const comparisons = (s) => (s.match(/[<>≤≥]/g) ?? []).join(" ");
+const cites = (s) => new Map((s.match(CITE_NAMED) ?? []).map((c) => [flat(c), c]));
 
 /** Cảnh báo cho một thay đổi trước → sau. */
 export function changeWarnings(before, after) {
@@ -54,6 +57,9 @@ export function changeWarnings(before, after) {
   const gone = [...ca].filter(([key]) => !cb.has(key)).map(([, raw]) => raw);
   if (gone.length) out.push(`Mất trích dẫn: ${gone.join("; ")}`);
   if (!after.trim()) return out;
+  const fresh = [...cb].filter(([key]) => !ca.has(key)).map(([, raw]) => raw);
+  if (fresh.length) out.push(`Thêm trích dẫn: ${fresh.join("; ")}. Nguồn này đã kiểm cho đúng ý này chưa?`);
+  if (comparisons(before) !== comparisons(after)) out.push(`Dấu so sánh đổi: ${comparisons(before) || "(không có)"} → ${comparisons(after) || "(bỏ)"}`);
   if (negations(a) !== negations(b)) out.push(negations(a) ? "Câu cũ có ý phủ định, câu mới thì không" : "Câu mới thêm ý phủ định");
   const [ha, hb] = [hits(a, HEDGE), hits(b, HEDGE)];
   if (ha.length && !hb.length) out.push(`Mất từ dè dặt: ${ha.join(", ")}`);

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { sameTitle, traNguon } from "../scripts/tra-nguon.mjs";
 
 const src = { doi: "10.1/x", title: "Job burnout", authors: "Maslach, C., Schaufeli, W. B., & Leiter, M. P.", year: "2001" };
-const oa = (x = {}) => ({ doi: "https://doi.org/10.1/x", title: "Job Burnout", publication_year: 2001, is_retracted: false, authorships: [{ author: { display_name: "Christina Maslach" } }], ...x });
+const oa = (x = {}) => ({ doi: "https://doi.org/10.1/x", title: "Job Burnout", publication_year: 2001, is_retracted: false, authorships: ["Christina Maslach", "Wilmar B. Schaufeli", "Michael P. Leiter"].map((n) => ({ author: { display_name: n } })), ...x });
 /** routes: [[mẫu url, trạng thái, json]] */
 const fake = (routes) => async (url) => {
   const r = routes.find(([re]) => re.test(url));
@@ -28,7 +28,7 @@ test("mọi nơi đều nói không có thì mới là không thấy; lỗi mạ
 });
 
 test("Crossref có bài nhưng không nói gì về việc rút: không được ghi là chưa bị rút", async () => {
-  const r = await traNguon(src, fake([[/openalex/, 404, {}], [/crossref/, 200, { message: { DOI: "10.1/x", title: ["Job Burnout"], author: [{ family: "Maslach" }], issued: { "date-parts": [[2001]] } } }]]));
+  const r = await traNguon(src, fake([[/openalex/, 404, {}], [/crossref/, 200, { message: { DOI: "10.1/x", title: ["Job Burnout"], author: [{ family: "Maslach", given: "Christina" }, { family: "Schaufeli", given: "W. B." }, { family: "Leiter" }], issued: { "date-parts": [[2001]] } } }]]));
   assert.deepEqual([r.status, r.retracted], ["khop", "chua_ro"]);
 });
 
@@ -39,10 +39,25 @@ test("so tên bài: bỏ dấu, thiếu phụ đề, không nhận nhầm tên n
 });
 
 test("tra theo tên: bỏ qua bản đăng lại khác năm, lấy bản đúng năm", async () => {
-  const cr = (DOI, y) => ({ DOI, title: ["Job Burnout"], author: [{ family: "Maslach" }], issued: { "date-parts": [[y]] } });
+  const cr = (DOI, y) => ({ DOI, title: ["Job Burnout"], author: [{ family: "Maslach", given: "Christina" }, { family: "Schaufeli", given: "W. B." }, { family: "Leiter" }], issued: { "date-parts": [[y]] } });
   const noDoi = { ...src, doi: "" };
   let r = await traNguon(noDoi, fake([[/crossref/, 200, { message: { items: [cr("10.9/lai", 2025), cr("10.1/x", 2001)] } }], [/openalex.*doi:/, 200, oa()]]));
   assert.deepEqual([r.status, r.doi], ["khop", "10.1/x"]);
   r = await traNguon(noDoi, fake([[/crossref/, 200, { message: { items: [cr("10.9/lai", 2025)] } }], [/openalex.*search=/, 200, { results: [oa()] }]]));
   assert.deepEqual([r.status, r.doi, r.retracted], ["khop", "10.1/x", "khong"]);
+});
+
+test("tác giả: trùng họ mà khác tên, hay đồng tác giả thêm vào, là lệch", async () => {
+  const title = "Áp lực học tập của học sinh trung học phổ thông";
+  const item = (...author) => fake([[/crossref/, 200, { message: { items: [{ DOI: "10.1/v", title: [title], author, issued: { "date-parts": [[2020]] } }] } }], [/openalex.*search=/, 200, { results: [] }], [/openalex/, 404, {}]]);
+  const hoa = { family: "Nguyễn", given: "Thị Hoa" };
+  const ask = (authors, ...rec) => traNguon({ authors, year: "2020", title, doi: "" }, item(...rec));
+  for (const ok of ["Nguyễn Thị Hoa", "Nguyễn, T. H.", "Nguyễn Hoa", "Hoa Nguyen Thi", "Nguyễn"]) assert.equal((await ask(ok, hoa)).status, "khop", ok);
+  assert.equal((await ask("Nguyễn Thị Hoa và cộng sự", hoa, { family: "Lê", given: "An" })).status, "khop");
+  for (const bad of ["Nguyễn Văn An", "Nguyễn Thị Hoa, Trần Văn Bịa", "Smith, J."]) {
+    const r = await ask(bad, hoa);
+    assert.equal(r.status, "lech", bad); assert.match(r.note, /tác giả/);
+  }
+  const r = await traNguon(src, fake([[/openalex/, 200, oa({ authorships: [] })]]));
+  assert.match(r.note, /không ghi tác giả/);
 });

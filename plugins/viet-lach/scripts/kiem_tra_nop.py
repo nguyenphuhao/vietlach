@@ -15,11 +15,52 @@ PLACEHOLDER = re.compile(
     r"|Error! (?:Bookmark|Reference)[^\n]*", re.I)
 # Google Docs xuất PDF kèm các ký tự ẩn này, làm tiêu đề trông giống mà không khớp
 HIDDEN = re.compile("[\u200b-\u200d\u2060\ufeff\u00ad]")
-YEAR = r"(?:19|20)\d{2}[a-z]?"
+YEAR = r"(?:(?:19|20)\d{2}[a-z]?|n\.d\.|k\.n\.)"
+# Nhãn và câu hỏi do skill viết trong Claude Doc, xem references/claude-docs.md
+LABEL = re.compile(r"\((?:Claude\s+gợi|cần\s+nguồn)\)|(?m:^)[\s\-•●*]*(?:Hỏi|Đề\s+cần|Luận\s+điểm\s+lúc\s+này)\s*:[^\n]{0,40}|Hỏi\s+sau\s+khi\s+xong\s+mục")
+# Từ đầu câu viết hoa, dính vào tên trong trích dẫn dạng kể
+LEAD = re.compile(r"^(?:.*\s)?(?:(?:Theo|Như|Xem|Còn|Nhưng|Tuy|Khi|Trong|Và|Với|Ở|Sau|Trước|The|In|According|See|By)\s+)+")
 
 
 def norm(s):
     return re.sub(r"\s+", " ", unicodedata.normalize("NFC", s)).strip().lower()
+
+
+def capitals(who):
+    return [w for w in re.findall(r"[^\W\d_][\w'-]+", who) if w[0].isupper()]
+
+
+def persons(who):
+    who = re.sub(r"(?:và |& )?cộng sự|et al\.?", " ", who)
+    return [p.strip(" .") for p in re.split(r",|&|\bvà\b|\band\b", who) if capitals(p)]
+
+
+def named(person, authors):
+    """Tên trong bài có khớp phần tác giả của một mục không; "Trần Thị Bình" khớp "Trần, T. B."."""
+    if re.search(rf"(?<!\w){re.escape(person)}(?!\w)", authors, re.I):
+        return True
+    ws = capitals(person)
+    for w in ws if len(ws) > 1 else []:
+        rest = {x[0] for x in ws if x != w}
+        for m in re.finditer(rf"(?<!\w){re.escape(w)},\s*((?:[^\W\d_]\.[\s-]*)+)", authors):
+            initials = set(re.findall(r"[^\W\d_]", m.group(1)))
+            if initials <= rest or rest <= initials:
+                return True
+    return False
+
+
+def entries_of(ref_text):
+    """[(phần tác giả, các năm)] của từng mục kiểu tác giả–năm."""
+    out, at = [], 0
+    text = re.sub(r"https?://\S+", ". ", ref_text)
+    for m in re.finditer(rf"(?<!\w)\(([^()]*{YEAR}[^()]*)\)", text):
+        before = text[at:m.start()].strip()
+        # Tác giả đứng sau dấu chấm kết thúc mục trước; dấu chấm của chữ viết tắt (J.) thì không tính
+        who = re.split(r"(?:(?<=[^\W_]{2})|(?<=\d))[.]\s+", re.sub(r"(?<=[^\W_]{2})[.]$", "", before))[-1].strip(" ,")
+        at = m.end()
+        if who:
+            out.append((who, tuple(re.findall(YEAR, m.group(1)))))
+    return out
 
 
 def main():
@@ -65,11 +106,16 @@ def main():
     ph = [(p, m.group(0)) for p, l in rows for m in PLACEHOLDER.finditer(l)]
     print("\n".join(f"  trang {p}: {t}" for p, t in ph) or "  không thấy")
 
+    print("\nNhãn của Claude Doc còn sót:")
+    labels = [(p, re.sub(r"\s+", " ", m.group(0)).strip()) for p, text in enumerate(pages, 1) for m in LABEL.finditer(text)]
+    print("\n".join(f"  trang {p}: {t}" for p, t in labels) or "  không thấy")
+
     print("\nTrích dẫn và danh mục (cần đọc lại bằng mắt):")
     if refs_at is None:
         print(f"  KHÔNG THẤY danh mục '{a.danh_muc}'")
         return
-    body = re.sub(r"\s+", " ", " ".join(l for _, l in rows[:refs_at]))
+    heads = {n for n, _ in found}
+    body = re.sub(r"\s+", " ", " ".join("." if n in heads else l for n, (_, l) in enumerate(rows[:refs_at])))
     refs_end = min((n for n, _ in found if n > refs_at), default=len(rows))
     ref_text = re.sub(r"\s+", " ", " ".join(l for _, l in rows[refs_at + 1:refs_end]))
 
@@ -87,21 +133,22 @@ def main():
         for part in group.split(";"):
             m = re.match(rf"\s*(?:xem |theo |trích theo |see )?(\D+?),?\s*({YEAR})", part, re.I)
             if m and re.search(r"\w", m.group(1)):
-                cites.add((m.group(1).strip(" ,"), m.group(2)))
+                cites |= {(m.group(1).strip(" ,"), y) for y in re.findall(rf"(?<![\w.]){YEAR}", part)}
     for m in re.finditer(rf"([^\W\d_][\w.'-]*(?: (?:và|&|and|cộng sự|et al\.|[^\W\d_a-z][\w.'-]*))*)\s*\(({YEAR})", body):
-        cites.add((m.group(1), m.group(2)))
+        who = LEAD.sub("", m.group(1))
+        if any(w[0].isupper() for w in who.split()):
+            cites.add((who, m.group(2)))
 
-    def in_refs(who, year):
-        names = [w for w in re.findall(r"[^\W\d_][\w'-]+", who) if w[0].isupper()]
-        return any(re.search(rf"\b{re.escape(w)}\b[^()]{{0,300}}\({year}", ref_text) for w in names)
-
-    missing = sorted(c for c in cites if not in_refs(*c))
+    entries = entries_of(ref_text)
+    exact = {c: [e for e in entries if c[1] in e[1] and all(named(p, e[0]) for p in persons(c[0]))] for c in cites}
+    left = sorted(c for c in cites if not exact[c])
+    kin = {c: next((e[0] for e in entries if c[1] in e[1] and any(w in e[0] for w in capitals(c[0]))), None) for c in left}
     print(f"  Tìm được {len(cites)} trích dẫn trong bài.")
-    print("  Trích trong bài nhưng chưa khớp danh mục: " + ("; ".join(f"{w}, {y}" for w, y in missing) or "không"))
-    entries = re.findall(rf"([^\W\d_][\w'-]+)[^()]{{0,300}}?\(({YEAR})", ref_text)
-    cited_years = {(w.lower(), y) for who, y in cites for w in re.findall(r"[^\W\d_][\w'-]+", who)}
-    unused = [f"{w}, {y}" for w, y in entries if (w.lower(), y) not in cited_years]
-    print("  Có trong danh mục nhưng chưa thấy trích: " + ("; ".join(unused) or "không"))
+    print("  Trích trong bài nhưng chưa khớp danh mục: " + ("; ".join(f"{w}, {y}" for w, y in left if not kin[w, y]) or "không"))
+    print("  Trùng họ và năm nhưng khác tên: " + ("; ".join(f"{w}, {y} (danh mục ghi {kin[w, y]})" for w, y in left if kin[w, y]) or "không"))
+    used = [e for es in exact.values() for e in es]
+    print("  Có trong danh mục nhưng chưa thấy trích: " + ("; ".join(f"{who}, {'/'.join(ys)}" for who, ys in entries if (who, ys) not in used) or "không"))
+    print("  Máy có thể bỏ sót: vẫn phải tự đọc từng trích dẫn, so tên và từng năm với danh mục.")
 
 
 if __name__ == "__main__":

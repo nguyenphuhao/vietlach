@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
@@ -8,7 +8,8 @@ import { after, test } from "node:test";
 const plugin = path.resolve(import.meta.dirname, "..");
 const tmp = mkdtempSync(path.join(tmpdir(), "viet-lach-"));
 after(() => rmSync(tmp, { recursive: true, force: true }));
-const env = { ...process.env, VIET_LACH_HOME: tmp };
+const manifest = (version) => `data:application/json,${encodeURIComponent(JSON.stringify({ version }))}`;
+const env = { ...process.env, VIET_LACH_HOME: tmp, VIET_LACH_BAN_MOI: manifest("0.0.1") };
 const cli = (...args) => spawnSync(process.execPath, [path.join(plugin, "scripts/viet-lach.mjs"), ...args], { encoding: "utf8", env });
 const doc = "https://claude.ai/artifact/abc";
 
@@ -38,4 +39,25 @@ test("hook chỉ nạp lại cho phiên đã dùng viet-lach, và không vượt
   writeFileSync(path.join(tmp, "rules.md"), "dài ".repeat(5000));
   assert.ok(run().length < 10_000);
   assert.match(run(), /BỊ CẮT/);
+});
+
+test("sổ link: ID gõ nhầm không tạo bài mới, file hỏng không bị ghi đè, ngày phải có thật", () => {
+  const bai = path.join(tmp, "bai");
+  const typo = cli("bai", "bai-mott", "--buoc", "3");
+  assert.notEqual(typo.status, 0); assert.match(typo.stderr, /bai-mot/); assert.ok(!existsSync(path.join(bai, "bai-mott.json")));
+  assert.notEqual(cli("bai", "bai-mot", "--han", "2026-02-30").status, 0);
+  writeFileSync(path.join(bai, "bai-hong.json"), "{hỏng");
+  assert.match(cli("buoc-0").stdout, /FILE HỎNG[^\n]*bai-hong\.json/);
+  assert.notEqual(cli("bai", "bai-hong", "--ten", "x").status, 0);
+  assert.equal(readFileSync(path.join(bai, "bai-hong.json"), "utf8"), "{hỏng");
+  rmSync(path.join(bai, "bai-hong.json"));
+});
+
+test("Bước 0 báo khi có bản mới; bản cũ hơn hay mất mạng thì im lặng", () => {
+  const run = (url) => spawnSync(process.execPath, [path.join(plugin, "scripts/viet-lach.mjs"), "buoc-0"], { encoding: "utf8", env: { ...env, VIET_LACH_BAN_MOI: url } });
+  assert.match(run(manifest("99.10.0")).stdout, /CÓ BẢN MỚI 99\.10\.0/);
+  for (const url of [manifest("0.9.9"), manifest("lệnh lạ"), "http://127.0.0.1:1/x", ""]) {
+    const r = run(url);
+    assert.equal(r.status, 0); assert.doesNotMatch(r.stdout, /CÓ BẢN MỚI/);
+  }
 });

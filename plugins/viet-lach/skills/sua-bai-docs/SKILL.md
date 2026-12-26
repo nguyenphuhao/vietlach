@@ -12,9 +12,9 @@ Bài được viết trong **Claude Doc**. Google Docs hoặc Word chỉ dùng �
 
 ## 1. Từ dàn ý thành bài
 
-Thêm tab **Bài viết** vào Claude Doc của bài: các mục như tab Dàn ý, dưới mỗi mục là các ý đã chốt, bỏ nhãn `(Claude gợi)`, `(cần nguồn)`. Tab Dàn ý giữ nguyên để đối chiếu.
+Thêm tab **Bài viết** vào Claude Doc của bài: các mục như tab Dàn ý, dưới mỗi mục là các ý đã chốt. Bỏ nhãn `(Claude gợi)`; **giữ `(cần nguồn)`** cho tới khi ý đó có nguồn đã kiểm, hoặc người viết bỏ ý. Tab Dàn ý giữ nguyên để đối chiếu.
 
-Đi từng mục. Người viết tự viết các ý thành đoạn, viết đè lên gạch đầu dòng. Họ bí thì hỏi "nếu nói cho bạn cùng lớp nghe thì bạn nói câu này thế nào?" rồi giúp sửa câu đó. Đề cho phép và họ nhờ diễn đạt thì đề xuất từng câu, giữ giọng của họ, không viết nguyên đoạn khi họ chưa yêu cầu rõ. Đề không cho AI viết thì chỉ góp ý bằng comment.
+Đi từng mục. Người viết tự viết các ý thành đoạn, viết đè lên gạch đầu dòng. Họ bí thì hỏi "nếu nói cho bạn cùng lớp nghe thì bạn nói câu này thế nào?" rồi giúp sửa câu đó. Đề cho phép và họ nhờ diễn đạt thì đề xuất từng câu, giữ giọng của họ. Viết nguyên đoạn cần đủ hai điều: họ yêu cầu rõ **và** đề cho phép. Đề cấm, hoặc **đề không nói gì về AI** mà giảng viên chưa trả lời, thì chỉ góp ý bằng comment; "đề có cấm đâu" chưa phải là cho phép, sát hạn cũng vậy.
 
 ## 2. Đề xuất
 
@@ -43,7 +43,7 @@ Mỗi lượt có sửa bài thì ghi vào Ghi nhớ, phần *Claude đã góp g
 
 ## 4. Đưa sang bản nộp
 
-Khi mọi mục đã chốt, không còn đề xuất hay comment mở. Claude Docs không đặt được cỡ chữ, giãn dòng, khổ giấy, nên bản nộp làm ở nơi khác:
+Khi mọi mục đã chốt, không còn đề xuất, comment mở hay nhãn `(cần nguồn)`. Claude Docs không đặt được cỡ chữ, giãn dòng, khổ giấy, nên bản nộp làm ở nơi khác:
 
 1. Hỏi họ muốn Google Docs hay Word, trừ khi đề đã nói. Người viết tự xuất tab Bài viết từ menu ⋯ cạnh tên Doc, **Export**; hoặc nhờ Claude tạo Google Doc trong Drive của họ.
 2. Đọc `references/google-docs.md`, rồi định dạng theo đề: khổ giấy, font, cỡ, giãn dòng, lề, bìa, mục lục, số trang, danh mục tài liệu.

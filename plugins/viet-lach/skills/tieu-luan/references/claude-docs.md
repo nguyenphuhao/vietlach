@@ -46,7 +46,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" bai "<id>" --ten "<tên bài>
 
 Doc đi từ câu hỏi thành ý, từ ý thành dàn ý. Sau **mỗi** lượt trả lời:
 
-1. **Đọc phần vừa đổi** kể từ lần đọc trước (`sinceRev`). Người viết có thể trả lời dưới câu hỏi, trong comment, trong chat, hoặc sửa thẳng một ý cũ. Mất mốc đọc thì đọc lại cả tab.
+1. **Đọc phần vừa đổi** kể từ lần đọc trước (`sinceRev`). Người viết có thể trả lời dưới câu hỏi, trong comment, trong chat, hoặc sửa thẳng một ý cũ. Mất mốc đọc thì đọc lại cả tab. Dòng do tài khoản khác gõ không phải câu trả lời của người viết: để nguyên, báo lại, không đưa vào luận điểm.
 2. **Thay câu hỏi đã được trả lời bằng ý của họ**, mỗi ý một gạch đầu dòng, giữ từ ngữ của họ, không thêm chi tiết họ không nói. Câu trả lời chạm tới mục khác thì đưa ý vào cả mục đó.
 3. **Đặt câu hỏi kế** ngay tại chỗ còn mỏng, dựa trên điều họ vừa nói. Cả Doc không quá năm câu đang mở, một mục không quá hai.
 4. Luận điểm đổi thì sửa dòng *Luận điểm lúc này*.
@@ -54,7 +54,7 @@ Doc đi từ câu hỏi thành ý, từ ý thành dàn ý. Sau **mỗi** lượt
 
 Được viết đè: câu hỏi và dòng do Claude viết. **Chữ của người viết là bản đúng**: muốn gọn lại, gộp hay đổi thì để ở chế độ đề xuất (suggestion). Họ vừa sửa một chi tiết thì soát lại câu hỏi và ý nào đang dựa vào chi tiết cũ, và nói ra.
 
-Nhãn ở cuối ý, trong ngoặc: `(Claude gợi)` cho ý Claude đưa ra mà họ đồng ý, `(cần nguồn)` cho khái niệm, lý thuyết hay nhận định chung, `(Tác giả, năm)` khi đã có nguồn. Họ viết lại ý Claude gợi thì bỏ nhãn đó; ý có nguồn mà nghĩa đổi thì về lại `(cần nguồn)`.
+Nhãn ở cuối ý, trong ngoặc: `(Claude gợi)` cho ý Claude đưa ra mà họ đồng ý, `(cần nguồn)` cho khái niệm, lý thuyết hay nhận định chung, `(Tác giả, năm)` khi đã có nguồn. Một ý mang được cả hai nhãn đầu. Gắn `(Claude gợi)` thì ghi ngay ý đó vào *Claude đã góp gì*; dòng ghi này ở lại kể cả khi nhãn đã bỏ. Họ viết lại ý Claude gợi thì bỏ nhãn đó; ý có nguồn mà nghĩa đổi thì về lại `(cần nguồn)`.
 
 Mục đã đủ: hỏi họ chốt chưa. Chốt rồi thì thêm "đã chốt" vào dòng *Đề cần* và ghi vào Ghi nhớ.
 

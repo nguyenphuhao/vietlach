@@ -10,9 +10,11 @@ Làm theo `${CLAUDE_PLUGIN_ROOT}/rules.md` (đọc nếu chưa có trong phiên)
 
 ## Cách làm
 
+Từ 4 nguồn trở lên thì chia cho subagent đọc toàn văn, để PDF không chiếm chỗ trong phiên chính: đọc `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/subagent.md`. Kết quả của agent phải kiểm lại bằng máy trước khi ghi vào Doc.
+
 1. Đọc bài, lập danh sách mọi câu có trích dẫn, kể cả câu nêu số liệu mà không trích.
 2. Với từng câu, mở **toàn văn** nguồn và tìm đúng đoạn làm căn cứ. Tóm tắt (abstract) không đủ: phần kết quả thường kèm điều kiện mà tóm tắt bỏ qua.
-   **Chép câu làm căn cứ nguyên văn**, đúng ngôn ngữ của nguồn, ít nhất 5 từ. Chép từ toàn văn, không viết lại theo trí nhớ. Lược bớt thì dùng `...`. Căn cứ là số trong bảng thì ghi bảng, hàng, cột và dùng ảnh ở bước 5.
+   **Chép câu làm căn cứ nguyên văn**, đúng ngôn ngữ của nguồn, ít nhất 5 từ. Chép từ toàn văn, không viết lại theo trí nhớ. Lược bớt thì dùng `...`, nhưng không lược từ làm đổi nghĩa (*not*, *only*, *may*, *không*, *chỉ*, *trừ khi*) và không ghép các câu ở xa nhau. Câu người viết tự chép cũng phải kiểm như vậy. Căn cứ là số trong bảng thì ghi bảng, hàng, cột và dùng ảnh ở bước 5.
 
    Kiểm bằng máy:
 
@@ -21,7 +23,9 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-trich --pdf "/đường/
 ```
 
    - KHÔNG THẤY TRONG PDF: câu gốc đang sai, hoặc nhầm file. Đọc lại nguồn; không sửa câu gốc cho tới khi khớp mà không nhìn trang.
-   - CHƯA RÕ: PDF quét hoặc hỏng lớp chữ. Nhìn trang bằng mắt và nói rõ là kiểm bằng mắt.
+   - KHÁC DẤU: chữ khớp nhưng dấu âm, dấu thập phân, `%` hoặc `<` `>` khác bản gốc. Nhìn trang rồi chép lại cho đúng; dấu sai là số liệu sai.
+   - KHỚP TỪNG ĐOẠN, CÓ LƯỢC: đọc phần đã lược mà lệnh in ra. Lược mất từ làm đổi nghĩa thì chép lại cả câu.
+   - CHƯA RÕ: làm theo lý do lệnh in ra. PDF quét hoặc hỏng lớp chữ thì nhìn trang bằng mắt và nói rõ là kiểm bằng mắt.
    - Có dấu hiệu ở phần "so với câu gốc": bài đang nói khác câu gốc về số, chiều, nhân quả, phủ định hoặc mức chắc chắn. Đây là dấu hiệu từ việc so chữ, có thể báo nhầm, và **không có cảnh báo cũng chưa phải là đúng**. Bốn câu hỏi dưới đây vẫn phải tự trả lời.
 
 3. Trả lời 4 câu hỏi, mỗi câu một kết quả và một ghi chú ngắn:

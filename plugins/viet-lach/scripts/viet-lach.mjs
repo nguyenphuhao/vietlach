@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 // Các lệnh kiểm bằng máy và sổ link của từng bài. Không cần cài gói nào.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { changeWarnings, claimWarnings } from "./doi-nghia.mjs";
-import { essays, home, listEssays, plugin, python, rulesFile } from "./duong-dan.mjs";
+import { brokenEssays, essays, home, listEssays, plugin, python, rulesFile } from "./duong-dan.mjs";
+import { banMoi } from "./ban-moi.mjs";
 import { traNguon } from "./tra-nguon.mjs";
 
 const HELP = `Cách dùng: node viet-lach.mjs <lệnh>
   buoc-0                     in quy tắc, bài đang làm và link của nó
   bai <id> [--ten ..] [--doc <link Claude Doc>] [--google-doc <ID>] [--sources <ID thư mục>] [--han YYYY-MM-DD] [--buoc 1-7]
-                             ghi hoặc sửa link của bài, và chuyển sang làm bài đó
+                             ghi hoặc sửa link của bài, và chuyển sang làm bài đó; bài mới phải có --ten
   kiem-nguon --tac-gia .. --nam .. --ten .. [--doi ..]     nguồn có thật không, có bị rút không
   kiem-trich --pdf <file> --cau "câu gốc" [--bai "câu trong bài"]   câu gốc có đúng nguyên văn không, bài có nói quá không
   so-cau --truoc ".." --sau ".."     sửa câu có làm đổi nghĩa không
@@ -34,7 +35,7 @@ const run = (bin, args) => {
 };
 const py = () => (existsSync(python) ? python : "python3");
 
-function buoc0() {
+async function buoc0() {
   console.log(readFileSync(rulesFile(), "utf8"));
   const all = listEssays();
   console.log("===== Bài đang làm =====");
@@ -44,21 +45,32 @@ function buoc0() {
     console.log(all[0].doc ? "Đọc tab Ghi nhớ rồi tab Dàn ý của Claude Doc trước khi làm tiếp." : "CHƯA CÓ CLAUDE DOC: tạo ngay.");
     if (all.length > 1) console.log(`Bài khác: ${all.slice(1).map((e) => e.id).join(", ")}`);
   }
+  for (const f of brokenEssays()) console.log(`FILE HỎNG, không đọc được link: ${f}. Hỏi người viết link Doc rồi sửa file này, đừng tạo bài mới.`);
+  const newer = await banMoi();
+  if (newer) console.log(`CÓ BẢN MỚI ${newer} của plugin.`);
   // Bản trước 1.0 lưu bài trong website ở data/
   const old = path.join(home, "data");
   const left = existsSync(old) ? readdirSync(old, { withFileTypes: true }).filter((d) => d.isDirectory() && !all.some((e) => e.id === d.name)).map((d) => d.name) : [];
   if (left.length) console.log(`BÀI TỪ BẢN CŨ, chưa chuyển sang Claude Doc: ${left.map((id) => path.join(old, id)).join(", ")}`);
 }
 
+const realDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+
 function saveEssay() {
   const { values, positionals: [id] } = flags(["ten", "doc", "google-doc", "sources", "han", "buoc"]);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id ?? "")) die("ID bài chỉ gồm chữ thường không dấu, số, gạch ngang.");
   if (values.doc && !/^https:\/\/claude\.ai\//.test(values.doc)) die("--doc phải là link claude.ai của Claude Doc.");
-  if (values.han && !/^\d{4}-\d{2}-\d{2}$/.test(values.han)) die("--han phải có dạng YYYY-MM-DD.");
+  if (values.han && !realDate(values.han)) die("--han phải là ngày có thật, dạng YYYY-MM-DD.");
   if (values.buoc && !/^[1-7]$/.test(values.buoc)) die("--buoc từ 1 đến 7.");
-  const essay = { ...(listEssays().find((e) => e.id === id) ?? { id }), ...values };
+  const file = path.join(essays, `${id}.json`);
+  const all = listEssays();
+  const old = all.find((e) => e.id === id);
+  if (!old && existsSync(file)) die(`${file} đang hỏng. Sửa file này trước, ghi đè sẽ mất link Doc.`);
+  if (!old && !values.ten) die(`Chưa có bài "${id}".${all.length ? ` Đang có: ${all.map((e) => e.id).join(", ")}.` : ""} Bài mới thì thêm --ten.`);
+  const essay = { ...(old ?? { id }), ...values };
   mkdirSync(essays, { recursive: true });
-  writeFileSync(path.join(essays, `${id}.json`), JSON.stringify(essay, null, 2) + "\n");
+  writeFileSync(`${file}.tmp`, JSON.stringify(essay, null, 2) + "\n");
+  renameSync(`${file}.tmp`, file);
   console.log(JSON.stringify(essay, null, 2));
 }
 
@@ -73,6 +85,9 @@ async function checkSource() {
 
 const list = (title, warnings) => console.log(warnings.length ? `${title}:\n- ${warnings.join("\n- ")}` : `${title}: không thấy dấu hiệu nào. Chưa phải là đúng, vẫn phải tự đọc.`);
 
+/** Trả phần đã lược về chỗ dấu "...", để so với bài bằng câu đầy đủ. */
+const restore = (quote, cut = []) => cut.reduce((s, c) => s.replace(/\[?(?:\.{3}|…)\]?/, () => ` ${c} `), quote);
+
 function checkQuote() {
   const { values: v } = flags(["pdf", "cau", "bai"]);
   if (!v.pdf || !v.cau) die("Cần --pdf và --cau.");
@@ -80,8 +95,8 @@ function checkQuote() {
   const r = spawnSync(py(), [path.join(plugin, "scripts/kiem_trich.py"), "--pdf", v.pdf, "--cau", v.cau], { encoding: "utf8" });
   if (r.status !== 0) die(r.stderr || r.error?.message || "Không đọc được PDF.");
   const q = JSON.parse(r.stdout);
-  console.log(`${{ khop: `ĐÚNG NGUYÊN VĂN, trang PDF ${q.page}`, khong_thay: "KHÔNG THẤY TRONG PDF", chua_ro: "CHƯA RÕ" }[q.status]}. ${q.note}`);
-  if (v.bai) list("Câu trong bài so với câu gốc", claimWarnings(v.bai, v.cau));
+  console.log(`${{ khop: `${q.luoc ? "KHỚP TỪNG ĐOẠN, CÓ LƯỢC" : "ĐÚNG NGUYÊN VĂN"}, trang PDF ${q.page}`, khac_dau: `KHÁC DẤU, trang PDF ${q.page}`, khong_thay: "KHÔNG THẤY TRONG PDF", chua_ro: "CHƯA RÕ" }[q.status]}. ${q.note}`);
+  if (v.bai) list("Câu trong bài so với câu gốc", claimWarnings(v.bai, restore(v.cau, q.luoc)));
 }
 
 function compare() {

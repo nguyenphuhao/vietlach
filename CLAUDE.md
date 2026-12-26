@@ -7,3 +7,4 @@
 - Plugin phải chạy được khi cài thẳng từ repo. Tài liệu người dùng nằm ở `~/viet-lach/`, không bao giờ đưa vào repo.
 - Sửa plugin thì tăng `version` trong `plugins/viet-lach/.claude-plugin/plugin.json`.
 - Viết cho người viết ở mọi trường: không đưa tên trường, môn học, giảng viên, ID tài liệu hay thông tin cá nhân vào repo.
+- Sửa quy trình (bước, điều kiện qua bước, phép kiểm, nhãn, ranh giới) thì cập nhật luôn workflow design trên Claude Design trong cùng lượt, chưa cập nhật là chưa xong. Không đưa link design vào repo; không biết link thì hỏi.

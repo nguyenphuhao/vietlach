@@ -17,7 +17,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-tra-nop \
   --pdf bai.pdf --muc "1. MỞ ĐẦU" --muc "2. CƠ SỞ LÝ LUẬN" --danh-muc "TÀI LIỆU THAM KHẢO"
 ```
 
-Lấy tiêu đề mục từ Doc, chép đúng nguyên văn. Con số lấy từ kết quả script, không ước lượng. Script hiểu kiểu tác giả–năm và kiểu đánh số [1]. Mục đứng sau danh mục tài liệu (phụ lục, ghi chú AI) cũng khai bằng `--muc`. Phần khớp trích dẫn là gợi ý: mở bài xem lại từng mục nó báo.
+Lấy tiêu đề mục từ Doc, chép đúng nguyên văn. Con số lấy từ kết quả script, không ước lượng. Script hiểu kiểu tác giả–năm và kiểu đánh số [1]. Mục đứng sau danh mục tài liệu (phụ lục, ghi chú AI) cũng khai bằng `--muc`. Phần khớp trích dẫn là gợi ý, có thể báo nhầm **và bỏ sót**: xem lại từng mục nó báo, rồi tự đọc mọi trích dẫn trong bài, so tên và từng năm với danh mục.
 
 ## 2. Đối chiếu với đề
 
@@ -28,19 +28,21 @@ Dùng *Yêu cầu của đề* trong tab Ghi nhớ của Claude Doc. Số trang 
 - [ ] Độ dài, cấu trúc, các mục bắt buộc
 - [ ] Trang bìa, font, cỡ chữ, giãn dòng, lề, đánh số trang
 - [ ] Mục lục khớp tiêu đề và số trang trong PDF
-- [ ] Không còn placeholder, chữ đỏ, comment chưa xử lý
+- [ ] Không còn placeholder, chữ đỏ, comment chưa xử lý, nhãn `(cần nguồn)` `(Claude gợi)`, dòng *Đề cần* hay câu hỏi của Claude. Xoá nhãn `(cần nguồn)` mà không thêm nguồn thì vẫn là chưa đạt
 - [ ] Trích dẫn và danh mục khớp hai chiều
 - [ ] Chạy lại `kiem-nguon` cho từng nguồn: không còn nguồn bị rút, lệch thông tin hoặc chưa rõ; nguồn "không thấy" đã được xác nhận bằng trang gốc
-- [ ] Mọi câu gốc đã khớp nguyên văn hoặc ghi rõ là kiểm bằng mắt; cảnh báo còn lại đã được đọc và giải thích
+- [ ] Chạy lại `kiem-trich` với `--bai` là **câu cuối cùng trong PDF**, vì bước 4 kiểm khi mới có dàn ý. Mọi câu gốc đã khớp nguyên văn hoặc ghi rõ là kiểm bằng mắt; cảnh báo còn lại đã được đọc và giải thích
 - [ ] Mọi câu trích đã qua `viet-lach:kiem-chung-trich-dan`, không còn "chưa kiểm" hay "không đạt"
 - [ ] Không còn đề xuất đang mở trong Claude Doc và bản nộp (kể cả của người khác), không còn comment chờ trả lời
 - [ ] Tên file và cách nộp đúng yêu cầu
 
 Xem PDF bằng mắt (dựng ảnh từng trang bằng `pdftoppm`) để thấy bảng vỡ, tiêu đề rơi cuối trang.
 
+Bài dài hoặc điểm cao thì giao cho một subagent đọc PDF như một giảng viên khó tính, chỉ đưa đề và bài, không đưa quá trình làm: 5 chỗ yếu nhất, mỗi chỗ kèm câu trong bài. Cách giao: `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/subagent.md`. Người viết quyết định sửa chỗ nào.
+
 ## 3. Ghi chú sử dụng AI
 
-So ghi chú trong bài với những gì đã làm thật: phần *Claude đã góp gì* trong tab Ghi nhớ, và các ý còn nhãn `(Claude gợi)` trong tab Dàn ý. Ghi chú nói nhẹ hơn thực tế thì báo người viết và đề xuất câu đúng. Đề không có quy định thì nhắc hỏi giảng viên.
+So ghi chú trong bài với những gì đã làm thật: phần *Claude đã góp gì* trong tab Ghi nhớ, và các ý còn nhãn `(Claude gợi)` trong tab Dàn ý. Bài chưa có ghi chú, hoặc ghi chú nói nhẹ hơn thực tế, thì báo người viết và đề xuất câu đúng. Đề không có quy định thì nhắc hỏi giảng viên.
 
 ## 4. Báo cáo
 

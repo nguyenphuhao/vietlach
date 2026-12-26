@@ -13,12 +13,13 @@ export const rulesFile = () => {
   const own = path.join(home, "rules.md");
   return existsSync(own) ? own : path.join(plugin, "rules.md");
 };
+const read = (file) => { try { return JSON.parse(readFileSync(file, "utf8")); } catch { return null; } };
+const files = () => (existsSync(essays) ? readdirSync(essays).filter((f) => f.endsWith(".json")).map((f) => path.join(essays, f)) : []);
+export const brokenEssays = () => files().filter((f) => !read(f));
 /** Các bài, bài vừa dùng gần nhất đứng đầu. Nội dung nằm trong Claude Doc; đây chỉ giữ đường link. */
 export function listEssays() {
-  if (!existsSync(essays)) return [];
-  return readdirSync(essays)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => ({ file: path.join(essays, f), at: statSync(path.join(essays, f)).mtimeMs }))
+  return files()
+    .map((file) => ({ file, at: statSync(file).mtimeMs }))
     .sort((a, b) => b.at - a.at)
-    .flatMap(({ file }) => { try { return [JSON.parse(readFileSync(file, "utf8"))]; } catch { return []; } });
+    .flatMap(({ file }) => read(file) ?? []);
 }

@@ -16,6 +16,23 @@ claude plugin install viet-lach@viet-lach
 
 Bật connector **Claude Docs** trong Claude. Google Drive, Google Docs, web lớp và Claude in Chrome là tuỳ chọn, dùng khi tải nguồn và định dạng bản nộp. Các lệnh kiểm PDF cần thêm poppler, Python, Pillow: Claude hỏi trước khi cài, lúc cần tới.
 
+## Tự cập nhật
+
+Claude Code tắt tự cập nhật với marketplace ngoài, và plugin không tự bật được. Bật một lần: gõ `/plugin`, vào **Marketplaces**, chọn `viet-lach`, bật auto-update. Hoặc thêm vào `~/.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "viet-lach": {
+      "source": { "source": "github", "repo": "nguyenphuhao/vietlach" },
+      "autoUpdate": true
+    }
+  }
+}
+```
+
+Chưa bật thì khi bắt đầu làm bài, Claude vẫn báo nếu có bản mới. Việc này chỉ tải số phiên bản từ GitHub; đặt biến môi trường `VIET_LACH_BAN_MOI` thành chuỗi rỗng để tắt.
+
 ## Dùng
 
 Trong Claude Code:
@@ -50,10 +67,11 @@ Trả lời ngay dưới câu hỏi, comment vào một câu, hoặc nhắn tron
 | Lệnh | Kiểm gì |
 |---|---|
 | `kiem-nguon` | Nguồn có trong OpenAlex, Crossref, DataCite không, thông tin có khớp không, bài có bị rút không |
-| `kiem-trich` | Câu gốc có đúng nguyên văn trong PDF không; câu trong bài có lệch số, chiều, nhân quả so với câu gốc không |
+| `kiem-trich` | Câu gốc có đúng nguyên văn trong PDF không, kể cả dấu âm, `<` `>` và phần bị lược; câu trong bài có lệch số, chiều, nhân quả so với câu gốc không |
+| `kiem-tra-nop` | Bản PDF còn nhãn hay chỗ trống không, trích dẫn có khớp tên và năm với danh mục không |
 | `so-cau` | Sửa câu có đổi số, mất trích dẫn, mất từ dè dặt, đảo ý không |
 
-Hai phép sau so chữ, không hiểu nghĩa: chúng chỉ ra chỗ cần đọc lại, không thay được việc đọc. `kiem-nguon` gửi tác giả, năm, tên bài, DOI tới ba dịch vụ trên, không gửi nội dung bài.
+Ba phép sau so chữ, không hiểu nghĩa: chúng chỉ ra chỗ cần đọc lại, không thay được việc đọc. `kiem-nguon` gửi tác giả, năm, tên bài, DOI tới ba dịch vụ trên, không gửi nội dung bài.
 
 ## Dữ liệu
 

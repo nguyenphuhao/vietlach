@@ -37,3 +37,12 @@ test("bài nói quá câu gốc, kể cả khi câu gốc tiếng Anh", () => {
   assert.deepEqual(claimWarnings("Kỳ vọng có liên quan đến kiệt sức, r = 0,20 (Lee, 2020).", "Expectations were related to burnout (r = .20)."), []);
   assert.deepEqual(claimWarnings("bất kỳ", ""), []);
 });
+
+test("dấu của con số, dấu so sánh và trích dẫn thêm hay đổi", () => {
+  has(changeWarnings("Hệ số r = -0,30.", "Hệ số r = 0,30."), /Số liệu đổi: -0,30 → 0,30/);
+  has(changeWarnings("Kết quả p > 0,05.", "Kết quả p < 0,05."), /Dấu so sánh đổi/);
+  has(changeWarnings("Học sinh ngủ ít.", "Học sinh ngủ ít (Lê, 2021)."), /Thêm trích dẫn: \(Lê, 2021\)/);
+  has(changeWarnings("Bowlby (1969) nói vậy.", "Ainsworth (1969) nói vậy."), /Mất trích dẫn: Bowlby \(1969\)/);
+  has(claimWarnings("Tương quan r = 0,30.", "The correlation was r = -.30."), /0,30/);
+  assert.deepEqual(changeWarnings("Khảo sát năm 2019-2020, r = −0,30.", "Khảo sát năm 2019–2020, r = -0.30."), []);
+});
