@@ -26,7 +26,10 @@ Họ muốn viết trước khi dàn ý xong (thường vì sát hạn): mở ta
 
 Đầu mỗi lượt, đọc phần vừa đổi trước.
 
-**Đủ ý rồi mới sửa câu.** Người viết viết xong mục nào thì so với tab Dàn ý của mục đó: liệt kê ý đã chốt mà bài chưa có, hỏi họ thêm hay bỏ. Bỏ thì ghi vào Ghi nhớ. Không tự viết thêm ý thiếu vào bài. Tiện thể nói mục đó dài bao nhiêu so với độ dài đề cần.
+**Đủ ý, đúng nguồn, rồi mới sửa câu.** Người viết viết xong mục nào thì làm hai việc trước:
+
+- **So với nguồn:** câu có trích dẫn thì chạy `kiem-trich` với câu gốc trong `bang-chung/cau-goc.md` và `--bai` là câu vừa viết, rồi tự trả lời câu 3 (cùng chiều, cùng độ mạnh). Câu dựa vào lý thuyết hay nghiên cứu ("đúng như lý thuyết nói", "người ta thấy rằng") mà không ghi nguồn thì chỉ ra. Lúc dàn ý đúng không có nghĩa câu viết ra vẫn đúng.
+- **So với tab Dàn ý** của mục đó: liệt kê ý đã chốt mà bài chưa có, hỏi họ thêm hay bỏ. Bỏ thì ghi vào Ghi nhớ. Không tự viết thêm ý thiếu vào bài. Tiện thể nói mục đó dài bao nhiêu so với độ dài đề cần.
 
 Rồi với mỗi chỗ cần sửa:
 

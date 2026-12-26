@@ -41,7 +41,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-trich --pdf "/đường/
 
    Kết quả là *đạt*, *lưu ý*, *không đạt* hoặc *chưa kiểm*. Chưa có toàn văn thì là chưa kiểm, không đoán.
 
-4. Lưu câu gốc vào `bang-chung/cau-goc.md` trong thư mục của bài: nguồn, trang in, trang PDF, câu gốc nguyên văn. Bảng Nguồn chỉ ghi diễn ý, mà bước 7 phải chạy lại `kiem-trich` với đúng câu này.
+4. Câu gốc lấy từ phần kết quả hoặc thân bài, không lấy từ tóm tắt. Mới đọc một phần bài thì nguồn ở bảng "chưa đọc đủ", ghi đã đọc trang nào. Lưu câu gốc vào `bang-chung/cau-goc.md` trong thư mục của bài: nguồn, trang in, trang PDF, câu gốc nguyên văn. Bảng Nguồn chỉ ghi diễn ý, mà bước 7 phải chạy lại `kiem-trich` với đúng câu này.
 5. Ghi cả **trang in** (số in trên giấy, dùng để trích) và **trang PDF** (để mở nhanh).
 
 ## Khi nguồn nói ngược ý của bài
