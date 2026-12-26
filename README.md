@@ -81,7 +81,7 @@ Bài nằm trong Claude Doc ở tài khoản Claude của bạn, mặc định c
 
 Dùng bản 0.x có website: bài cũ vẫn còn nguyên ở `~/viet-lach/data/`. Bước 0 nhắc và hỏi bạn trước khi chuyển sang Claude Doc.
 
-Sau khi phiên bị compact, hook `SessionStart` nạp lại quy tắc và link bài, cho những phiên đã dùng skill `viet-lach`. Giữ `rules.md` dưới 6.000 ký tự.
+Sau khi phiên bị compact, hook `SessionStart` luôn nạp lại quy tắc, cho mọi phiên đã đụng tới Viết Lách (gọi skill, chạy lệnh, hoặc có link Doc của bài), kèm link của đúng bài phiên đó đang làm. Giữ `rules.md` dưới 6.000 ký tự.
 
 ## Phát triển
 

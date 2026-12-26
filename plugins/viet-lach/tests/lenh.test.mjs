@@ -61,13 +61,23 @@ test("so-cau báo khi sửa làm đổi nghĩa, và không hứa là đúng", ()
   assert.notEqual(cli("so-cau", "--truoc", "x").status, 0);
 });
 
-test("hook chỉ nạp lại cho phiên đã dùng viet-lach, và không vượt 10.000 ký tự", () => {
+test("hook luôn nạp lại cho phiên đã đụng tới viet-lach, đúng bài, và không vượt 10.000 ký tự", () => {
   const transcript = path.join(tmp, "t.jsonl");
   const run = () => spawnSync(process.execPath, [path.join(plugin, "hooks/nap-lai.mjs")], { input: JSON.stringify({ source: "compact", transcript_path: transcript }), encoding: "utf8", env }).stdout;
   writeFileSync(transcript, '{"text":"có nhắc viet-lach:tieu-luan trong danh sách skill"}\n');
   assert.equal(run(), "");
+  // gọi skill mà chưa thấy link Doc: vẫn nạp quy tắc, nhưng không đoán bài
   writeFileSync(transcript, '{"input":{"skill":"viet-lach:tieu-luan"}}\n');
-  assert.match(run(), /Quy tắc làm tiểu luận[^]*claude\.ai\/artifact\/abc/);
+  assert.match(run(), /Quy tắc làm tiểu luận[^]*Chưa rõ phiên này làm bài nào[^]*bai-mot/);
+  // chỉ chạy lệnh, hoặc chỉ có link Doc, cũng là đang dùng
+  writeFileSync(transcript, '{"command":"node scripts/viet-lach.mjs kiem-nguon"}\n');
+  assert.match(run(), /Quy tắc làm tiểu luận/);
+  // hai bài: lấy bài có link xuất hiện sau cùng trong phiên, không phải bài vừa ghi trên máy
+  cli("bai", "bai-hook", "--ten", "Bài hook", "--doc", "https://claude.ai/artifact/XyZ9hook");
+  writeFileSync(transcript, '{"text":"https://claude.ai/artifact/XyZ9hook"}\n{"text":"xem https://claude.ai/artifact/abc"}\n{"text":"tiếp"}\n');
+  assert.match(run(), /Quy tắc làm tiểu luận[^]*"id":"bai-mot"/);
+  assert.doesNotMatch(run(), /bai-hook/);
+  rmSync(path.join(tmp, "bai/bai-hook.json"));
   writeFileSync(path.join(tmp, "rules.md"), "dài ".repeat(5000));
   assert.ok(run().length < 10_000);
   assert.match(run(), /BỊ CẮT/);

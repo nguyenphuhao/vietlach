@@ -54,7 +54,7 @@ Lưu đúng những mục họ đồng ý: `viet-lach.mjs bai "<id>" --quyen "do
 
 Hộp thoại xin phép của Claude Code, của trình duyệt và hộp thoại lưu file là của ứng dụng, skill không tắt được. Nói trước điều này. Người viết muốn bớt thì tự chỉnh trong phần quyền của ứng dụng; Claude không tự nới quyền cho mình.
 
-Sau mỗi lần compact, hook nạp lại quy tắc và link. Không thấy phần đó thì chạy lại Bước 0.
+Sau mỗi lần compact, hook luôn nạp lại quy tắc và link của bài. Không thấy phần đó thì chạy lại Bước 0 trước khi làm bất cứ việc gì. Hook báo chưa rõ bài nào thì hỏi người viết.
 
 ## Chưa có bài
 
