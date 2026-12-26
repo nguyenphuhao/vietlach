@@ -14,6 +14,7 @@ Một nguồn chỉ được ghi vào danh sách khi đã mở được trang c�
 
 - **Đi từng ý một** trong tab Dàn ý, theo thứ tự trong bài, chỉ những ý có nhãn `(cần nguồn)`. Với mỗi ý: tìm, tra có thật, thêm một dòng vào bảng ở tab Nguồn, đổi nhãn thành `(Tác giả, năm)`, rồi mới sang ý kế. Người viết thấy bài đầy dần, và phiên có đứt giữa chừng cũng không mất phần đã tìm.
 - Từ 4 ý cần nguồn trở lên thì chia cho subagent tìm song song: đọc `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/subagent.md`. Chỉ phiên chính ghi vào Doc.
+- Đếm số nguồn đề đòi. Ý có nhãn `(cần nguồn)` ít hơn số đó thì hỏi người viết còn ý nào đang dựa vào điều đọc được, hoặc tìm nguồn cho lý thuyết và cách giải thích khác. Không trích thêm cho đủ số.
 - Một nguồn dùng được cho nhiều ý thì gắn cho từng ý, sau khi xem nó có thật sự ủng hộ ý đó không.
 - Chưa có dàn ý được duyệt thì chỉ tìm nhanh vài bài để định hướng, rồi quay về `viet-lach:dung-lap-luan`. **Sát hạn (từ 3 ngày) thì tìm song song luôn:** gắn `(cần nguồn)` cho các ý ít khả năng đổi trước, rồi tìm cho các ý đó.
 - Nguồn sơ cấp trước. Bài tổng quan dùng để lần ra bài gốc, rồi đọc bài gốc.

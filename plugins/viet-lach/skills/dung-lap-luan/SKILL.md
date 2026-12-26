@@ -87,8 +87,8 @@ Mục có đủ ý theo dòng *Đề cần* thì:
 
 1. Xếp các ý theo thứ tự trình bày. Đổi thứ tự, gộp hay gọn chữ của họ thì để ở **chế độ đề xuất** trong Doc.
 2. Hỏi: "Mục này đúng ý bạn chưa, còn thiếu gì?"
-3. Họ nói rõ là chốt thì đánh dấu, ghi vào tab Ghi nhớ.
-4. Hỏi một câu để biết họ tự bảo vệ được không, vd. "Nếu thầy hỏi vì sao không giải thích theo hướng kia, bạn nói gì?". Không nói được thì mục đó chưa chốt.
+3. Họ nói chốt thì hỏi một câu để biết họ tự bảo vệ được không, vd. "Nếu thầy hỏi vì sao không giải thích theo hướng kia, bạn nói gì?". Họ chốt nhiều mục một lúc thì chỉ hỏi **một** câu, vào mục gánh luận điểm.
+4. Trả lời được thì mới đánh dấu "đã chốt" và ghi vào tab Ghi nhớ. Không được thì nói mục đó còn thiếu gì, chưa đánh dấu.
 
 Độ dài theo bài: bài vài trang chỉ cần 3–4 câu cho cả bài; tiểu luận dài thì đi đủ từng mục.
 
