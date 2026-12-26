@@ -19,6 +19,11 @@ test("sổ link: thêm, sửa từng trường, bài vừa ghi thành bài đang
   assert.match(cli("buoc-0").stdout, /CHƯA CÓ CLAUDE DOC[^]*CHƯA CÓ NGÀNH/);
   assert.equal(JSON.parse(cli("bai", "bai-hai", "--ten", "Bài hai", "--nganh", "Luật").stdout.split("\nThư mục")[0]).nganh, "Luật");
   assert.doesNotMatch(cli("buoc-0").stdout, /CHƯA CÓ NGÀNH/);
+  assert.match(cli("buoc-0").stdout, /CHƯA XIN QUYỀN/);
+  assert.notEqual(cli("bai", "bai-hai", "--quyen", "doc,xoa").status, 0);
+  assert.equal(cli("bai", "bai-hai", "--quyen", "").status, 0);
+  assert.doesNotMatch(cli("buoc-0").stdout, /CHƯA XIN QUYỀN/);
+  assert.match(cli("bai", "bai-hai", "--quyen", "doc,tai").stdout, /"quyen": "doc,tai"/);
   const saved = cli("bai", "bai-mot", "--doc", doc, "--buoc", "2").stdout;
   assert.deepEqual(JSON.parse(saved.slice(0, saved.lastIndexOf("}") + 1)), { id: "bai-mot", ten: "Bài một", han: "2027-01-02", doc, buoc: "2" });
   const folder = path.join(tmp, "bai/bai-mot");

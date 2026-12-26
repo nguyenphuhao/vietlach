@@ -18,7 +18,7 @@ Người viết tự tải được bài nào thì bỏ vào `nguon/`. Đầu b�
 
 ## Trên Google Drive
 
-Tạo khi đưa bài sang Google Docs, hoặc sớm hơn nếu người viết muốn. Nói trước sẽ tạo thư mục tên gì và tải lên những file nào, họ đồng ý rồi mới làm:
+Tạo khi đưa bài sang Google Docs, hoặc sớm hơn nếu người viết muốn. Đã có quyền `drive` thì làm rồi báo lại. Chưa có thì nói sẽ tạo thư mục tên gì, tải lên file nào, và hỏi:
 
 ```
 <Tên bài>/

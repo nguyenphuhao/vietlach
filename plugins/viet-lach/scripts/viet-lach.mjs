@@ -11,7 +11,7 @@ import { traNguon } from "./tra-nguon.mjs";
 
 const HELP = `Cách dùng: node viet-lach.mjs <lệnh>
   buoc-0                     in quy tắc, bài đang làm và link của nó
-  bai <id> [--ten ..] [--nganh ..] [--doc <link Claude Doc>] [--google-doc <ID>] [--drive <ID thư mục bài>] [--sources <ID thư mục Nguồn>] [--han YYYY-MM-DD] [--buoc 1-7]
+  bai <id> [--ten ..] [--nganh ..] [--doc <link Claude Doc>] [--google-doc <ID>] [--drive <ID thư mục bài>] [--sources <ID thư mục Nguồn>] [--han YYYY-MM-DD] [--buoc 1-7] [--quyen "doc,tai,trinh-duyet,agent,drive"]
                              ghi hoặc sửa link của bài, tạo thư mục trên máy, và chuyển sang làm bài đó; bài mới phải có --ten
   kiem-nguon --tac-gia .. --nam .. --ten .. [--doi ..]     nguồn có thật không, có bị rút không
   kiem-trich --pdf <file> --cau "câu gốc" [--bai "câu trong bài"]   câu gốc có đúng nguyên văn không, bài có nói quá không
@@ -43,6 +43,7 @@ async function buoc0() {
   else {
     console.log(JSON.stringify(all[0], null, 2));
     console.log(all[0].doc ? "Đọc tab Ghi nhớ rồi tab Dàn ý của Claude Doc trước khi làm tiếp." : "CHƯA CÓ CLAUDE DOC: tạo ngay.");
+    if (all[0].quyen === undefined) console.log("CHƯA XIN QUYỀN: hỏi một lần theo mục \"Xin quyền một lần\".");
     if (!all[0].nganh) console.log("CHƯA CÓ NGÀNH: xác nhận với người viết rồi lưu bằng --nganh.");
     const sources = path.join(folder(all[0].id), "nguon");
     const pdfs = existsSync(sources) ? readdirSync(sources).filter((f) => /\.pdf$/i.test(f)) : [];
@@ -62,14 +63,19 @@ async function buoc0() {
 const folder = (id) => path.join(essays, id);
 const makeFolders = (id) => ["de", "nguon", "bang-chung", "bai-nop"].forEach((d) => mkdirSync(path.join(folder(id), d), { recursive: true }));
 
+/** Các việc người viết cho làm mà không hỏi lại, xem skills/tieu-luan/SKILL.md. */
+const QUYEN = ["doc", "tai", "trinh-duyet", "agent", "drive"];
+
 const realDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 
 function saveEssay() {
-  const { values, positionals: [id] } = flags(["ten", "nganh", "doc", "google-doc", "drive", "sources", "han", "buoc"]);
+  const { values, positionals: [id] } = flags(["ten", "nganh", "doc", "google-doc", "drive", "sources", "han", "buoc", "quyen"]);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id ?? "")) die("ID bài chỉ gồm chữ thường không dấu, số, gạch ngang.");
   if (values.doc && !/^https:\/\/claude\.ai\//.test(values.doc)) die("--doc phải là link claude.ai của Claude Doc.");
   if (values.han && !realDate(values.han)) die("--han phải là ngày có thật, dạng YYYY-MM-DD.");
   if (values.buoc && !/^[1-7]$/.test(values.buoc)) die("--buoc từ 1 đến 7.");
+  const la = (values.quyen || "").split(",").filter((q) => q && !QUYEN.includes(q));
+  if (la.length) die(`--quyen chỉ nhận: ${QUYEN.join(", ")}. Không nhận: ${la.join(", ")}.`);
   const file = path.join(essays, `${id}.json`);
   const all = listEssays();
   const old = all.find((e) => e.id === id);

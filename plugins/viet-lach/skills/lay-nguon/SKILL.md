@@ -20,7 +20,7 @@ Một nguồn chỉ được ghi vào danh sách khi đã mở được trang c�
 - **Không trích slide bài giảng, Wikipedia, blog.** Cơ sở lý thuyết trích từ sách hoặc giáo trình (kèm số trang), nhận định về thực tế trích từ báo cáo khoa học, hoặc loại nguồn mạnh của ngành (văn bản luật, tác phẩm gốc, số liệu thống kê chính thức). Slide dùng để biết giảng viên dạy khái niệm nào và lần ra sách gốc, thường ở trang tài liệu tham khảo cuối slide. Đề bắt buộc dùng tài liệu học phần thì ưu tiên giáo trình của môn; chỉ có slide thì nói với người viết, để họ hỏi giảng viên.
 - Sách kinh điển chưa đọc được bản gốc thì trích giáo trình đã đọc, theo dạng "dẫn theo", không ghi như đã đọc bản gốc.
 - Tìm cả nghiên cứu cho kết quả ngược (nguồn làm lung lay luận cứ thì báo người viết và quay lại bước 2, không giấu), và nghiên cứu trên mẫu gần với đề tài (cùng nước, cùng lứa tuổi).
-- Báo người viết theo từng mục của bài: ý nào đã có nguồn (kèm link và một dòng "vì sao hợp"), ý nào chưa thấy. Họ chọn trước khi tải nhiều.
+- Báo người viết theo từng mục của bài: ý nào đã có nguồn (kèm link và một dòng "vì sao hợp"), ý nào chưa thấy. Đã có quyền `tai` thì tải luôn trong giới hạn; chưa có thì hỏi trước khi tải.
 
 ## Tìm ở đâu
 
