@@ -93,6 +93,8 @@ Soi từng ý trước khi chốt mục:
 
 ## Chốt từng mục
 
+Ý sửa qua comment thì chốt ngay trong luồng đó trước khi sang ý khác (`claude-docs.md`, mục "Comment"). Tới lúc chốt mục, nhắc lại các ý còn ở *Đang chờ quyết*; ý đã chốt riêng thì không hỏi lại.
+
 Mục có đủ ý theo dòng *Đề cần* thì:
 
 1. Xếp các ý theo thứ tự trình bày. Đổi thứ tự, gộp hay gọn chữ của họ thì để ở **chế độ đề xuất** trong Doc.
