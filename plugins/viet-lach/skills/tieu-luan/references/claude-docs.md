@@ -32,7 +32,13 @@ Trả lời ngay dưới câu hỏi, câu nào trước cũng được. Muốn n
 - Bìa, mục lục, danh mục tài liệu chỉ cần dòng *Đề cần*.
 - Không tự điền ý thay người viết.
 
-**Nguồn**: bảng `Ý | Nguồn | Câu gốc và trang | Kiểm chứng`, ban đầu trống.
+**Nguồn**: ban đầu trống, rồi chia hai bảng, xếp theo ý trong bài:
+
+- *Đã đọc toàn văn, dùng được*: `Ý trong bài | Nguồn (có link) | Nói gì, trang nào | Viết tới mức nào`. Cột cuối ghi giới hạn: đối tượng, tương quan hay nhân quả, nguồn ngược chiều, câu nào không được viết.
+- *Chưa đọc đủ, chưa trích được*: `Ý trong bài | Nguồn | Cần làm`.
+- Cuối tab: ý nào vẫn thiếu nguồn, đã tìm ở đâu.
+
+*Nói gì* là diễn ý, ghi rõ như vậy ở đầu tab để không ai chép nhầm thành câu trích. Nguồn đổi mức đọc thì chuyển bảng, không để trùng hai nơi.
 
 **Ghi nhớ**: bốn phần ngắn. *Yêu cầu của đề* (kèm vị trí, hạn nộp và nguồn của hạn đó), *Đã chốt* (kèm ngày), *Hỏi giảng viên*, *Claude đã góp gì* (để viết ghi chú dùng AI cho đúng). Đây là thứ duy nhất còn lại sau khi phiên bị compact, nên cập nhật sau mỗi điều chốt.
 

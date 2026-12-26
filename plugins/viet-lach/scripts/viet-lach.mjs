@@ -60,7 +60,7 @@ async function buoc0() {
 
 /** Thư mục của bài: đề, PDF nguồn, bản nộp. Tạo lại nếu thiếu, không đụng file đang có. */
 const folder = (id) => path.join(essays, id);
-const makeFolders = (id) => ["de", "nguon", "bai-nop"].forEach((d) => mkdirSync(path.join(folder(id), d), { recursive: true }));
+const makeFolders = (id) => ["de", "nguon", "bang-chung", "bai-nop"].forEach((d) => mkdirSync(path.join(folder(id), d), { recursive: true }));
 
 const realDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 
@@ -81,7 +81,7 @@ function saveEssay() {
   renameSync(`${file}.tmp`, file);
   makeFolders(id);
   console.log(JSON.stringify(essay, null, 2));
-  console.log(`Thư mục: ${folder(id)} (de, nguon, bai-nop)`);
+  console.log(`Thư mục: ${folder(id)} (de, nguon, bang-chung, bai-nop)`);
 }
 
 async function checkSource() {

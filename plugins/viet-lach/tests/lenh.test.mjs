@@ -22,7 +22,7 @@ test("sổ link: thêm, sửa từng trường, bài vừa ghi thành bài đang
   const saved = cli("bai", "bai-mot", "--doc", doc, "--buoc", "2").stdout;
   assert.deepEqual(JSON.parse(saved.slice(0, saved.lastIndexOf("}") + 1)), { id: "bai-mot", ten: "Bài một", han: "2027-01-02", doc, buoc: "2" });
   const folder = path.join(tmp, "bai/bai-mot");
-  for (const d of ["de", "nguon", "bai-nop"]) assert.ok(existsSync(path.join(folder, d)), d);
+  for (const d of ["de", "nguon", "bang-chung", "bai-nop"]) assert.ok(existsSync(path.join(folder, d)), d);
   writeFileSync(path.join(folder, "nguon/A - 2020.pdf"), "x");
   assert.equal(cli("bai", "bai-mot", "--drive", "abc", "--sources", "def").status, 0);
   assert.equal(readFileSync(path.join(folder, "nguon/A - 2020.pdf"), "utf8"), "x");

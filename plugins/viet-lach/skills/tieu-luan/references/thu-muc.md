@@ -10,6 +10,7 @@ Có **trước khi brainstorm**, để đề, nguồn và bản nộp có chỗ 
 ~/viet-lach/bai/<id>/
   de/        đề, hướng dẫn trình bày, bài mẫu, slide
   nguon/     PDF nguồn: Tác giả - Năm - Tên bài.pdf
+  bang-chung/ ảnh trang nguồn đã tô màu
   bai-nop/   bản Word, PDF đã xuất
 ```
 

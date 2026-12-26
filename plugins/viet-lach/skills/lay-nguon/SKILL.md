@@ -75,8 +75,8 @@ Xem bị chặn kiểu nào rồi làm đúng kiểu đó. **Không vượt CAPT
 
 | Dấu hiệu | Cách làm |
 |---|---|
-| Lệnh không kết nối được hoặc trả trang HTML, trình duyệt mở bình thường | Tải bằng trình duyệt như trên |
-| 403, trang "Attention Required", "Just a moment", CAPTCHA | Dừng ở trang đó. Tìm bản mở ở nơi khác: PubMed Central (`https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/<PMCID>/unicode` cho chữ toàn văn), kho lưu trữ của trường tác giả, trang tác giả tự đăng |
+| Lệnh bị 403, không kết nối được hoặc trả trang HTML | **Mở bằng trình duyệt trước khi kết luận.** Mở được thì tải như trên |
+| Trình duyệt cũng ra trang "Attention Required", "Just a moment", CAPTCHA | Dừng ở trang đó. Tìm bản mở ở nơi khác: PubMed Central (`https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/<PMCID>/unicode` cho chữ toàn văn), kho lưu trữ của trường tác giả, trang tác giả tự đăng |
 | 429, 5xx | Đợi, thử lại một lần. Vẫn lỗi thì để cuối lượt |
 | Đòi trả tiền hoặc đăng nhập | Thư viện trường của người viết, hoặc soạn thư xin tác giả |
 | Không cách nào ở trên được | Gửi người viết link trang bài và tên file cần đặt, họ tải bằng trình duyệt của mình rồi bỏ vào `nguon/` |

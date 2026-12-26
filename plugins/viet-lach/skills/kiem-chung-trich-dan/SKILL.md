@@ -64,4 +64,4 @@ Không lờ đi, không chỉ đi tìm nguồn thuận cho đủ. Trước hết
 
 Báo người viết theo thứ tự nặng trước: câu không đạt, câu cần lưu ý, câu chưa kiểm được, rồi số câu đạt. Mỗi câu có vấn đề kèm đoạn gốc và vị trí.
 
-Ghi vào tab Nguồn của Claude Doc: cột *Câu gốc và trang*, và cột *Kiểm chứng* gồm kết quả chung cùng câu nào trong bốn câu có vấn đề. Câu không đạt thì đặt thêm comment ở đúng ý đó trong tab Dàn ý. Muốn sửa câu trong bài thì qua `viet-lach:sua-bai-docs`, không sửa ngay ở bước này.
+Ghi vào tab Nguồn của Claude Doc: cột *Nói gì, trang nào*, và cột *Viết tới mức nào* gồm giới hạn cùng câu nào trong bốn câu có vấn đề. Câu không đạt thì đặt thêm comment ở đúng ý đó trong tab Dàn ý. Muốn sửa câu trong bài thì qua `viet-lach:sua-bai-docs`, không sửa ngay ở bước này.
