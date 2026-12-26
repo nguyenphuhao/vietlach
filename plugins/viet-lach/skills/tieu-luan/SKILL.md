@@ -30,13 +30,14 @@ Rồi:
 1. Đọc `references/claude-docs.md` nếu chưa có trong phiên.
 2. Đọc tab Ghi nhớ và tab Dàn ý của Claude Doc. Người viết có thể đã trả lời hay sửa từ lần trước: xử lý phần đó trước.
 3. Sổ link đã có `google-doc` thì bài đang ở khâu định dạng: đọc nội dung bản đó bằng công cụ đọc file của Google Drive, kèm comment. Đừng dựa vào `modifiedTime`, nó trễ vài phút.
-4. Nhắn tối đa 4 dòng: đang ở bước nào, vừa thấy gì mới, câu nào đáng trả lời nhất, link Doc. Rồi làm tiếp.
+4. Bước 0 báo `CHƯA CÓ NGÀNH` thì suy từ đề và Ghi nhớ, nói ra để người viết xác nhận, rồi lưu bằng `--nganh`. Không rõ thì hỏi.
+5. Nhắn tối đa 4 dòng: đang ở bước nào, vừa thấy gì mới, câu nào đáng trả lời nhất, link Doc. Rồi làm tiếp.
 
 Sau mỗi lần compact, hook nạp lại quy tắc và link. Không thấy phần đó thì chạy lại Bước 0.
 
 ## Chưa có bài
 
-Chỉ hỏi môn nào, bài nào, nếu chưa biết. Rồi làm liền một mạch, không dừng để hỏi thêm:
+Hỏi một lần, trong một câu: **viết cho ngành hay lĩnh vực nào**, môn nào, bài nào. Đề hay lời nhắn đã cho biết rồi thì không hỏi lại, chỉ nói mình hiểu là ngành gì. Lưu bằng `--nganh`; ngành quyết định nơi tìm nguồn, loại nguồn mạnh và cách lập luận. Rồi làm liền một mạch, không dừng để hỏi thêm:
 
 1. `viet-lach:doc-de` tạo thư mục của bài, tìm và đọc đề.
 2. Tạo Claude Doc có khung và câu hỏi cho từng mục.

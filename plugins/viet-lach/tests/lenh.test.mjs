@@ -16,7 +16,9 @@ const doc = "https://claude.ai/artifact/abc";
 test("sổ link: thêm, sửa từng trường, bài vừa ghi thành bài đang làm", () => {
   assert.match(cli("buoc-0").stdout, /# Quy tắc[^]*CHƯA CÓ BÀI NÀO/);
   assert.equal(cli("bai", "bai-mot", "--ten", "Bài một", "--han", "2027-01-02").status, 0);
-  assert.match(cli("buoc-0").stdout, /CHƯA CÓ CLAUDE DOC/);
+  assert.match(cli("buoc-0").stdout, /CHƯA CÓ CLAUDE DOC[^]*CHƯA CÓ NGÀNH/);
+  assert.equal(JSON.parse(cli("bai", "bai-hai", "--ten", "Bài hai", "--nganh", "Luật").stdout.split("\nThư mục")[0]).nganh, "Luật");
+  assert.doesNotMatch(cli("buoc-0").stdout, /CHƯA CÓ NGÀNH/);
   const saved = cli("bai", "bai-mot", "--doc", doc, "--buoc", "2").stdout;
   assert.deepEqual(JSON.parse(saved.slice(0, saved.lastIndexOf("}") + 1)), { id: "bai-mot", ten: "Bài một", han: "2027-01-02", doc, buoc: "2" });
   const folder = path.join(tmp, "bai/bai-mot");

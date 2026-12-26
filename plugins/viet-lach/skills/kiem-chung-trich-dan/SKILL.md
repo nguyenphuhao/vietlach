@@ -30,7 +30,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-trich --pdf "/đường/
    - CHƯA RÕ: làm theo lý do lệnh in ra. PDF quét hoặc hỏng lớp chữ thì nhìn trang bằng mắt và nói rõ là kiểm bằng mắt.
    - Có dấu hiệu ở phần "so với câu gốc": bài đang nói khác câu gốc về số, chiều, nhân quả, phủ định hoặc mức chắc chắn. Đây là dấu hiệu từ việc so chữ, có thể báo nhầm, và **không có cảnh báo cũng chưa phải là đúng**. Bốn câu hỏi dưới đây vẫn phải tự trả lời.
 
-3. Trả lời 4 câu hỏi, mỗi câu một kết quả và một ghi chú ngắn:
+3. Trả lời 4 câu hỏi, mỗi câu một kết quả và một ghi chú ngắn. Bảng viết cho nghiên cứu có mẫu; ngành khác thì câu 2 đổi thành: văn bản luật còn hiệu lực và đúng phạm vi không, đúng bản in của tác phẩm không, đúng phiên bản và điều kiện thử nghiệm không:
 
 | | Câu hỏi | Bẫy hay gặp |
 |---|---|---|

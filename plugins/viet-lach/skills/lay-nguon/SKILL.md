@@ -1,6 +1,6 @@
 ---
 name: lay-nguon
-description: Tìm và tải toàn văn bài báo, sách, báo cáo làm nguồn cho tiểu luận, ưu tiên nguồn sơ cấp, tìm qua PubMed, Europe PMC, Google Scholar, lưu vào thư mục nguồn của bài và ghi vào bảng Nguồn của Claude Doc. Dùng khi người viết nói "tìm nguồn", "tìm nghiên cứu về...", "tải bài này", "bài này có thật không", hoặc khi một luận cứ còn thiếu nguồn. Bước 3 của quy trình Viết Lách.
+description: Tìm và tải toàn văn bài báo, sách, báo cáo làm nguồn cho tiểu luận, ưu tiên nguồn sơ cấp, tìm ở các kho đúng ngành và Google Scholar, lưu vào thư mục nguồn của bài và ghi vào bảng Nguồn của Claude Doc. Dùng khi người viết nói "tìm nguồn", "tìm nghiên cứu về...", "tải bài này", "bài này có thật không", hoặc khi một luận cứ còn thiếu nguồn. Bước 3 của quy trình Viết Lách.
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
@@ -17,28 +17,23 @@ Một nguồn chỉ được ghi vào danh sách khi đã mở được trang c�
 - Một nguồn dùng được cho nhiều ý thì gắn cho từng ý, sau khi xem nó có thật sự ủng hộ ý đó không.
 - Chưa có dàn ý được duyệt thì chỉ tìm nhanh vài bài để định hướng, rồi quay về `viet-lach:dung-lap-luan`.
 - Nguồn sơ cấp trước. Bài tổng quan dùng để lần ra bài gốc, rồi đọc bài gốc.
-- **Không trích slide bài giảng, Wikipedia, blog.** Cơ sở lý thuyết trích từ sách hoặc giáo trình (kèm số trang), nhận định về thực tế trích từ báo cáo khoa học. Slide dùng để biết giảng viên dạy khái niệm nào và lần ra sách gốc, thường ở trang tài liệu tham khảo cuối slide. Đề bắt buộc dùng tài liệu học phần thì ưu tiên giáo trình của môn; chỉ có slide thì nói với người viết, để họ hỏi giảng viên.
+- **Không trích slide bài giảng, Wikipedia, blog.** Cơ sở lý thuyết trích từ sách hoặc giáo trình (kèm số trang), nhận định về thực tế trích từ báo cáo khoa học, hoặc loại nguồn mạnh của ngành (văn bản luật, tác phẩm gốc, số liệu thống kê chính thức). Slide dùng để biết giảng viên dạy khái niệm nào và lần ra sách gốc, thường ở trang tài liệu tham khảo cuối slide. Đề bắt buộc dùng tài liệu học phần thì ưu tiên giáo trình của môn; chỉ có slide thì nói với người viết, để họ hỏi giảng viên.
 - Sách kinh điển chưa đọc được bản gốc thì trích giáo trình đã đọc, theo dạng "dẫn theo", không ghi như đã đọc bản gốc.
 - Tìm cả nghiên cứu cho kết quả ngược (nguồn làm lung lay luận cứ thì báo người viết và quay lại bước 2, không giấu), và nghiên cứu trên mẫu gần với đề tài (cùng nước, cùng lứa tuổi).
 - Báo người viết theo từng mục của bài: ý nào đã có nguồn (kèm link và một dòng "vì sao hợp"), ý nào chưa thấy. Họ chọn trước khi tải nhiều.
 
 ## Tìm ở đâu
 
-| Nơi | Dùng cho | Cách tìm |
-|---|---|---|
-| PubMed | Tâm lý, y khoa, trẻ em | `curl -sG https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi --data-urlencode 'term=(temper tantrum*[tiab]) AND (preschool*[tiab]) AND free full text[sb]' -d 'db=pubmed&retmode=json&retmax=10&sort=relevance'` |
-| Europe PMC | Biết ngay bài nào có toàn văn mở | `curl -sG https://www.ebi.ac.uk/europepmc/webservices/rest/search --data-urlencode 'query=DOI:"<doi>"' -d 'format=json&resultType=core'`, xem `isOpenAccess`, `pmcid`; `query` nhận cả từ khoá |
-| Google Scholar | Rộng nhất, có bài tiếng Việt và bản tác giả tự đăng | `curl` bị chặn. Mở `https://scholar.google.com/scholar?q=...` trong trình duyệt của phiên, vài lượt tìm cho mỗi ý; gặp CAPTCHA thì dừng và gửi link cho người viết tự mở. link **[PDF]** bên phải và **Tất cả phiên bản** bên dưới thường dẫn tới bản miễn phí. Người viết tải về thì bỏ vào `nguon/` |
-| Tạp chí trong nước | Mẫu Việt Nam | Tìm trên web tên bài hoặc từ khoá tiếng Việt, mở trang tạp chí |
+Đọc `${CLAUDE_PLUGIN_ROOT}/skills/lay-nguon/references/noi-tim.md`: phần Dùng chung và đúng ngành của bài. Ở đó có link tìm sẵn, nơi nào chạy lệnh được, và loại nguồn được coi là mạnh trong ngành. Mỗi ý tìm ít nhất một nơi quốc tế và một nơi trong nước.
 
-Kết quả tìm kiếm chỉ cho biết bài tồn tại. Có trong PubMed hay Scholar không có nghĩa là bài ủng hộ ý đang cần.
+Kết quả tìm kiếm chỉ cho biết bài tồn tại, chưa cho biết bài ủng hộ ý đang cần. Khi trích thì ghi tạp chí hay sách gốc, không ghi nơi tìm.
 
 ## Chưa tìm thấy nguồn
 
 "Không thấy" là kết quả hợp lệ. Không gắn tạm một bài gần giống, và subagent không được điền cho đủ. Với từng ý, làm lần lượt, có nguồn dùng được thì dừng:
 
 1. **Đổi từ khoá.** Lời kể đời thường khác thuật ngữ: "ba mẹ mỗi người một ý" là *coparenting*, "chiều theo cho nín" là *coercion, negative reinforcement*, "ôm dỗ rồi nói chuyện" là *emotion coaching, emotion socialization*. Thử ít nhất ba cách gọi, cả tiếng Anh lẫn tiếng Việt.
-2. **Tìm đủ nơi:** PubMed hoặc Europe PMC, Google Scholar, tạp chí trong nước. Thêm *meta-analysis* hay *systematic review*: một bài tổng hợp thường thay được nhiều bài lẻ.
+2. **Tìm đủ nơi:** mọi nơi trong danh sách của ngành, Google Scholar, từng tạp chí trong nước. Thêm *meta-analysis* hay *systematic review*: một bài tổng hợp thường thay được nhiều bài lẻ.
 3. **Lần theo bài đã có:** danh mục tài liệu của nó, và **Cited by**, **Related articles** trên Scholar.
 4. **Tách ý.** Ý ghép nhiều vế thì tìm nguồn cho từng vế, rồi viết rõ chỗ nối là suy luận của người viết.
 5. **Lên một bậc:** không có nghiên cứu cho đúng tình huống thì dùng lý thuyết trong sách cho cơ chế chung, và ghi là áp dụng.
