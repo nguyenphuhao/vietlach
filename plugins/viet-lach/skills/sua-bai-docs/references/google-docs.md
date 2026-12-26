@@ -1,5 +1,7 @@
 # Kỹ thuật sửa Google Docs
 
+Chỉ dùng cho bản nộp. Bài được viết trong Claude Doc.
+
 Tên yêu cầu dưới đây theo Google Docs API `batchUpdate`, dùng qua công cụ `update_doc` của MCP Google Docs. Xem mô tả công cụ trong phiên trước, vì tham số có thể khác.
 
 ## Đề xuất
@@ -16,8 +18,26 @@ Tên yêu cầu dưới đây theo Google Docs API `batchUpdate`, dùng qua côn
 - Sửa câu: `replaceAllText` khớp nguyên câu, `matchCase: true`. Lệnh này thay **mọi** chỗ khớp, nên kiểm trước là chỉ có một.
 - Chữ chèn vào chỗ placeholder thừa kế kiểu của placeholder (đỏ, đậm): đặt lại text style sau khi thay.
 
+## Chèn gạch đầu dòng dưới tiêu đề
+Chữ chèn ngay sau tiêu đề thừa kế kiểu tiêu đề. Với `i` là `endIndex` của tiêu đề (tiêu đề không phải đoạn cuối Doc) và `n` là độ dài chữ tính theo UTF-16, gồm cả `\n` cuối mỗi ý, gửi trong một batch, đúng thứ tự:
+
+```json
+[
+  { "insertText": { "location": { "index": i }, "text": "Ý một\nÝ hai\n" } },
+  { "updateParagraphStyle": { "range": { "startIndex": i, "endIndex": i+n }, "paragraphStyle": { "namedStyleType": "NORMAL_TEXT", "lineSpacing": 150 }, "fields": "namedStyleType,lineSpacing" } },
+  { "updateTextStyle": { "range": { "startIndex": i, "endIndex": i+n }, "textStyle": { "bold": false, "fontSize": { "magnitude": 13, "unit": "PT" }, "weightedFontFamily": { "fontFamily": "Times New Roman" } }, "fields": "bold,fontSize,weightedFontFamily" } },
+  { "createParagraphBullets": { "range": { "startIndex": i, "endIndex": i+n }, "bulletPreset": "BULLET_DISC_CIRCLE_SQUARE" } }
+]
+```
+
+Nhiều mục thì làm từ cuối Doc lên đầu, để chỉ số các mục phía trên không đổi.
+
 ## Comment
-- `insertComment` (range + content) và `deleteComment` chạy được. Không có `updateComment`: muốn đổi thì xoá rồi tạo lại.
+- Tạo: `insertComment` với `range` và `content`. Đọc lại ở `comments[]` khi `commentsIncluded: true`.
+- Trả lời luồng comment: `{"addCommentReply": {"commentId": "<mã>", "post": {"content": "[Claude] ..."}}}`. Trả lời trên đề xuất: thay `commentId` bằng `suggestionId`.
+- Đóng luồng, chỉ khi người viết yêu cầu: `addCommentReply` với `"post": {"commentAction": "RESOLVE"}`.
+- Sửa lời mình đã viết: `updateCommentPost` (`postId`, `content`, `commentId`). `deleteComment` xoá cả luồng, gồm lời của người viết: không dùng khi họ chưa yêu cầu.
+- Thay toàn bộ chữ đang được comment thì mất luôn comment: chỉ thay phần chữ cần đổi, ở chế độ đề xuất.
 
 ## Mục lục
 - Tiêu đề "MỤC LỤC" không để kiểu Heading, nếu không nó tự chui vào mục lục.

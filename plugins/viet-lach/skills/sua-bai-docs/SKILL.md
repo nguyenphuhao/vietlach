@@ -1,56 +1,53 @@
 ---
 name: sua-bai-docs
-description: Đề xuất chỉnh sửa bài tiểu luận ngay trong Google Doc ở chế độ đề xuất (Suggesting), kèm lý do và bằng chứng trên website, rồi chấp nhận hoặc bác theo đúng quyết định của người viết. Dùng khi người viết nhờ sửa câu, sửa đoạn, sửa trích dẫn, sửa mục lục, xử lý comment trong Google Doc, hoặc nói "mình duyệt rồi", "sửa đi". Bước 6 của quy trình Viết Lách.
-allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
+description: Giúp người viết phát triển dàn ý thành bài ngay trong Claude Doc - diễn đạt, sửa câu, sửa trích dẫn ở chế độ đề xuất, trả lời comment, rồi đưa bản đã chốt sang Google Docs hoặc Word để định dạng và nộp. Dùng khi người viết nhờ sửa câu, sửa đoạn, viết thành bài, xử lý comment, "xem comment đi", "mình duyệt rồi", "đưa sang Google Docs", chỉnh font, mục lục. Bước 6 của quy trình Viết Lách.
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
-# Sửa bài trên Google Docs
+# Viết và sửa bài
 
-Làm theo `${CLAUDE_PLUGIN_ROOT}/rules.md` (đọc nếu chưa có trong phiên). Đọc `references/google-docs.md` trước lần sửa đầu tiên trong phiên.
+Làm theo `${CLAUDE_PLUGIN_ROOT}/rules.md` và `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/claude-docs.md` (đọc nếu chưa có trong phiên).
 
-Mỗi thay đổi sống ở hai nơi: một **đề xuất trong Google Doc** (bản gốc) và một mục `changes` trên website (thêm lý do, nguồn, bằng chứng). Người viết duyệt ở nơi nào cũng được. Khi hai nơi khác nhau, Google Doc đúng.
+Bài được viết trong **Claude Doc**. Google Docs hoặc Word chỉ dùng ở cuối, để định dạng đúng yêu cầu của đề và nộp.
 
-## 1. Đề xuất
+## 1. Từ dàn ý thành bài
 
-1. Đọc Doc hiện tại. Với mỗi chỗ cần sửa, chọn cụm chữ **ngắn nhất mà chỉ xuất hiện một lần** làm `before`: cụm càng ngắn, người viết càng dễ thấy cái gì đổi. Mỗi thay đổi một ý, để họ duyệt ý này mà bác ý kia được.
-2. Ghi vào Doc bằng `update_doc` với `writeControl: {"writeMode": "SUGGEST"}`. Thiếu dòng này là sửa thẳng vào bài: kiểm lại trước mỗi lần gọi.
-3. Ghi từng mục vào `changes` (dùng `viet-lach:dong-bo-web`) với `before` và `after` **đúng y chữ đã dùng trong Doc**. Đoạn mới thì `before` để trống.
-   Website tự so trước và sau. Có `CẢNH BÁO` (đổi số, mất trích dẫn, mất từ dè dặt, khẳng định mạnh hơn, đảo ý) thì đọc lại: không cố ý đổi nghĩa thì bác đề xuất vừa ghi trong Doc và làm lại; cố ý thì nói rõ trong `reason`. Người viết cũng thấy cảnh báo này trên thẻ duyệt. Để khỏi phải làm lại, tự soát năm điểm đó trước khi ghi vào Doc.
-4. Đồng bộ Doc lên website (mục "Đồng bộ" bên dưới). Website tự gắn mỗi mục với đề xuất có cùng chữ. Nếu nó báo `CHƯA CÓ ĐỀ XUẤT`, chữ ở hai nơi đang khác nhau: tìm và sửa, đừng bỏ qua.
-5. Báo người viết có bao nhiêu đề xuất, kèm link website và link Doc, rồi dừng chờ.
+Thêm tab **Bài viết** vào Claude Doc của bài: các mục như tab Dàn ý, dưới mỗi mục là các ý đã chốt, bỏ nhãn `(Claude gợi)`, `(cần nguồn)`. Tab Dàn ý giữ nguyên để đối chiếu.
 
-`reason` nói vấn đề của câu cũ, không khen câu mới. Giữ giọng người viết. Gắn `sourceIds`, `evidenceIds` nếu có.
+Đi từng mục. Người viết tự viết các ý thành đoạn, viết đè lên gạch đầu dòng. Họ bí thì hỏi "nếu nói cho bạn cùng lớp nghe thì bạn nói câu này thế nào?" rồi giúp sửa câu đó. Đề cho phép và họ nhờ diễn đạt thì đề xuất từng câu, giữ giọng của họ, không viết nguyên đoạn khi họ chưa yêu cầu rõ. Đề không cho AI viết thì chỉ góp ý bằng comment.
 
-## Đồng bộ
+## 2. Đề xuất
 
-Đọc Doc bằng `read_doc` với `suggestionsViewMode: "SUGGESTIONS_INLINE"` và `commentsIncluded: true`, rồi:
+Đầu mỗi lượt, đọc phần vừa đổi trước. Rồi với mỗi chỗ cần sửa:
+
+1. So nghĩa trước khi ghi:
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" dong-bo-doc "<id bài>" "<file kết quả>"
+node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" so-cau --truoc "<câu cũ>" --sau "<câu mới>"
 ```
 
-Doc dài thì Claude Code tự lưu kết quả ra file và cho biết đường dẫn: đưa thẳng đường dẫn đó, không chép lại nội dung. Doc ngắn, kết quả nằm trong phiên, thì đưa JSON qua stdin.
+   Có dấu hiệu đổi nghĩa mà không cố ý thì viết lại; cố ý thì nói rõ trong lý do.
+2. Ghi ở chế độ đề xuất (suggestion), **chỉ cụm chữ thay đổi**, mỗi đề xuất một ý, để họ nhận ý này mà bỏ ý kia được.
+3. Lý do ghi ngay vào luồng của đề xuất đó: nói vấn đề của câu cũ trong một câu, kèm nguồn nếu có. Không khen câu mới.
+4. Nhắn trong chat: mấy đề xuất, ở mục nào. Rồi dừng chờ.
 
-Đồng bộ ở ba lúc: sau khi tạo đề xuất, trước khi làm theo quyết định, và sau khi làm xong.
+Họ bấm ✓ hoặc ✕ trong Doc là xong. Họ duyệt bằng lời thì chỉ làm đúng mục họ nói rõ. Đề xuất đã đóng mà không rõ nhận hay bỏ thì đọc chữ đang có để biết, vẫn không rõ thì hỏi. Còn mở là chưa quyết định: không đụng tới.
 
-## 2. Làm theo quyết định
+Người viết sửa một câu làm đổi nghĩa thì cập nhật tab Dàn ý và tab Nguồn, và soát chỗ khác đang dựa vào ý cũ.
 
-Đồng bộ trước, rồi đọc phần việc lệnh in ra:
+## 3. Comment
 
-- **CẦN CHẤP NHẬN**: gửi `acceptSuggestion` với đúng `suggestionId` đó.
-- **CẦN BÁC**: gửi `rejectSuggestion`. Gồm cả mục người viết yêu cầu sửa lại; mục đó cần thêm một đề xuất mới theo `note` của họ, với `revisionOf` trỏ tới mục cũ.
-- **TRẢ LỜI TRONG DOC**: người viết đã nhắn ngay trên đề xuất. Nếu họ muốn sửa lại thì chuyển mục sang `needs_revision` với `decidedVia: "chat"`, `note` là nguyên văn lời họ.
-- **BỊ XOÁ**: đề xuất biến mất khỏi Doc mà không rõ duyệt hay bác. Hỏi, không đoán.
-- Còn lại là chưa quyết định: không đụng tới.
+Xử lý như mục "Comment" trong `claude-docs.md`. Hỏi thì trả lời tại chỗ; nhờ sửa thì tạo đề xuất trước rồi trả lời một câu là đã đề xuất gì; chưa rõ thì hỏi lại đúng một câu.
 
-Người viết duyệt bằng lời trong chat thì ghi quyết định lên website trước (`decidedVia: "chat"`, chép nguyên lời vào `note`), chỉ khi họ nói rõ mục nào.
+Mỗi lượt có sửa bài thì ghi vào Ghi nhớ, phần *Claude đã góp gì*: mục nào, sửa gì, họ nhận hay bỏ.
 
-Xong thì đồng bộ lần nữa. Website tự chuyển sang "Đã áp dụng" khi thấy đề xuất đã được chấp nhận trong Doc. Kiểm chữ mới có cùng font và cỡ với chữ xung quanh. Ghi `revisionId` vào `state.md`, báo mục nào đã vào bài.
+## 4. Đưa sang bản nộp
 
-## Doc không ghi được đề xuất
+Khi mọi mục đã chốt, không còn đề xuất hay comment mở. Claude Docs không đặt được cỡ chữ, giãn dòng, khổ giấy, nên bản nộp làm ở nơi khác:
 
-Công cụ Google Docs trong phiên không có `writeMode` thì nói cho người viết biết. Khi đó website vẫn dùng được: ghi `changes`, chờ duyệt, sửa thẳng đúng những mục `approved`, đọc lại, rồi chuyển từng mục sang `applied`.
+1. Hỏi họ muốn Google Docs hay Word, trừ khi đề đã nói. Người viết tự xuất tab Bài viết từ menu ⋯ cạnh tên Doc, **Export**; hoặc nhờ Claude tạo Google Doc trong Drive của họ.
+2. Đọc `references/google-docs.md`, rồi định dạng theo đề: khổ giấy, font, cỡ, giãn dòng, lề, bìa, mục lục, số trang, danh mục tài liệu.
+3. So lại chữ hai bên: không được mất hay đổi câu nào.
+4. Lưu ID: `viet-lach.mjs bai "<id>" --google-doc "<ID>" --buoc 6`.
 
-## Comment trong Doc
-
-Comment là lời thường, ngắn, nói vấn đề và việc cần làm. Đã kiểm chứng xong thì xoá comment do Claude tạo; còn nghi ngờ thì giữ. Đề xuất và comment của Claude hiện dưới tên người viết, vì dùng tài khoản của họ: nói trước điều này trong lần đầu. Comment của người khác chỉ trả lời hoặc xoá khi người viết yêu cầu.
+**Từ lúc này bản nộp là bản đúng.** Nói rõ với người viết: sửa chữ thì sửa ở bản nộp, không sửa hai nơi. Trên Google Docs, Claude chỉ sửa định dạng; sửa chữ thì ở chế độ đề xuất (`writeControl: {"writeMode": "SUGGEST"}`), trả lời comment mở đầu bằng `[Claude] ` vì viết bằng tài khoản của họ, và comment của tài khoản khác chỉ báo lại.

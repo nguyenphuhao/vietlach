@@ -1,16 +1,8 @@
 {
   "name": "viet-lach",
-  "version": "0.6.0",
-  "description": "Quy trình 7 bước làm tiểu luận, có website local để người viết duyệt từng thay đổi",
+  "version": "1.0.0",
+  "description": "Quy trình 7 bước làm tiểu luận trong Claude Doc: brainstorm từng phần, kiểm nguồn và trích dẫn, viết, rồi định dạng để nộp",
   "author": {
     "name": "nguyenphuhao"
-  },
-  "mcpServers": {
-    "web": {
-      "command": "node",
-      "args": [
-        "${CLAUDE_PLUGIN_ROOT}/scripts/mcp.mjs"
-      ]
-    }
   }
 }

@@ -4,8 +4,8 @@
  */
 
 const CITE = /\([^()]*?(?:19|20)\d{2}[a-z]?[^()]*\)|\[\d{1,3}[^\]]*\]/g;
-const flat = (s: string) => ` ${s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
-const hits = (s: string, words: string[]) => {
+const flat = (s) => ` ${s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+const hits = (s, words) => {
   const found = words.filter((w) => s.includes(` ${w} `));
   return found.filter((w) => !found.some((x) => x !== w && ` ${x} `.includes(` ${w} `))); // "gây ra" thì bỏ "gây"
 };
@@ -19,11 +19,11 @@ const NOT_FALSE = / không (chỉ|những|gian|khí|kể) /g;
 const UP = ["tăng", "cao hơn", "nhiều hơn", "cùng chiều", "thuận", "higher", "increase", "increased", "increases", "greater", "more", "positive", "positively"];
 const DOWN = ["giảm", "thấp hơn", "ít hơn", "ngược chiều", "nghịch", "lower", "decrease", "decreased", "decreases", "reduced", "less", "fewer", "negative", "negatively"];
 
-const negations = (s: string) => hits(s.replace(NOT_FALSE, " "), NOT).length > 0;
+const negations = (s) => hits(s.replace(NOT_FALSE, " "), NOT).length > 0;
 
 /** "10.000" có thể là mười nghìn hoặc mười: giữ cả hai cách đọc, chỉ cần một cách khớp. */
-function numbers(text: string) {
-  const out: { raw: string; values: number[] }[] = [];
+function numbers(text) {
+  const out = [];
   for (const m of text.replace(CITE, " ").matchAll(/(?<![\p{L}\d.,])(?:\d+(?:[.,]\d+)*|[.,]\d+)(?![\p{L}])/gu)) {
     const raw = m[0];
     const values = [Number(raw.replace(/,/g, ".").replace(/\.(?=.*\.)/g, ""))];
@@ -32,16 +32,16 @@ function numbers(text: string) {
   }
   return out;
 }
-const missingNumbers = (from: string, to: string) => {
+const missingNumbers = (from, to) => {
   const have = numbers(to).flatMap((n) => n.values);
   return [...new Set(numbers(from).filter((n) => !n.values.some((v) => have.includes(v))).map((n) => n.raw))];
 };
-const cites = (s: string) => new Map((s.match(CITE) ?? []).map((c) => [flat(c), c]));
+const cites = (s) => new Map((s.match(CITE) ?? []).map((c) => [flat(c), c]));
 
 /** Cảnh báo cho một thay đổi trước → sau. */
-export function changeWarnings(before: string, after: string): string[] {
+export function changeWarnings(before, after) {
   const [a, b] = [flat(before), flat(after)];
-  const out: string[] = [];
+  const out = [];
   const lost = missingNumbers(before, after);
   const added = missingNumbers(after, before);
   if (!before.trim()) {
@@ -64,16 +64,16 @@ export function changeWarnings(before: string, after: string): string[] {
   return out;
 }
 
-const direction = (s: string) => {
+const direction = (s) => {
   const [u, d] = [hits(s, UP).length > 0, hits(s, DOWN).length > 0];
   return u === d ? null : u ? "up" : "down";
 };
 
 /** Cảnh báo khi câu trong bài đi xa hơn câu gốc của nguồn. */
-export function claimWarnings(claim: string, quote: string): string[] {
+export function claimWarnings(claim, quote) {
   if (!quote.trim()) return [];
   const [c, q] = [flat(claim.replace(CITE, " ")), flat(quote)];
-  const out: string[] = [];
+  const out = [];
   const lost = missingNumbers(claim, quote);
   if (lost.length) out.push(`Số trong bài không có trong câu gốc: ${lost.join(", ")}`);
   if (hits(c, CAUSE).length && !hits(q, CAUSE).length)

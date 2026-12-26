@@ -1,13 +1,10 @@
-// SessionStart (compact|resume): đưa rules.md và state.md trở lại ngữ cảnh.
+// SessionStart (compact|resume): đưa rules.md và link bài đang làm trở lại ngữ cảnh.
 // Chỉ chạy cho phiên đã dùng skill viet-lach, để không làm phiền phiên của dự án khác.
 import { createReadStream, readFileSync } from "node:fs";
-import path from "node:path";
 import { createInterface } from "node:readline";
-import { data, plugin, rulesFile as findRules } from "../scripts/duong-dan.mjs";
+import { listEssays, rulesFile } from "../scripts/duong-dan.mjs";
 
-const LIMIT = 9500; // Claude Code cắt phần nạp vào ở 10.000 ký tự
-const read = (f) => { try { return readFileSync(f, "utf8").trim(); } catch { return ""; } };
-
+const LIMIT = 8500; // Claude Code cắt phần nạp vào ở 10.000 ký tự
 const USED = [/<command-name>\/viet-lach:/, /"skill"\s*:\s*"viet-lach:/];
 async function usedPlugin(transcript) {
   if (!transcript) return false;
@@ -22,18 +19,14 @@ let input = {};
 try { input = JSON.parse(readFileSync(0, "utf8")); } catch { /* bỏ qua */ }
 if (!(await usedPlugin(input.transcript_path))) process.exit(0);
 
-let id = "";
-try { id = JSON.parse(read(path.join(data, "essays.json"))).activeEssayId || ""; } catch { /* chưa có bài */ }
+const file = rulesFile();
+const rules = readFileSync(file, "utf8").trim();
+const essay = listEssays()[0];
+process.stdout.write(`Phiên này đang dùng plugin viet-lach và vừa được ${input.source === "compact" ? "compact" : "mở lại"}. Dùng quy tắc dưới đây thay cho bản tóm tắt nếu hai bên khác nhau.
 
-const rulesFile = findRules();
-const stateFile = id ? path.join(data, id, "state.md") : "";
-const fit = (text, max, file) =>
-  text.length <= max ? text : `${text.slice(0, max)}\n[BỊ CẮT: đọc đủ tại ${file} trước khi làm tiếp]`;
+===== rules.md =====
+${rules.length <= LIMIT ? rules : `${rules.slice(0, LIMIT)}\n[BỊ CẮT: đọc đủ tại ${file} trước khi làm tiếp]`}
 
-const head = `Phiên này đang dùng plugin viet-lach và vừa được ${input.source === "compact" ? "compact" : "mở lại"}. ` +
-  `Quy tắc và trạng thái dưới đây được đọc lại từ file, dùng thay cho bản tóm tắt nếu hai bên khác nhau. ` +
-  `Trước khi sửa bài, chạy: node "${path.join(plugin, "scripts/viet-lach.mjs")}" buoc-0`;
-const rules = fit(read(rulesFile), 6200, rulesFile);
-const room = LIMIT - head.length - rules.length - 200;
-const state = id ? fit(read(stateFile) || "(chưa có state.md)", Math.max(500, room), stateFile) : "(chưa có bài nào)";
-process.stdout.write(`${head}\n\n===== rules.md =====\n${rules}\n\n===== state.md (bài: ${id || "chưa có"}) =====\n${state}\n`);
+===== Bài đang làm =====
+${essay ? `${JSON.stringify(essay)}\nBản tóm tắt có thể thiếu hoặc cũ: đọc lại tab Ghi nhớ và tab Dàn ý của Claude Doc trước khi hỏi hay viết tiếp.` : "(chưa có bài nào)"}
+`);

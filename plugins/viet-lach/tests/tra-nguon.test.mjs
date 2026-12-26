@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { sameTitle, traNguon } from "../../scripts/tra-nguon.mjs";
+import { sameTitle, traNguon } from "../scripts/tra-nguon.mjs";
 
 const src = { doi: "10.1/x", title: "Job burnout", authors: "Maslach, C., Schaufeli, W. B., & Leiter, M. P.", year: "2001" };
 const oa = (x = {}) => ({ doi: "https://doi.org/10.1/x", title: "Job Burnout", publication_year: 2001, is_retracted: false, authorships: [{ author: { display_name: "Christina Maslach" } }], ...x });

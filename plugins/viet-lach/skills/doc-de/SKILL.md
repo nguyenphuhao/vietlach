@@ -1,7 +1,7 @@
 ---
 name: doc-de
-description: Đọc đề tiểu luận, yêu cầu, hạn nộp, thang điểm, bài mẫu và slide giảng viên, rồi lập danh sách yêu cầu và câu cần hỏi giảng viên. Dùng khi người viết đưa đề bài, hỏi "đề yêu cầu gì", "hạn nộp khi nào", "trình bày thế nào", hoặc bắt đầu một bài mới. Bước 1 của quy trình Viết Lách.
-allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
+description: Đọc đề tiểu luận, yêu cầu, hạn nộp, thang điểm, bài mẫu và slide giảng viên, rồi tạo ngay Claude Doc có khung bài và câu hỏi brainstorm cho từng mục. Dùng khi người viết đưa đề bài, hỏi "đề yêu cầu gì", "hạn nộp khi nào", "trình bày thế nào", hoặc bắt đầu một bài mới. Bước 1 của quy trình Viết Lách.
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
 # Đọc đề
@@ -14,12 +14,12 @@ Nếu phiên có MCP của web lớp, tìm công cụ theo tên cuối: `han_nop
 
 Đọc hết từng tài liệu. Bản chữ trích thiếu hoặc lỗi thì tải file gốc về đọc. Phần không đọc được thì nói rõ trang nào.
 
-## Kết quả đưa người viết
+## Rút ra từ đề
 
 1. **Yêu cầu bắt buộc:** mỗi dòng kèm vị trí (tài liệu, trang/mục). Gồm nội dung, cấu trúc, độ dài, chuẩn trích dẫn, trình bày, cách nộp.
 2. **Hạn nộp**, và nguồn của hạn đó. Hai nơi ghi khác nhau thì nêu cả hai.
 3. **Quy định về dùng AI.** Không thấy thì ghi "đề không nói", không suy ra là được phép.
-4. **Chỗ đề mâu thuẫn, thiếu hoặc có lỗi:** soạn sẵn thành câu hỏi gửi giảng viên.
+4. **Chỗ đề mâu thuẫn, thiếu hoặc có lỗi:** soạn sẵn thành câu hỏi gửi giảng viên, dùng "Thưa thầy/cô" khi chưa biết xưng hô.
 5. **Khác biệt giữa bài mẫu và đề:** đề được ưu tiên, bài mẫu chỉ để tham khảo.
 
 Không đoán tiêu chí chấm. Suy ra từ thang điểm thì ghi rõ là suy ra.
@@ -28,12 +28,8 @@ Không đoán tiêu chí chấm. Suy ra từ thang điểm thì ghi rõ là suy 
 
 Đề yêu cầu cỡ mẫu thì đọc `${CLAUDE_PLUGIN_ROOT}/skills/dung-lap-luan/references/co-mau.md`.
 
-## Dựng khung dàn bài lên website
+## Tạo Claude Doc ngay
 
-Vừa đọc xong đề là dựng khung ngay, theo đúng cấu trúc và quy định trình bày của đề, để người viết thấy bài sẽ trông ra sao trước khi trả lời câu nào. Cách làm: `${CLAUDE_PLUGIN_ROOT}/skills/dong-bo-web/references/dan-bai.md`, giai đoạn 1. Gửi họ link website và nói một câu: khung này lấy từ đề, các ý sẽ hiện dần khi họ trả lời.
+Đọc xong đề là tạo Doc liền, trong cùng lượt: khung theo đúng cấu trúc của đề, dòng *Đề cần* và câu hỏi brainstorm cho từng mục. Cách làm: `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/claude-docs.md`. Năm phần kết quả ở trên nằm trong tab Ghi nhớ.
 
-Làm trước khi hỏi Google Doc, thư mục Sources hay quy định AI; những thứ đó chưa cần ở lúc này.
-
-## Ghi lại
-
-Dùng `viet-lach:dong-bo-web`: cập nhật `dueDate`, `assignment`, `aiPolicy`; mỗi câu hỏi cho giảng viên là một mục trong `questions` với `askedTo: "giang-vien"`.
+Gửi link kèm tối đa ba điều cần biết ngay: hạn nộp, chỗ đề mâu thuẫn, câu cần hỏi giảng viên. Rồi mời họ trả lời câu nào dễ nhất trước.

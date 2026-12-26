@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { changeWarnings, claimWarnings } from "../lib/doi-nghia.ts";
+import { changeWarnings, claimWarnings } from "../scripts/doi-nghia.mjs";
 
 const has = (list, re) => assert.ok(list.some((w) => re.test(w)), `thiếu ${re}: ${JSON.stringify(list)}`);
 

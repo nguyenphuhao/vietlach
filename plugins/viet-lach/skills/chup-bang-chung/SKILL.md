@@ -1,7 +1,7 @@
 ---
 name: chup-bang-chung
-description: Tạo ảnh trang PDF của nguồn có tô vàng chỗ được trích và tô xanh chỗ cần lưu ý, để người viết nhìn tận mắt câu gốc trên website duyệt bài. Dùng khi người viết nói "cho xem chỗ đó trong bài gốc", "chụp bằng chứng", "đánh dấu trong PDF", hoặc sau khi kiểm chứng trích dẫn. Bước 5 của quy trình Viết Lách.
-allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
+description: Tạo ảnh trang PDF của nguồn có tô vàng chỗ được trích và tô xanh chỗ cần lưu ý, để người viết nhìn tận mắt câu gốc. Dùng khi người viết nói "cho xem chỗ đó trong bài gốc", "chụp bằng chứng", "đánh dấu trong PDF", hoặc sau khi kiểm chứng trích dẫn. Bước 5 của quy trình Viết Lách.
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
 # Chụp bằng chứng
@@ -10,7 +10,7 @@ Làm theo `${CLAUDE_PLUGIN_ROOT}/rules.md` (đọc nếu chưa có trong phiên)
 
 ## Tạo ảnh
 
-Thư mục dữ liệu là trường `dataDir` của `viet-lach.mjs get health` (Bước 0 cũng in ra). Ảnh lưu vào `<dataDir>/<id bài>/evidence/`.
+Ảnh lưu vào `~/viet-lach/bai/<id bài>/`.
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" bang-chung \
@@ -18,12 +18,12 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" bang-chung \
   --vang "cụm từ được trích, chép đúng từ trang" \
   --xanh "cụm từ cần lưu ý" \
   --chu-thich "Tác giả (năm)" \
-  --ra "<dataDir>/<id bài>/evidence/ng-3-tr215.png"
+  --ra "$HOME/viet-lach/bai/<id bài>/tac-gia-2020-tr215.png"
 ```
 
 - `--vang` và `--xanh` lặp lại được. Mặc định cắt quanh chỗ tô; `--ca-trang` để giữ cả trang.
 - Tên ảnh chỉ gồm chữ không dấu, số, `.`, `_`, `-`.
-- Thiếu Pillow hoặc poppler thì dùng `viet-lach:cai-dat`.
+- Thiếu Pillow hoặc poppler thì xem `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/cai-dat.md`.
 
 ## Khi báo KHÔNG TÌM THẤY
 
@@ -36,4 +36,4 @@ Không tìm thấy cũng có thể nghĩa là **câu trích không có trên tra
 
 ## Sau khi tạo
 
-Mở ảnh ra xem: đúng câu, đúng trang, chữ đọc được. Rồi thêm vào `images` của mục `evidence` tương ứng (dùng `viet-lach:dong-bo-web`): `path` là tên file, kèm `printedPage`, `pdfPage`, `caption`.
+Mở ảnh ra xem: đúng câu, đúng trang, chữ đọc được. Đưa ảnh cho người viết xem ngay trong phiên, và ghi trang in, trang PDF vào tab Nguồn. Claude Doc nhận được ảnh tải lên thì chèn vào dưới bảng Nguồn, kèm chú thích tác giả, năm, trang.

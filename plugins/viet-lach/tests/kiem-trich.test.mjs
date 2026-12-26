@@ -4,7 +4,7 @@ import path from "node:path";
 import { test } from "node:test";
 
 // Thay pdftotext bằng chữ cho sẵn, để kiểm phần so câu mà không cần file PDF.
-const dir = path.resolve(import.meta.dirname, "../../scripts");
+const dir = path.resolve(import.meta.dirname, "../scripts");
 const check = (pages, quote) => {
   const py = `import sys,json;sys.path.insert(0,${JSON.stringify(dir)});import kiem_trich as k
 class R: stdout=json.loads(sys.argv[1]).encode()
