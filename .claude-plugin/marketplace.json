@@ -1,0 +1,12 @@
+{
+  "name": "viet-lach",
+  "owner": { "name": "nguyenphuhao" },
+  "description": "Viết Lách: công cụ học thuật cho Claude Code",
+  "plugins": [
+    {
+      "name": "viet-lach",
+      "source": "./plugins/viet-lach",
+      "description": "Quy trình 7 bước làm tiểu luận, có website local để người viết duyệt từng thay đổi"
+    }
+  ]
+}
