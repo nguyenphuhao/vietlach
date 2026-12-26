@@ -17,7 +17,7 @@ PLACEHOLDER = re.compile(
 HIDDEN = re.compile("[\u200b-\u200d\u2060\ufeff\u00ad]")
 YEAR = r"(?:(?:19|20)\d{2}[a-z]?|n\.d\.|k\.n\.)"
 # Nhãn và câu hỏi do skill viết trong Claude Doc, xem references/claude-docs.md
-LABEL = re.compile(r"\((?:Claude\s+gợi|cần\s+nguồn)\)|(?m:^)[\s\-•●*]*(?:Hỏi|Đề\s+cần|Luận\s+điểm\s+lúc\s+này)\s*:[^\n]{0,40}|Hỏi\s+sau\s+khi\s+xong\s+mục")
+LABEL = re.compile(r"\((?:Claude\s+gợi|cần\s+nguồn)\)|(?m:^)[\s\-•●*]*(?:Hỏi|Đề\s+cần|Vào\s+bài|Luận\s+điểm\s+lúc\s+này)\s*:[^\n]{0,40}|Hỏi\s+sau\s+khi\s+xong\s+mục")
 # Từ đầu câu viết hoa, dính vào tên trong trích dẫn dạng kể
 LEAD = re.compile(r"^(?:.*\s)?(?:(?:Theo|Như|Xem|Còn|Nhưng|Tuy|Khi|Trong|Và|Với|Ở|Sau|Trước|The|In|According|See|By)\s+)+")
 

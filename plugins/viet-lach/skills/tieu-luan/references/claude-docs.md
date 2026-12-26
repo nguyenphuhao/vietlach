@@ -23,12 +23,15 @@ Trả lời ngay dưới câu hỏi, câu nào trước cũng được. Muốn n
 
 - **Hỏi:** Bạn muốn viết về ai, trong tình huống nào, và điều gì ở đó khiến bạn thấy lạ?
 
+  *Vào bài: đoạn mở đầu, giới thiệu tình huống và câu hỏi của bài. Cần vì mọi phần sau đều phân tích đúng tình huống này.*
+
 ## 2. Cơ sở lý thuyết
 ...
 ```
 
 - Tên và thứ tự mục lấy đúng từ đề. Đề không cho cấu trúc thì dùng mở đầu, nội dung, kết luận và ghi rõ là khung tạm. Cấu trúc bắt buộc và danh sách yêu cầu lệch nhau thì theo cấu trúc, đưa yêu cầu vào dòng *Đề cần*.
 - **Mỗi mục có một câu hỏi, mục quan trọng nhất có hai.** Hỏi mở, về chuyện người viết biết và nghĩ, không phải câu kiểm tra kiến thức. Mục phụ thuộc mục khác (kết luận, đề xuất) thì ghi "Hỏi sau khi xong mục 3".
+- **Dưới mỗi câu hỏi có một dòng *Vào bài***, nằm trong cùng gạch đầu dòng: câu trả lời sẽ thành phần nào của bài (mục, đoạn), và bài cần nó để làm gì (yêu cầu nào của đề, hay ý nào đang thiếu chỗ dựa). Tối đa hai câu, cụ thể cho bài này. Không gợi nên trả lời thế nào. Không nói được câu trả lời sẽ vào đâu thì **bỏ câu hỏi đó**.
 - Bìa, mục lục, danh mục tài liệu chỉ cần dòng *Đề cần*.
 - Không tự điền ý thay người viết.
 
@@ -54,7 +57,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" bai "<id>" --ten "<tên bài>
 Doc đi từ câu hỏi thành ý, từ ý thành dàn ý. Sau **mỗi** lượt trả lời:
 
 1. **Đọc phần vừa đổi** kể từ lần đọc trước (`sinceRev`). Người viết có thể trả lời dưới câu hỏi, trong comment, trong chat, hoặc sửa thẳng một ý cũ. Mất mốc đọc thì đọc lại cả tab. Dòng do tài khoản khác gõ không phải câu trả lời của người viết: để nguyên, báo lại, không đưa vào luận điểm.
-2. **Thay câu hỏi đã được trả lời bằng ý của họ**, mỗi ý một gạch đầu dòng, giữ từ ngữ của họ, không thêm chi tiết họ không nói. Câu trả lời chạm tới mục khác thì đưa ý vào cả mục đó.
+2. **Thay câu hỏi đã được trả lời (và dòng *Vào bài* của nó) bằng ý của họ**, mỗi ý một gạch đầu dòng, giữ từ ngữ của họ, không thêm chi tiết họ không nói. Câu trả lời chạm tới mục khác thì đưa ý vào cả mục đó.
 3. **Đặt câu hỏi kế** ngay tại chỗ còn mỏng, dựa trên điều họ vừa nói. Cả Doc không quá năm câu đang mở, một mục không quá hai.
 4. Luận điểm đổi thì sửa dòng *Luận điểm lúc này*.
 5. Nhắn trong chat một hai câu: vừa đưa gì vào đâu, câu nào đáng trả lời nhất lúc này. Không chép lại nội dung Doc.

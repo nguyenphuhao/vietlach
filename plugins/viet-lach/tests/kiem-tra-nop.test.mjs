@@ -18,8 +18,8 @@ k.main()`;
 const line = (out, re) => out.split("\n").find((l) => re.test(l)) ?? "";
 
 test("nhãn và câu hỏi của Claude Doc còn sót trong bài nộp, kể cả khi bị xuống dòng", () => {
-  const out = run("1. MỞ ĐẦU\nÝ một (cần\nnguồn). Ý hai (Claude gợi).\nĐề cần: nhân vật\n- Hỏi: Bạn viết về ai?\nTÀI LIỆU THAM KHẢO\n");
-  for (const re of [/cần nguồn/, /Claude gợi/, /Đề cần:/, /Hỏi:/]) assert.match(out, re);
+  const out = run("1. MỞ ĐẦU\nÝ một (cần\nnguồn). Ý hai (Claude gợi).\nĐề cần: nhân vật\n- Hỏi: Bạn viết về ai?\nVào bài: đoạn mở đầu\nTÀI LIỆU THAM KHẢO\n");
+  for (const re of [/cần nguồn/, /Claude gợi/, /Đề cần:/, /Hỏi:/, /Vào bài:/]) assert.match(out, re);
   assert.match(run("1. MỞ ĐẦU\nNgười viết cần nguồn lực. Em hỏi: vì sao?\nTÀI LIỆU THAM KHẢO\n"), /còn sót:\n  không thấy/);
 });
 

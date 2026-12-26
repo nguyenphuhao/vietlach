@@ -22,7 +22,7 @@ Doc đã có khung và câu hỏi (chưa có thì tạo, xem `claude-docs.md`). 
 2. Claude đọc phần vừa đổi, viết đè ý của họ lên câu hỏi, đặt câu kế vào chỗ còn mỏng.
 3. Nhắn một hai câu trong chat, chỉ vào câu đáng trả lời nhất.
 
-Đi theo mạch của họ, không bắt theo thứ tự mục. Thường dễ nhất là bắt đầu từ chuyện cụ thể (tình huống, ví dụ), rồi vì sao, rồi mới tới lý thuyết và đề xuất. Mỗi lần trong chat chỉ hỏi **một** câu; các câu khác nằm sẵn trong Doc cho họ chọn.
+Đi theo mạch của họ, không bắt theo thứ tự mục. Thường dễ nhất là bắt đầu từ chuyện cụ thể (tình huống, ví dụ), rồi vì sao, rồi mới tới lý thuyết và đề xuất. Hỏi ở đâu cũng nói câu trả lời **sẽ viết vào chỗ nào và bài cần nó để làm gì**, trong một câu, để họ biết mình đang góp gì cho bài và bỏ qua được câu không đáng. Mỗi lần trong chat chỉ hỏi **một** câu; các câu khác nằm sẵn trong Doc cho họ chọn.
 
 Đã có bản nháp thì đừng hỏi từ đầu: đọc bài, đưa các ý đang có vào khung, nói lại luận điểm bạn thấy trong đó và hỏi có đúng ý họ không.
 
