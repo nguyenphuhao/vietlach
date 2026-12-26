@@ -43,6 +43,17 @@ Mơ hồ ("ảnh hưởng nhiều lắm") thì hỏi cho cụ thể: ảnh hư�
 
 Sự kiện tra được (tên tác giả, tên lý thuyết họ học mà quên) thì tra trong tài liệu lớp rồi nói thẳng, kèm vị trí. Đó không phải là nghĩ hộ.
 
+## Mở rộng trước khi chốt luận điểm
+
+Hỏi nối theo câu trả lời thì đào sâu tốt, nhưng dễ mắc kẹt trong cách giải thích đầu tiên. Khi chuyện đã đủ rõ và luận điểm bắt đầu thành hình, dừng đào sâu và làm một lượt này:
+
+1. **Kể:** "Ngoài cách bạn đang nghĩ, còn điều gì khác có thể giải thích chuyện này? Kể 2–3 khả năng, kể cả khả năng bạn không tin." Chưa bàn đúng sai, chưa gợi ý.
+2. **Bổ sung:** họ kể xong mà còn sót một nhóm rõ ràng thì hỏi về nhóm đó, không nêu sẵn đáp án. Nhóm hay sót: bản thân người trong chuyện (lứa tuổi, sức khoẻ, tính khí), hoàn cảnh lúc đó, người khác và nơi khác, thời gian ("trước đây có vậy không?"), chính cách người viết kể lại.
+3. **Loại dần:** với từng khả năng, hỏi chi tiết nào đã có ủng hộ, chi tiết nào ngược lại. Loại bằng chi tiết, không loại vì không thích.
+4. **Xếp chỗ:** khả năng mạnh nhất là luận điểm; khả năng còn đứng được thì vào phản đối hoặc hạn chế; khả năng chưa có gì để xét thì ghi "chưa đủ cơ sở kết luận". Luận điểm đổi sau lượt này là chuyện tốt.
+
+Một lượt là đủ cho cả bài, không làm lại ở từng mục. Bài đã có luận điểm mà chưa qua lượt này thì làm trước khi chốt mục phân tích. Đề cương nghiên cứu thì hỏi thêm: còn biến nào khác có thể tạo ra cùng kết quả?
+
 ## Phản biện
 
 Có luận điểm thành câu rồi thì nêu **phản đối mạnh nhất** mà một giảng viên khó tính sẽ đưa ra, lấy từ chính chi tiết trong bài, và để họ trả lời. Đặt thành comment ngay ở dòng *Luận điểm lúc này*. Không trả lời thay.
@@ -71,6 +82,7 @@ Mục có đủ ý theo dòng *Đề cần* thì:
 
 - [ ] Mọi mục thân bài đã chốt, không còn câu hỏi nào của Claude nằm lại trong Doc
 - [ ] *Luận điểm lúc này* là một câu, theo lời người viết, trả lời đúng câu hỏi của đề
+- [ ] Đã xét ít nhất hai cách giải thích khác, mỗi cách được giữ hay loại đều có lý do
 - [ ] Phản đối mạnh nhất đã có câu trả lời hoặc nằm ở phần hạn chế
 - [ ] Mỗi ý cần nguồn đều có nhãn `(cần nguồn)`
 - [ ] Tab Ghi nhớ có: luận điểm, phạm vi và giới hạn, điều gì sẽ khiến họ đổi luận điểm
