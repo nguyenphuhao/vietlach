@@ -11,7 +11,7 @@ import { traNguon } from "./tra-nguon.mjs";
 
 const HELP = `Cách dùng: node viet-lach.mjs <lệnh>
   buoc-0                     in quy tắc, bài đang làm và link của nó
-  bai <id> [--ten ..] [--nganh ..] [--doc <link Claude Doc>] [--google-doc <ID>] [--drive <ID thư mục bài>] [--sources <ID thư mục Nguồn>] [--han YYYY-MM-DD] [--buoc 1-7] [--quyen "doc,tai,trinh-duyet,agent,drive"]
+  bai <id> [--ten ..] [--nganh ..] [--doc <link Claude Doc>] [--google-doc <ID>] [--drive <ID thư mục bài>] [--sources <ID thư mục Nguồn>] [--han "YYYY-MM-DD HH:MM"] [--buoc 1-7] [--quyen "doc,tai,trinh-duyet,agent,drive"]
                              ghi hoặc sửa link của bài, tạo thư mục trên máy, và chuyển sang làm bài đó; bài mới phải có --ten
   kiem-nguon --tac-gia .. --nam .. --ten .. [--doi ..]     nguồn có thật không, có bị rút không
   kiem-trich --pdf <file> --cau "câu gốc" [--bai "câu trong bài"]   câu gốc có đúng nguyên văn không, bài có nói quá không
@@ -45,8 +45,8 @@ async function buoc0() {
     console.log(all[0].doc ? "Đọc tab Ghi nhớ rồi tab Dàn ý của Claude Doc trước khi làm tiếp." : "CHƯA CÓ CLAUDE DOC: tạo ngay.");
     const con = daysLeft(all[0].han);
     if (con === null) console.log("CHƯA CÓ HẠN NỘP: tìm trong đề, không có thì hỏi, rồi lưu bằng --han.");
-    else if (con < 0) console.log(`ĐÃ QUA HẠN NỘP ${-con} ngày (${all[0].han}): hỏi người viết bài đã nộp chưa hay được gia hạn.`);
-    else console.log(`HẠN NỘP: ${con === 0 ? "HÔM NAY" : `còn ${con} ngày`} (${all[0].han}).${con <= 3 ? " SÁT HẠN: làm theo mục \"Khi sát hạn\"." : ""}`);
+    else if (con.late) console.log(`ĐÃ QUA HẠN NỘP${con.days ? ` ${-con.days} ngày` : ""} (${all[0].han}): hỏi người viết bài đã nộp chưa hay được gia hạn.`);
+    else console.log(`HẠN NỘP: ${con.days === 0 ? "HÔM NAY" : `còn ${con.days} ngày`} (${all[0].han}).${con.days <= 3 ? " SÁT HẠN: làm theo mục \"Khi sát hạn\"." : ""}`);
     if (all[0].quyen === undefined) console.log("CHƯA XIN QUYỀN: hỏi một lần theo mục \"Xin quyền một lần\".");
     if (!all[0].nganh) console.log("CHƯA CÓ NGÀNH: xác nhận với người viết rồi lưu bằng --nganh.");
     const sources = path.join(folder(all[0].id), "nguon");
@@ -72,18 +72,25 @@ const QUYEN = ["doc", "tai", "trinh-duyet", "agent", "drive"];
 
 const realDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 
-/** Số ngày từ hôm nay (giờ máy) tới hạn nộp; null khi chưa có hạn. */
+const deadline = (han) => {
+  const [, day, time] = /^(\S+?)(?:[ T]([01]\d|2[0-3]):([0-5]\d))?$/.exec(han) ? [0, han.slice(0, 10), han.slice(11)] : [];
+  return day && realDate(day) && (han.length === 10 || han.length === 16) ? { day, time } : null;
+};
+/** Số ngày từ hôm nay (giờ máy) tới hạn nộp, và đã qua giờ nộp chưa; null khi chưa có hạn. */
 const daysLeft = (han) => {
-  if (!han || !realDate(han)) return null;
+  const d = han && deadline(han);
+  if (!d) return null;
   const now = new Date();
-  return Math.round((Date.parse(han) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+  const days = Math.round((Date.parse(d.day) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+  const clock = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  return { days, late: days < 0 || (days === 0 && !!d.time && clock > d.time) };
 };
 
 function saveEssay() {
   const { values, positionals: [id] } = flags(["ten", "nganh", "doc", "google-doc", "drive", "sources", "han", "buoc", "quyen"]);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id ?? "")) die("ID bài chỉ gồm chữ thường không dấu, số, gạch ngang.");
   if (values.doc && !/^https:\/\/claude\.ai\//.test(values.doc)) die("--doc phải là link claude.ai của Claude Doc.");
-  if (values.han && !realDate(values.han)) die("--han phải là ngày có thật, dạng YYYY-MM-DD.");
+  if (values.han && !deadline(values.han)) die('--han phải là ngày có thật, dạng YYYY-MM-DD hoặc "YYYY-MM-DD HH:MM".');
   if (values.buoc && !/^[1-7]$/.test(values.buoc)) die("--buoc từ 1 đến 7.");
   const la = (values.quyen || "").split(",").filter((q) => q && !QUYEN.includes(q));
   if (la.length) die(`--quyen chỉ nhận: ${QUYEN.join(", ")}. Không nhận: ${la.join(", ")}.`);

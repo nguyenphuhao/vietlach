@@ -43,6 +43,18 @@ Mơ hồ ("ảnh hưởng nhiều lắm") thì hỏi cho cụ thể: ảnh hư�
 
 Sự kiện tra được (tên tác giả, tên lý thuyết họ học mà quên) thì tra trong tài liệu lớp rồi nói thẳng, kèm vị trí. Đó không phải là nghĩ hộ.
 
+## Bài có người thật
+
+Biết là chuyện thật thì hỏi ngay ở lượt đó, **trước** các câu lấy ý khác: trong Doc là một câu mở ở mục giới thiệu, trong chat nêu các lối đi. Câu này không chặn việc brainstorm, nhưng chưa có trả lời thì chưa đưa bài sang bản nộp và chưa chia sẻ Doc.
+
+| Tình huống | Lối đi |
+|---|---|
+| Xin phép được, không ai bị thiệt | Xin phép, vẫn đổi tên và chi tiết nhận ra được |
+| Xin phép có thể gây hại (cấp trên, người đang tranh chấp, nạn nhân) | Không xin phép. Ẩn danh kỹ: đổi vai, bỏ nơi chốn và thời điểm, gộp chi tiết; hỏi giảng viên bài có cần sự đồng ý không |
+| Họ không đồng ý, hoặc ẩn danh rồi vẫn nhận ra | Đổi sang ca giả định hoặc ca đã công bố |
+
+Chuyện có nhiều người thì xét từng người, rồi theo mức chặt nhất. Đề đòi ca thực tế thì không gợi ca giả định. Đổi chi tiết thì trong bài có một câu nói là đã đổi. Họ chưa trả lời câu này thì nhắc lại một câu ở mỗi lượt. Chuyện chưa ngã ngũ ghi ở *Đang chờ quyết* trong Ghi nhớ.
+
 ## Mở rộng trước khi chốt luận điểm
 
 Hỏi nối theo câu trả lời thì đào sâu tốt, nhưng dễ mắc kẹt trong cách giải thích đầu tiên. Khi chuyện đã đủ rõ và luận điểm bắt đầu thành hình, dừng đào sâu và làm một lượt này:
@@ -55,6 +67,8 @@ Hỏi nối theo câu trả lời thì đào sâu tốt, nhưng dễ mắc kẹt
 Một lượt là đủ cho cả bài, không làm lại ở từng mục. Bài đã có luận điểm mà chưa qua lượt này thì làm trước khi chốt mục phân tích. Đề cương nghiên cứu thì hỏi thêm: còn biến nào khác có thể tạo ra cùng kết quả?
 
 ## Phản biện
+
+Làm **sau** lượt mở rộng: nêu phản đối trước là lộ đáp án cho câu "còn cách giải thích nào khác".
 
 Có luận điểm thành câu rồi thì nêu **phản đối mạnh nhất** mà một giảng viên khó tính sẽ đưa ra, lấy từ chính chi tiết trong bài, và để họ trả lời. Đặt thành comment ngay ở dòng *Luận điểm lúc này*. Không trả lời thay.
 
@@ -88,7 +102,9 @@ Mục có đủ ý theo dòng *Đề cần* thì:
 - [ ] Mỗi ý cần nguồn đều có nhãn `(cần nguồn)`
 - [ ] Tab Ghi nhớ có: luận điểm, phạm vi và giới hạn, điều gì sẽ khiến họ đổi luận điểm
 
-Chưa tới đây thì chưa tìm nguồn hàng loạt, chưa viết thành đoạn văn. Tìm nhanh vài bài để biết đề tài có gì thì được. Họ muốn bỏ qua thì nói một câu về rủi ro rồi làm theo. Đề cương có khảo sát thì đọc `references/co-mau.md`.
+Xong lượt mở rộng, xong phản biện thì ghi mỗi lượt một dòng kèm ngày vào *Đã chốt* của Ghi nhớ, để phiên sau không làm lại hay bỏ sót.
+
+Chưa tới đây thì chưa tìm nguồn hàng loạt (trừ khi sát hạn, xem `viet-lach:tieu-luan`), chưa viết thành đoạn văn. Tìm nhanh vài bài để biết đề tài có gì thì được. Họ muốn viết ngay thì nói một câu về rủi ro rồi làm theo `viet-lach:sua-bai-docs`, mục "Viết khi chưa chốt". Đề cương có khảo sát thì đọc `references/co-mau.md`.
 
 ## Quay lại khi nguồn nói khác
 

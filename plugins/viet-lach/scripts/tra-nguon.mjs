@@ -7,11 +7,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const plain = (s) => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/gi, "d").toLowerCase().replace(/<[^>]+>/g, " ").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const words = (s) => plain(String(s ?? "").replace(/^\s*(RETRACTED|WITHDRAWN)( ARTICLE)?\s*:/i, "")).split(" ").filter(Boolean);
 
+/** Cùng tên khi trùng gần hết chữ, hoặc một bên chỉ thiếu phụ đề. Chung một cụm từ thì chưa phải cùng bài. */
 export function sameTitle(a, b) {
-  const [x, y] = [words(a), words(b)].sort((p, q) => p.length - q.length);
+  const [short, long] = [a, b].sort((p, q) => words(p).length - words(q).length);
+  const [x, y] = [words(short), words(long)];
   if (!x.length) return false;
-  const common = x.filter((w) => y.includes(w)).length;
-  return common / y.length >= 0.8 || (x.length >= 4 && common === x.length); // tên thiếu phụ đề
+  if (x.filter((w) => y.includes(w)).length / y.length >= 0.8) return true;
+  const main = String(long).replace(/<[^>]+>/g, " ").split(/\s*[:.?!–—]\s+|\s+-\s+/).map(words).find((w) => w.length);
+  return x.length >= 4 && x.join(" ") === main.join(" ");
 }
 /** Tách chuỗi tác giả thành từng người. "Bowlby, J." là một người; "et al.", "cộng sự" thì bỏ. */
 export function people(typed) {
@@ -41,11 +44,19 @@ function samePerson(person, name) {
 const strangers = (typed, record) => people(typed).filter((p) => !record.some((name) => samePerson(p, name)));
 const sameAuthor = (typed, record) => strangers(typed, record).length < people(typed).length;
 
+/** Năm của số báo theo Crossref, khi khác năm đăng online. undefined: không có bản in; null: chưa tra được. */
+async function issueYear(doi, fetcher) {
+  try {
+    const m = (await get(`${CR}/${encodeURIComponent(doi)}`, fetcher))?.message;
+    return (m?.["published-print"] ?? m?.["journal-issue"]?.["published-print"])?.["date-parts"]?.[0]?.[0];
+  } catch { return null; }
+}
+
 /** Trả JSON; null nếu máy chủ nói rõ là không có; ném lỗi nếu không tra được. */
 async function get(url, fetcher) {
   let why = "";
   for (let i = 0; i < 3; i++) {
-    if (i) await wait(1200 * i);
+    if (i && fetcher === fetch) await wait(1200 * i);
     try {
       const r = await fetcher(url, { signal: AbortSignal.timeout(15_000) });
       if (r.status === 404) return null;
@@ -108,7 +119,7 @@ export async function traNguon(s, fetcher = fetch) {
   if (!r)
     return errors.length
       ? { status: "chua_ro", retracted: "chua_ro", doi, note: `Chưa tra được (${errors.join("; ")}). Thử lại sau.` }
-      : { status: "khong_thay", retracted: "chua_ro", doi, note: doi ? "DOI này không có trong OpenAlex, Crossref, DataCite. Kiểm lại DOI." : "Không thấy trong OpenAlex, Crossref. Nhiều bài tiếng Việt và sách không có ở đó: mở trang gốc để xác nhận." };
+      : { status: "khong_thay", retracted: "chua_ro", doi, note: doi ? `DOI này không có trong OpenAlex, Crossref, DataCite: gõ sai, hoặc tạp chí in DOI mà chưa đăng ký. Mở https://doi.org/${doi}; ra lỗi thì dùng link trang bài.` : "Không thấy trong OpenAlex, Crossref. Nhiều bài tiếng Việt và sách không có ở đó: mở trang gốc để xác nhận." };
 
   if (r.retracted === undefined && r.doi) {
     const oa = await get(`${OA}/doi:${encodeURIComponent(r.doi)}?${SELECT}`, fetcher).catch(() => null);
@@ -120,12 +131,14 @@ export async function traNguon(s, fetcher = fetch) {
   const names = r.authors.slice(0, 6).join(", ") + (r.authors.length > 6 ? ` và ${r.authors.length - 6} người nữa` : "");
   if (unknown.length) diff.push(`tác giả là ${names} (không thấy: ${unknown.map((p) => p.join(" ")).join("; ")})`);
   const year = Number(/\d{4}/.exec(s.year)?.[0]);
-  if (r.year && year && Math.abs(r.year - year) > 1) diff.push(`năm là ${r.year}`);
+  if (r.year && year && Math.abs(r.year - year) > 1) diff.push(`năm là ${r.year}${r.year > year ? " (tác phẩm cũ thì có thể là bản in lại: ghi theo bản đã đọc, đừng tự đổi năm)" : ""}`);
   const offByOne = r.year && year && Math.abs(r.year - year) === 1;
+  const printed = !diff.length && r.doi ? await issueYear(r.doi, fetcher) : undefined;
+  const yearNote = printed === null ? ", chưa tra được năm của số báo: xem trang bài" : printed && year && printed !== year ? `, nhưng SỐ BÁO RA NĂM ${printed}: danh mục và trong bài ghi năm này` : offByOne && !printed ? `, năm ghi ${r.year}: có thể là bản online và bản in, xem năm của số báo` : "";
   return {
     status: diff.length ? "lech" : "khop",
     retracted: r.retracted === undefined ? "chua_ro" : r.retracted ? "co" : "khong",
     doi: r.doi ?? "",
-    note: diff.length ? `Theo ${r.where}, ${diff.join("; ")}` : `Có trong ${r.where}${offByOne ? `, năm ghi ${r.year}: có thể là bản online và bản in` : ""}${r.authors.length ? "" : ". Nơi này không ghi tác giả: mở trang gốc để đối chiếu"}`,
+    note: diff.length ? `Theo ${r.where}, ${diff.join("; ")}` : `Có trong ${r.where}, tên bài “${r.title}”${yearNote}${r.authors.length ? "" : ". Nơi này không ghi tác giả: mở trang gốc để đối chiếu"}`,
   };
 }

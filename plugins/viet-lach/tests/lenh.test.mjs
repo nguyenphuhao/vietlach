@@ -44,6 +44,14 @@ test("Bước 0 nói còn mấy ngày tới hạn nộp", () => {
   assert.match(at(3), /còn 3 ngày[^\n]*SÁT HẠN/);
   assert.doesNotMatch(at(4), /SÁT HẠN/);
   assert.match(at(-2), /ĐÃ QUA HẠN NỘP 2 ngày/);
+  const now = new Date();
+  if (now.getHours() || now.getMinutes()) {
+    cli("bai", "bai-han", "--han", `${day(0)} 00:00`);
+    assert.match(cli("buoc-0").stdout, /ĐÃ QUA HẠN NỘP \(/);
+  }
+  cli("bai", "bai-han", "--han", `${day(1)} 23:59`);
+  assert.match(cli("buoc-0").stdout, /còn 1 ngày \([\d-]+ 23:59\)/);
+  for (const bad of ["2027-01-02 25:00", "2027-01-02 9:00", "2027-01-02x"]) assert.notEqual(cli("bai", "bai-han", "--han", bad).status, 0, bad);
   rmSync(path.join(tmp, "bai/bai-han.json"));
 });
 

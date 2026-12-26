@@ -35,6 +35,9 @@ test("Crossref có bài nhưng không nói gì về việc rút: không được
 test("so tên bài: bỏ dấu, thiếu phụ đề, không nhận nhầm tên ngắn", () => {
   assert.ok(sameTitle("Kiệt sức học tập ở học sinh", "KIET SUC HOC TAP O HOC SINH"));
   assert.ok(sameTitle("Parental expectations and academic burnout", "Parental expectations and academic burnout: A longitudinal study of Chinese adolescents in high school"));
+  // chung một cụm từ nhưng là bài khác
+  assert.ok(!sameTitle("Kỹ năng huấn luyện cảm xúc", "Các yếu tố liên quan đến kỹ năng huấn luyện cảm xúc của cha mẹ cho trẻ mầm non"));
+  assert.ok(!sameTitle("Kỹ năng huấn luyện cảm xúc", "Kỹ năng huấn luyện cảm xúc của giáo viên tiểu học vùng cao"));
   assert.ok(!sameTitle("Job burnout", "Measurement challenges regarding job burnout"));
 });
 
@@ -45,6 +48,17 @@ test("tra theo tên: bỏ qua bản đăng lại khác năm, lấy bản đúng 
   assert.deepEqual([r.status, r.doi], ["khop", "10.1/x"]);
   r = await traNguon(noDoi, fake([[/crossref/, 200, { message: { items: [cr("10.9/lai", 2025)] } }], [/openalex.*search=/, 200, { results: [oa()] }]]));
   assert.deepEqual([r.status, r.doi, r.retracted], ["khop", "10.1/x", "khong"]);
+});
+
+test("năm online khác năm số báo thì nói ra; DOI chưa đăng ký; sách in lại", async () => {
+  const cr = { message: { DOI: "10.1/x", title: ["Job Burnout"], "published-print": { "date-parts": [[2002, 4]] } } };
+  let r = await traNguon(src, fake([[/openalex/, 200, oa()], [/crossref/, 200, cr]]));
+  assert.equal(r.status, "khop"); assert.match(r.note, /“Job Burnout”.*SỐ BÁO RA NĂM 2002/);
+  r = await traNguon({ ...src, year: "2002" }, fake([[/openalex/, 200, oa()], [/crossref/, 200, cr]]));
+  assert.doesNotMatch(r.note, /SỐ BÁO|năm ghi/);
+  assert.match((await traNguon(src, fake([[/./, 404, {}]]))).note, /chưa đăng ký/);
+  r = await traNguon({ ...src, year: "1959" }, fake([[/openalex/, 200, oa({ publication_year: 2017 })]]));
+  assert.equal(r.status, "lech"); assert.match(r.note, /in lại/);
 });
 
 test("tác giả: trùng họ mà khác tên, hay đồng tác giả thêm vào, là lệch", async () => {

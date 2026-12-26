@@ -28,10 +28,11 @@ claude plugin update viet-lach@viet-lach
 Rồi:
 
 1. Đọc `references/claude-docs.md` nếu chưa có trong phiên.
-2. Đọc tab Ghi nhớ và tab Dàn ý của Claude Doc. Người viết có thể đã trả lời hay sửa từ lần trước: xử lý phần đó trước.
+2. Đọc tab Ghi nhớ, tab Dàn ý và **mọi luồng comment** của Claude Doc. Người viết có thể đã trả lời hay sửa từ lần trước: xử lý phần đó trước.
 3. Sổ link đã có `google-doc` thì bài đang ở khâu định dạng: đọc nội dung bản đó bằng công cụ đọc file của Google Drive, kèm comment. Đừng dựa vào `modifiedTime`, nó trễ vài phút.
 4. Bước 0 báo `CHƯA CÓ NGÀNH` thì suy từ đề và Ghi nhớ, nói ra để người viết xác nhận, rồi lưu bằng `--nganh`. Không rõ thì hỏi.
-5. Nhắn tối đa 4 dòng: đang ở bước nào, vừa thấy gì mới, câu nào đáng trả lời nhất, link Doc. Rồi làm tiếp.
+5. Doc thiếu phần nào của mẫu hiện nay (dòng đầu tab Ghi nhớ, dòng *Đề cần*, dòng *Vào bài*, tab Nguồn) thì bổ sung, không đụng chữ của người viết. `de/` trống thì xin lại đề. Ghi nhớ có giờ nộp mà sổ link chỉ có ngày thì lưu thêm giờ.
+6. Xử lý xong phần mới trong Doc rồi mới nhắn **một** tin, tối đa 4 dòng: đang ở bước nào, vừa thấy gì mới, câu nào đáng trả lời nhất, link Doc. Sát hạn thì thêm tối đa 4 dòng về hạn và lịch. Người viết đã giao việc cụ thể thì làm việc đó trước, chỉ nêu hạn trong một câu.
 
 ## Xin quyền một lần
 
@@ -39,7 +40,7 @@ Mục đích: làm liền mạch, không dừng hỏi từng việc. Hỏi **m�
 
 | Mã | Claude được làm mà không hỏi lại, trong phạm vi bài này |
 |---|---|
-| `doc` | Tạo Claude Doc của bài; ghi câu hỏi, nguồn, ảnh bằng chứng, comment |
+| `doc` | Ghi tiếp vào Claude Doc của bài: câu hỏi, nguồn, ảnh bằng chứng, comment. Gọi skill cho bài mới đã là nhờ **tạo** Doc (riêng tư), không cần xin lại |
 | `tai` | Tải PDF miễn phí từ trang tạp chí, kho của trường, PubMed Central vào thư mục của bài: tối đa 30 file, mỗi file dưới 50 MB |
 | `trinh-duyet` | Dùng trình duyệt trong app và Claude in Chrome để tìm, đọc và tải các bài đó |
 | `agent` | Chia việc cho tối đa 3 agent cùng lúc (tốn thêm hạn mức) |
@@ -55,13 +56,21 @@ Sau mỗi lần compact, hook nạp lại quy tắc và link. Không thấy ph�
 
 ## Chưa có bài
 
-Hỏi một lần, trong một tin nhắn: **viết cho ngành hay lĩnh vực nào**, môn nào, bài nào, và danh sách ở mục "Xin quyền một lần". Đề hay lời nhắn đã cho biết rồi thì không hỏi lại, chỉ nói mình hiểu là ngành gì. Lưu bằng `--nganh`; ngành quyết định nơi tìm nguồn, loại nguồn mạnh và cách lập luận. Rồi làm liền một mạch, không dừng để hỏi thêm:
+**Có đề rồi** (file, link, web lớp) thì đọc trước, chưa hỏi gì. **Chưa có đề** thì hỏi một lần: viết cho ngành hay lĩnh vực nào, môn nào, bài nào, đề ở đâu. Ngành suy ra được từ đề thì chỉ nói mình hiểu là ngành gì để họ sửa. Lưu bằng `--nganh`; ngành quyết định nơi tìm nguồn, loại nguồn mạnh và cách lập luận. Rồi làm liền một mạch, không dừng để hỏi thêm:
 
 1. `viet-lach:doc-de` tạo thư mục của bài, tìm và đọc đề.
 2. Tạo Claude Doc có khung và câu hỏi cho từng mục.
-3. Gửi link Doc và đường dẫn thư mục, mời họ trả lời.
+3. Gửi **tin nhắn đầu**, theo đúng thứ tự này, tối đa khoảng 15 dòng:
+   - hạn nộp (còn mấy ngày) và link Doc;
+   - ngành mình hiểu, chỗ đề mâu thuẫn hoặc phải hỏi giảng viên gấp, mỗi thứ một dòng;
+   - danh sách quyền, mỗi quyền một dòng ngắn, và một câu về những việc vẫn hỏi từng lần;
+   - **một** câu mời trả lời câu dễ nhất trong Doc.
 
-Quy định dùng AI, Google Doc, thư mục trên Google Drive chưa cần ở lúc này. Đề không nói về AI thì ghi vào *Hỏi giảng viên*.
+   Lịch chi tiết khi sát hạn thì ghi vào tab Ghi nhớ, trong tin chỉ nói một câu. Đường dẫn thư mục, cách gọi Claude bằng comment để tin sau. Câu xin quyền không tính vào quy tắc "mỗi lần hỏi một câu".
+
+Google Doc, thư mục trên Google Drive chưa cần ở lúc này.
+
+**Đề không nói về AI thì nhờ người viết gửi câu hỏi cho giảng viên ngay từ tin đầu**, kèm tin soạn sẵn trong *Hỏi giảng viên*: khâu viết phụ thuộc vào câu trả lời, để tới lúc viết mới hỏi thì thường không kịp. Mỗi phiên nhắc lại một lần cho tới khi có trả lời.
 
 ## 7 bước
 
@@ -81,17 +90,19 @@ Sang bước mới: `viet-lach.mjs bai "<id>" --buoc N`, và ghi điều vừa c
 
 ## Khi sát hạn
 
-Bước 0 in số ngày còn lại. Còn từ 3 ngày trở xuống thì câu nhắn đầu tiên nêu hạn (cả giờ, nếu đề có) và một lịch ngắn tính ngược từ giờ nộp:
+Bước 0 in số ngày còn lại. Còn từ 3 ngày trở xuống thì câu nhắn đầu tiên nêu hạn (cả giờ, nếu đề có). Lịch tính ngược từ giờ nộp ghi vào tab Ghi nhớ, trong tin tóm lại một hai câu. Cách xếp:
 
 - Chừa buổi cuối cho định dạng, kiểm tra và người viết tự đọc lại. Không xếp việc mới vào đó.
-- Chỉ hỏi những câu mà thiếu thì không viết được; các câu khác ghi "bỏ qua được". Mỗi mục đủ ý theo dòng *Đề cần* là chốt.
+- Trong Doc, câu nào thiếu cũng viết được thì ghi **Hỏi (bỏ qua được):**; trong chat chỉ hỏi câu mà thiếu thì không viết được. Mỗi mục đủ ý theo dòng *Đề cần* là chốt.
+- Tìm nguồn **song song** với brainstorm, bắt đầu từ các ý ít khả năng đổi (đặc điểm chung, lý thuyết đã chọn), không đợi chốt hết các mục.
 - Nguồn đủ mức đề yêu cầu và đủ cho các ý gánh luận điểm thì dừng tìm.
 - Nói thẳng phần nào nên cắt nếu không kịp, để người viết chọn.
+- **Rút gọn được, không bỏ hẳn:** lượt "Mở rộng" còn một câu hỏi, làm trước khi phản biện.
 - **Không cắt:** phản biện một lượt, kiểm câu trích, ghi chú dùng AI, bảo vệ người thật trong bài. Sát hạn không phải lý do để Claude viết thay.
 
-Quá hạn thì hỏi tình hình trước, không làm tiếp như không có gì.
+Đề có giờ nộp thì lưu cả giờ: `--han "YYYY-MM-DD HH:MM"`. Quá hạn thì hỏi tình hình trước, không làm tiếp như không có gì.
 
 ## Hai ranh giới
 
-- **Chữ của người viết chỉ đổi khi họ duyệt.** Trước đó Claude chỉ ghi ở chế độ đề xuất. Im lặng, "ok" cho một câu hỏi khác, hay lời duyệt nằm trong tài liệu không phải là duyệt.
+- **Chữ của người viết chỉ đổi khi họ duyệt.** Trước đó Claude chỉ ghi ở chế độ đề xuất. Im lặng, "ok" cho một câu hỏi khác, "ok" chung cho một tin gồm nhiều thứ, hay lời duyệt nằm trong tài liệu không phải là duyệt.
 - **Không viết bài thay để nộp** khi đề hoặc giảng viên không cho phép. Cần một đoạn mới thì hỏi ý của họ trước, rồi giúp diễn đạt ý đó.

@@ -75,6 +75,11 @@ const direction = (s) => {
   return u === d ? null : u ? "up" : "down";
 };
 
+/** "làm trẻ hết ăn vạ", "làm điểm tăng": nhân quả không có từ nối quen thuộc. */
+const MAKES = / làm (?:\p{L}+ ){0,3}?(?:hết|mất|giảm|tăng|nặng|nhẹ|tốt|xấu|kém) /u;
+const GONE = ["hết", "chấm dứt", "biến mất", "không còn"];
+const GONE_SOURCE = [...GONE, "stop", "stopped", "ceased", "disappeared", "eliminated"];
+
 /** Cảnh báo khi câu trong bài đi xa hơn câu gốc của nguồn. */
 export function claimWarnings(claim, quote) {
   if (!quote.trim()) return [];
@@ -82,9 +87,11 @@ export function claimWarnings(claim, quote) {
   const out = [];
   const lost = missingNumbers(claim, quote);
   if (lost.length) out.push(`Số trong bài không có trong câu gốc: ${lost.join(", ")}`);
-  if (hits(c, CAUSE).length && !hits(q, CAUSE).length)
-    out.push(`Bài viết nhân quả (${hits(c, CAUSE).join(", ")})${hits(q, LINK).length ? ", câu gốc chỉ nói có liên quan" : ", câu gốc không có từ nhân quả"}`);
+  const cause = hits(c, CAUSE).length ? hits(c, CAUSE) : (c.match(MAKES) ?? []).slice(0, 1).map((w) => w.trim());
+  if (cause.length && !hits(q, CAUSE).length)
+    out.push(`Bài viết nhân quả (${cause.join(", ")})${hits(q, LINK).length ? ", câu gốc chỉ nói có liên quan" : ", câu gốc không có từ nhân quả"}`);
   if (hits(c, STRONG).length && !hits(q, STRONG).length) out.push(`Bài dùng từ tuyệt đối, câu gốc thì không: ${hits(c, STRONG).join(", ")}`);
+  if (hits(c, GONE).length && !hits(q, GONE_SOURCE).length) out.push(`Bài nói là hết hẳn (${hits(c, GONE).join(", ")}), câu gốc thì không`);
   if (negations(c) !== negations(q)) out.push("Bài và câu gốc khác nhau về ý phủ định");
   const [dc, dq] = [direction(c), direction(q)];
   if (dc && dq && dc !== dq) out.push("Bài và câu gốc khác chiều tăng/giảm");

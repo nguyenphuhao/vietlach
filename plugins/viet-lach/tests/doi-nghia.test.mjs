@@ -27,6 +27,10 @@ test("không báo nhầm khi sửa bình thường", () => {
 });
 
 test("bài nói quá câu gốc, kể cả khi câu gốc tiếng Anh", () => {
+  const drop = "when mothers reported more consistent discipline, observed child tantrum severity decreased over time";
+  has(claimWarnings("Kỷ luật nhất quán làm trẻ hết ăn vạ (Mo, 2023).", drop), /nhân quả \(làm trẻ hết\)/);
+  has(claimWarnings("Kỷ luật nhất quán làm trẻ hết ăn vạ (Mo, 2023).", drop), /hết hẳn/);
+  assert.deepEqual(claimWarnings("Kỷ luật nhất quán đi cùng mức ăn vạ giảm dần (Mo, 2023).", drop), []);
   has(claimWarnings("Kỳ vọng của cha mẹ gây ra kiệt sức (Lee, 2020).", "Parental expectations were associated with burnout."), /nhân quả.*liên quan/);
   has(claimWarnings("Có 45% học sinh kiệt sức.", "In total, 35% of students reported burnout."), /45/);
   has(claimWarnings("Kỳ vọng cao làm tăng kiệt sức.", "Higher support reduced burnout. "), /nhân quả/);

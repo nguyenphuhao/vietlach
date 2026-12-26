@@ -10,7 +10,7 @@ Làm theo `${CLAUDE_PLUGIN_ROOT}/rules.md` (đọc nếu chưa có trong phiên)
 
 ## 1. Xuất và đo
 
-Xuất PDF từ Google Doc bằng `download_file_content` của Google Drive (`application/pdf`). Kiểm trên PDF, vì đó là thứ người chấm thấy.
+Người viết đưa PDF thì kiểm file đó, và hỏi nó xuất từ đâu (Claude Doc, Google Docs hay Word) để biết sửa ở đâu. Bản nộp ở Google Docs thì xuất bằng `download_file_content` của Google Drive (`application/pdf`); ở Word thì nhờ người viết xuất. Kiểm trên PDF, vì đó là thứ người chấm thấy.
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-tra-nop \
@@ -33,8 +33,8 @@ Dùng *Yêu cầu của đề* trong tab Ghi nhớ của Claude Doc. Số trang 
 - [ ] Trích dẫn và danh mục khớp hai chiều
 - [ ] Mở từng link và DOI trong danh mục: đều ra đúng bài
 - [ ] Chạy lại `kiem-nguon` cho từng nguồn: không còn nguồn bị rút, lệch thông tin hoặc chưa rõ; nguồn "không thấy" đã được xác nhận bằng trang gốc
-- [ ] Chạy lại `kiem-trich` với `--bai` là **câu cuối cùng trong PDF**, vì bước 4 kiểm khi mới có dàn ý. Mọi câu gốc đã khớp nguyên văn hoặc ghi rõ là kiểm bằng mắt; cảnh báo còn lại đã được đọc và giải thích
-- [ ] Mọi câu trích đã qua `viet-lach:kiem-chung-trich-dan`, không còn "chưa kiểm" hay "không đạt"
+- [ ] Chạy lại `kiem-trich` với `--bai` là **câu cuối cùng trong PDF**, vì bước 4 kiểm khi mới có dàn ý. Câu gốc lấy từ `bang-chung/cau-goc.md`, thiếu thì mở PDF tìm lại. Mọi câu gốc đã khớp nguyên văn hoặc ghi rõ là kiểm bằng mắt; cảnh báo còn lại đã được đọc và giải thích
+- [ ] Mọi câu trích đã qua `viet-lach:kiem-chung-trich-dan`, không còn "chưa kiểm" hay "không đạt". Bài chưa qua bước 4 thì làm ngay cho các câu trong PDF
 - [ ] Không còn đề xuất đang mở trong Claude Doc và bản nộp (kể cả của người khác), không còn comment chờ trả lời
 - [ ] Tên file và cách nộp đúng yêu cầu
 
@@ -48,4 +48,4 @@ So ghi chú trong bài với những gì đã làm thật: phần *Claude đã g
 
 ## 4. Báo cáo
 
-Mỗi mục một dòng: **đạt**, **chưa đạt** (kèm vị trí) hoặc **chưa kiểm được** (kèm lý do). Sửa gì cũng qua `viet-lach:sua-bai-docs`, rồi xuất lại PDF và kiểm lại từ đầu. Người viết tự đọc lại toàn bài và tự nộp.
+Dòng đầu: nộp được chưa. Rồi **Phải sửa** (nặng trước, mỗi lỗi kèm vị trí và cách sửa), **Chưa kiểm được** (kèm lý do), cuối cùng gộp các mục đạt trong một dòng. Không nhắc một lỗi hai lần. Không đọc được *Claude đã góp gì* thì nói vậy, không suy ra. Sửa gì cũng qua `viet-lach:sua-bai-docs`, rồi xuất lại PDF và kiểm lại từ đầu. Người viết tự đọc lại toàn bài và tự nộp.

@@ -10,7 +10,7 @@ Làm theo `${CLAUDE_PLUGIN_ROOT}/rules.md` (đọc nếu chưa có trong phiên)
 
 ## Chuẩn bị thư mục
 
-Biết tên bài là tạo thư mục trước, chưa cần link Doc: `node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" bai "<id>" --ten "<tên bài>" --nganh "<ngành>" --buoc 1`. Đề và slide tải về để ở `de/`. Cấu trúc: `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/thu-muc.md`.
+Biết tên bài là tạo thư mục trước, chưa cần link Doc: `node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" bai "<id>" --ten "<tên bài>" --nganh "<ngành>" --buoc 1`. Đề và slide để ở `de/`; file có sẵn trên máy thì chép vào, giữ nguyên bản gốc. Cấu trúc: `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/thu-muc.md`.
 
 ## Tìm tài liệu
 

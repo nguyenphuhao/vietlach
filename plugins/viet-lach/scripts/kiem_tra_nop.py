@@ -79,6 +79,11 @@ def main():
         sys.exit("PDF không có lớp chữ, không kiểm được.")
     rows = [(i, line) for i, p in enumerate(pages, 1) for line in p.splitlines()]
     print(f"Tổng số trang PDF: {len(pages)}")
+    info = subprocess.run(["pdfinfo", str(a.pdf)], capture_output=True).stdout.decode("utf-8", "replace")
+    size = re.search(r"Page size:\s*([\d.]+) x ([\d.]+)", info)
+    if size:
+        w, h = (float(x) for x in size.groups())
+        print(f"Khổ giấy: {w / 72 * 2.54:.1f} x {h / 72 * 2.54:.1f} cm" + (" (A4)" if abs(w - 595) < 3 and abs(h - 842) < 3 else " (KHÔNG phải A4)"))
 
     # Tiêu đề: lấy lần xuất hiện CUỐI, vì lần đầu thường nằm trong mục lục
     def locate(title, after=-1):
@@ -109,6 +114,8 @@ def main():
     print("\nNhãn của Claude Doc còn sót:")
     labels = [(p, re.sub(r"\s+", " ", m.group(0)).strip()) for p, text in enumerate(pages, 1) for m in LABEL.finditer(text)]
     print("\n".join(f"  trang {p}: {t}" for p, t in labels) or "  không thấy")
+    if labels:
+        print("  Số chữ ở trên có tính cả các dòng này: xoá đi rồi đếm lại.")
 
     print("\nTrích dẫn và danh mục (cần đọc lại bằng mắt):")
     if refs_at is None:

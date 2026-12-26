@@ -94,8 +94,8 @@ Nguồn vào bảng "đã đọc toàn văn" thì ghi luôn mục đầy đủ �
 
 1. Lấy đủ tác giả, năm, tên bài, tên tạp chí, tập, số, trang hoặc số bài, DOI từ **trang bài hoặc trang đầu PDF**; Crossref (`https://api.crossref.org/works/<DOI>`) để đối chiếu. Thiếu thông tin nào thì ghi "thiếu", không đoán.
 2. Năm: lấy năm của số báo, không lấy năm đăng online. Năm trong bài và trong danh mục phải giống nhau.
-3. Mở thử từng DOI. Có bài in DOI chưa đăng ký, bấm vào ra lỗi 404: khi đó dùng link trang bài.
-4. Theo đúng chuẩn của đề (APA, IEEE, Chicago, chuẩn của trường). Không chắc thì tra trang chính thức của chuẩn đó. Trường có cách ghi riêng cho tên người Việt thì theo trường; không có thì giữ nguyên họ tên đầy đủ và nói với người viết.
+3. Mở thử từng DOI. Có bài in DOI chưa đăng ký, bấm vào ra lỗi 404: khi đó dùng link trang bài. Ra 403 hay 503 là nhà xuất bản chặn lệnh, chưa phải DOI hỏng: xem `https://doi.org/api/handles/<DOI>`, `responseCode` 1 là có đăng ký, 100 là không. Link hay năm sai thì sửa cả dòng trong bảng Nguồn.
+4. Theo đúng chuẩn của đề (APA, IEEE, Chicago, chuẩn của trường). Không chắc thì tra trang chính thức của chuẩn đó, không mở được thì nói là chưa kiểm. Mẫu APA 7 cho bài báo: `Họ, T. (năm). Tên bài viết thường. *Tên Tạp Chí*, *tập*(số), trang đầu–trang cuối. https://doi.org/...`; tạp chí đánh số bài thì thay trang bằng `Article 394`. Trường có cách ghi riêng cho tên người Việt thì theo trường; không có thì giữ nguyên họ tên đầy đủ và nói với người viết.
 5. Chỉ chuyển sang bài nguồn thật sự được trích. Tab Bài viết có mục Tài liệu tham khảo chép từ đây, không gõ lại.
 
 ## Tra nguồn có thật không
@@ -110,7 +110,8 @@ Lệnh tra OpenAlex, Crossref, DataCite. Nó gửi đi DOI, tên bài, tác gi�
 
 | Kết quả | Làm gì |
 |---|---|
-| KHỚP | Dùng được. Lệnh tìm ra DOI mà nguồn chưa ghi thì hỏi người viết có thêm không |
+| KHỚP | Đọc tên bài lệnh in ra, đúng bài mình cần thì dùng được. Lệnh báo số báo ra năm khác thì ghi theo năm đó. Lệnh tìm ra DOI mà nguồn chưa ghi thì hỏi người viết có thêm không |
+| LỆCH chỉ ở năm, sách hay tác phẩm cũ | Thường là bản in lại. Trích theo bản đã đọc, APA ghi cả hai năm (1959/2017). Không tự đổi năm |
 | LỆCH THÔNG TIN | Mở trang gốc, xem DOI sai hay phần ghi sai, rồi sửa nguồn và tra lại. "Không thấy" một tác giả nghĩa là tên đó không có trong bản ghi: có thể ghi nhầm người, hoặc bản ghi thiếu |
 | KHÔNG THẤY | **Chưa phải là bịa**: nhiều bài tiếng Việt, sách, báo cáo không có trong ba nơi này. Phải mở được trang gốc hoặc bản PDF. Không mở được gì thì không dùng |
 | CHƯA RÕ | Lỗi mạng hoặc máy chủ quá tải. Chạy lại sau, không coi là đạt |
