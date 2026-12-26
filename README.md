@@ -18,7 +18,7 @@ plugins/viet-lach/       # gốc plugin
 ## Cài đặt (macOS)
 
 ```bash
-claude plugin marketplace add nguyenphuhao/viet-lach
+claude plugin marketplace add nguyenphuhao/vietlach
 ```
 
 ```bash
