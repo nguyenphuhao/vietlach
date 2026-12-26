@@ -1,6 +1,6 @@
 ---
 name: lay-nguon
-description: Tìm và tải toàn văn bài báo, sách, báo cáo làm nguồn cho tiểu luận, ưu tiên nguồn sơ cấp, lưu lên thư mục Sources trên Google Drive và ghi vào bảng Nguồn của Claude Doc. Dùng khi người viết nói "tìm nguồn", "tìm nghiên cứu về...", "tải bài này", "bài này có thật không", hoặc khi một luận cứ còn thiếu nguồn. Bước 3 của quy trình Viết Lách.
+description: Tìm và tải toàn văn bài báo, sách, báo cáo làm nguồn cho tiểu luận, ưu tiên nguồn sơ cấp, tìm qua PubMed, Europe PMC, Google Scholar, lưu vào thư mục nguồn của bài và ghi vào bảng Nguồn của Claude Doc. Dùng khi người viết nói "tìm nguồn", "tìm nghiên cứu về...", "tải bài này", "bài này có thật không", hoặc khi một luận cứ còn thiếu nguồn. Bước 3 của quy trình Viết Lách.
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
@@ -17,12 +17,25 @@ Một nguồn chỉ được ghi vào danh sách khi đã mở được trang c�
 - Một nguồn dùng được cho nhiều ý thì gắn cho từng ý, sau khi xem nó có thật sự ủng hộ ý đó không.
 - Chưa có dàn ý được duyệt thì chỉ tìm nhanh vài bài để định hướng, rồi quay về `viet-lach:dung-lap-luan`.
 - Nguồn sơ cấp trước. Bài tổng quan dùng để lần ra bài gốc, rồi đọc bài gốc.
+- **Không trích slide bài giảng, Wikipedia, blog.** Cơ sở lý thuyết trích từ sách hoặc giáo trình (kèm số trang), nhận định về thực tế trích từ báo cáo khoa học. Slide dùng để biết giảng viên dạy khái niệm nào và lần ra sách gốc, thường ở trang tài liệu tham khảo cuối slide. Đề bắt buộc dùng tài liệu học phần thì ưu tiên giáo trình của môn; chỉ có slide thì nói với người viết, để họ hỏi giảng viên.
+- Sách kinh điển chưa đọc được bản gốc thì trích giáo trình đã đọc, theo dạng "dẫn theo", không ghi như đã đọc bản gốc.
 - Tìm cả nghiên cứu cho kết quả ngược (nguồn làm lung lay luận cứ thì báo người viết và quay lại bước 2, không giấu), và nghiên cứu trên mẫu gần với đề tài (cùng nước, cùng lứa tuổi).
 - Báo người viết theo từng mục của bài: ý nào đã có nguồn (kèm link và một dòng "vì sao hợp"), ý nào chưa thấy. Họ chọn trước khi tải nhiều.
 
+## Tìm ở đâu
+
+| Nơi | Dùng cho | Cách tìm |
+|---|---|---|
+| PubMed | Tâm lý, y khoa, trẻ em | `curl -sG https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi --data-urlencode 'term=(temper tantrum*[tiab]) AND (preschool*[tiab]) AND free full text[sb]' -d 'db=pubmed&retmode=json&retmax=10&sort=relevance'` |
+| Europe PMC | Biết ngay bài nào có toàn văn mở | `curl -sG https://www.ebi.ac.uk/europepmc/webservices/rest/search --data-urlencode 'query=DOI:"<doi>"' -d 'format=json&resultType=core'`, xem `isOpenAccess`, `pmcid`; `query` nhận cả từ khoá |
+| Google Scholar | Rộng nhất, có bài tiếng Việt và bản tác giả tự đăng | Scholar chặn truy cập tự động. Soạn sẵn link `https://scholar.google.com/scholar?q=...` để người viết tự mở: link **[PDF]** bên phải và **Tất cả phiên bản** bên dưới thường dẫn tới bản miễn phí. Họ tải về thì bỏ vào `nguon/` |
+| Tạp chí trong nước | Mẫu Việt Nam | Tìm trên web tên bài hoặc từ khoá tiếng Việt, mở trang tạp chí |
+
+Kết quả tìm kiếm chỉ cho biết bài tồn tại. Có trong PubMed hay Scholar không có nghĩa là bài ủng hộ ý đang cần.
+
 ## Tải toàn văn
 
-1. Thử tải trực tiếp: `curl -L -o <file> <url>`, rồi `file <file>` phải ra "PDF document".
+1. Thử tải trực tiếp từ nhà xuất bản hoặc kho của trường: `curl -L -o <file> <url>`, rồi `file <file>` phải ra "PDF document".
 2. Shell bị chặn thì dùng Claude in Chrome: mở trang bài trong tab mới, chạy JavaScript trong chính trang đó:
 
 ```js
@@ -40,12 +53,9 @@ File nằm trong `~/Downloads`, có khi mang tên tạm `.com.google.Chrome.XXXX
 
 3. **Gặp CAPTCHA hoặc paywall thì dừng, không vượt.** Tìm bản tác giả tự đăng: trang ResearchGate của tác giả, kho lưu trữ của trường, phụ lục luận án. Vẫn không có thì báo người viết tìm qua thư viện trường.
 
-File quá lớn để tải lên: `qpdf --compress-streams=y --object-streams=generate vao.pdf ra.pdf`.
-
 ## Lưu
 
-- Tên file: `Tác giả - Năm - Tên bài.pdf`.
-- Tải lên thư mục Sources (ID trong sổ link của bài; chưa có thì hỏi rồi lưu bằng `viet-lach.mjs bai "<id>" --sources "<ID>"`) bằng công cụ `create_file` của Google Drive: `parentId` là thư mục Sources, `disableConversionToGoogleType: true` để giữ nguyên PDF. Công cụ nhận tham chiếu file thì truyền `base64Content` dạng `sha256:<hex>:<đường dẫn tuyệt đối>`; không thì theo đúng mô tả của công cụ trong phiên.
+- Lưu vào `nguon/` trong thư mục của bài, tên `Tác giả - Năm - Tên bài.pdf`. Bài đã có thư mục trên Google Drive thì tải thêm lên `Nguồn/`. Cả hai: `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/thu-muc.md`.
 - Trong bảng Nguồn, ghi link, DOI, sơ cấp hay thứ cấp, và **đã đọc tới đâu**: toàn văn, tóm tắt, hay mới tải.
 
 ## Tra nguồn có thật không

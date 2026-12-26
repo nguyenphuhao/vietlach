@@ -45,7 +45,7 @@ Mỗi lượt có sửa bài thì ghi vào Ghi nhớ, phần *Claude đã góp g
 
 Khi mọi mục đã chốt, không còn đề xuất, comment mở hay nhãn `(cần nguồn)`. Claude Docs không đặt được cỡ chữ, giãn dòng, khổ giấy, nên bản nộp làm ở nơi khác:
 
-1. Hỏi họ muốn Google Docs hay Word, trừ khi đề đã nói. Người viết tự xuất tab Bài viết từ menu ⋯ cạnh tên Doc, **Export**; hoặc nhờ Claude tạo Google Doc trong Drive của họ.
+1. Hỏi họ muốn Google Docs hay Word, trừ khi đề đã nói. Người viết tự xuất tab Bài viết từ menu ⋯ cạnh tên Doc, **Export**; hoặc nhờ Claude tạo thư mục của bài trên Google Drive, gồm Google Doc và thư mục `Nguồn/` có đủ PDF, theo `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/thu-muc.md`.
 2. Đọc `references/google-docs.md`, rồi định dạng theo đề: khổ giấy, font, cỡ, giãn dòng, lề, bìa, mục lục, số trang, danh mục tài liệu.
 3. So lại chữ hai bên: không được mất hay đổi câu nào.
 4. Lưu ID: `viet-lach.mjs bai "<id>" --google-doc "<ID>" --buoc 6`.

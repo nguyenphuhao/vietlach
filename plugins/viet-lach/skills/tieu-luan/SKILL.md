@@ -38,11 +38,11 @@ Sau mỗi lần compact, hook nạp lại quy tắc và link. Không thấy ph�
 
 Chỉ hỏi môn nào, bài nào, nếu chưa biết. Rồi làm liền một mạch, không dừng để hỏi thêm:
 
-1. `viet-lach:doc-de` tìm và đọc đề.
+1. `viet-lach:doc-de` tạo thư mục của bài, tìm và đọc đề.
 2. Tạo Claude Doc có khung và câu hỏi cho từng mục.
-3. Gửi link, mời họ trả lời.
+3. Gửi link Doc và đường dẫn thư mục, mời họ trả lời.
 
-Quy định dùng AI, Google Doc, thư mục Sources chưa cần ở lúc này. Đề không nói về AI thì ghi vào *Hỏi giảng viên*.
+Quy định dùng AI, Google Doc, thư mục trên Google Drive chưa cần ở lúc này. Đề không nói về AI thì ghi vào *Hỏi giảng viên*.
 
 ## 7 bước
 

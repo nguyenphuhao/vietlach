@@ -8,6 +8,10 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 
 Làm theo `${CLAUDE_PLUGIN_ROOT}/rules.md` (đọc nếu chưa có trong phiên).
 
+## Chuẩn bị thư mục
+
+Biết tên bài là tạo thư mục trước, chưa cần link Doc: `node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" bai "<id>" --ten "<tên bài>" --buoc 1`. Đề và slide tải về để ở `de/`. Cấu trúc: `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/thu-muc.md`.
+
 ## Tìm tài liệu
 
 Nếu phiên có MCP của web lớp, tìm công cụ theo tên cuối: `han_nop`, `mon_hoc`, `tim_tai_lieu`, `doc_tai_lieu`, `tai_tai_lieu`. Lấy: đề, hướng dẫn trình bày, bài mẫu, slide liên quan. Không có MCP thì xin người viết đưa file.
