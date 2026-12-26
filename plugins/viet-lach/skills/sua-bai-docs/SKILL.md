@@ -1,6 +1,7 @@
 ---
 name: sua-bai-docs
 description: Đề xuất chỉnh sửa bài tiểu luận ngay trong Google Doc ở chế độ đề xuất (Suggesting), kèm lý do và bằng chứng trên website, rồi chấp nhận hoặc bác theo đúng quyết định của người viết. Dùng khi người viết nhờ sửa câu, sửa đoạn, sửa trích dẫn, sửa mục lục, xử lý comment trong Google Doc, hoặc nói "mình duyệt rồi", "sửa đi". Bước 6 của quy trình Viết Lách.
+allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
 # Sửa bài trên Google Docs

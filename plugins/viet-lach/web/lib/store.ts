@@ -6,10 +6,11 @@ import path from "node:path";
 import {
   changeInput, changePatch, essayInput, evidenceInput, questionInput, slug, sourceInput,
   TRANSITIONS, STATUS_LABEL,
-  type Change, type CollectionName, type Collections, type Essay, type Evidence, type Source,
+  type Change, type CollectionName, type Collections, type Essay, type Evidence, type Question, type Source,
 } from "./schema";
 import { changeWarnings, claimWarnings } from "./doi-nghia";
 import { convertDoc, DocError, type DocCopy } from "./google-doc";
+import { answerInput, itemPatch, lostItems, outlineInput, sectionPatch, stampItems, type Outline, type OutlineItem } from "./outline";
 import { docWork, isOpen, link, reconcile } from "./reconcile";
 
 export class ApiError extends Error {
@@ -224,6 +225,109 @@ export const patchItem = (id: string, c: CollectionName, itemId: string, body: u
     items[i] = next;
     await writeJson(file(id, c), items);
     return next;
+  });
+
+/* ---------- Dàn bài ---------- */
+
+const outlineFile = (id: string) => path.join(dir(id), "dan-bai.json");
+export async function getOutline(id: string) {
+  await getEssay(id);
+  return readJson<Outline | null>(outlineFile(id), null);
+}
+
+function guardLoss(before: OutlineItem[], after: OutlineItem[], allowed: boolean) {
+  const lost = lostItems(before, after);
+  if (lost.length && !allowed)
+    throw new ApiError(409, `Bản mới làm mất ${lost.length} ý: ${lost.map((t) => `“${t.slice(0, 60)}”`).join("; ")}. Giữ lại, hoặc gửi allowLoss: true khi người viết đã đồng ý bỏ`);
+}
+
+export const putOutline = (id: string, body: unknown) =>
+  locked(async () => {
+    const { allowLoss, ...input } = outlineInput.parse(body);
+    const old = (await getOutline(id))?.sections.flatMap((s) => s.items) ?? [];
+    guardLoss(old, input.sections.flatMap((s) => s.items), allowLoss);
+    const now = new Date().toISOString();
+    const outline: Outline = { ...input, sections: input.sections.map((s) => ({ ...s, items: stampItems(s.items, old, now) })), updatedAt: now };
+    await writeJson(outlineFile(id), outline);
+    return outline;
+  });
+
+async function needOutline(id: string) {
+  const outline = await getOutline(id);
+  if (!outline) throw new ApiError(404, "Bài chưa có dàn bài. Dùng lệnh put-dan-bai trước");
+  return outline;
+}
+const sectionOf = (outline: Outline, sid: string) => {
+  const s = outline.sections.find((x) => x.id === sid);
+  if (!s) throw new ApiError(400, `Không có mục "${sid}". Các mục: ${outline.sections.map((x) => x.id).join(", ")}`);
+  return s;
+};
+
+export const patchSection = (id: string, sid: string, body: unknown) =>
+  locked(async () => {
+    const { allowLoss, ...input } = sectionPatch.parse(body);
+    const outline = await needOutline(id);
+    const s = sectionOf(outline, sid);
+    // parse() điền mặc định cho trường vắng mặt; chỉ lấy trường người gọi thật sự gửi
+    const sent = Object.fromEntries(Object.entries(input).filter(([k]) => k in (body as object)));
+    const now = new Date().toISOString();
+    if (sent.items) {
+      guardLoss(s.items, input.items!, allowLoss);
+      sent.items = stampItems(input.items!, s.items, now);
+    }
+    Object.assign(s, sent);
+    outline.updatedAt = now;
+    await writeJson(outlineFile(id), outline);
+    return s;
+  });
+
+export const patchOutlineItem = (id: string, body: unknown) =>
+  locked(async () => {
+    const { section, text, newText, ...rest } = itemPatch.parse(body);
+    const outline = await needOutline(id);
+    const s = sectionOf(outline, section);
+    const item = s.items.find((i) => i.text === text);
+    if (!item) throw new ApiError(404, `Mục "${section}" không có ý này. Các ý: ${s.items.map((i) => `“${i.text}”`).join("; ") || "chưa có"}`);
+    if (rest.sourceIds) await requireIds(id, "sources", rest.sourceIds);
+    Object.assign(item, rest, newText ? { text: newText } : {});
+    outline.updatedAt = new Date().toISOString();
+    await writeJson(outlineFile(id), outline);
+    const left = outline.sections.flatMap((x) => x.items.filter((i) => i.source === "can" || i.source === "dang_tim").map((i) => ({ section: x.id, text: i.text })));
+    return { item, stillNeedSource: left };
+  });
+
+export const recordAnswer = (id: string, body: unknown) =>
+  locked(async () => {
+    const input = answerInput.parse(body);
+    const outline = await needOutline(id);
+    const now = new Date().toISOString();
+    await requireIds(id, "sources", input.add.flatMap((i) => i.sourceIds));
+    for (const { section, ...item } of input.add) {
+      const s = sectionOf(outline, section);
+      if (!s.items.some((i) => i.text === item.text)) s.items.push({ ...item, addedAt: now });
+    }
+    if (input.next?.sectionId) sectionOf(outline, input.next.sectionId);
+
+    const questions = await list(id, "questions");
+    const make = (q: Partial<Question>): Question => ({
+      id: `ch-${Math.max(0, ...questions.map((x) => Number(x.id.split("-")[1]) || 0)) + 1}`,
+      ...questionInput.parse({ question: "?" }), ...q, createdAt: now,
+    });
+    const closed = { status: "answered" as const, answer: input.answer, answeredAt: now };
+    if (input.questionId) {
+      const q = questions.find((x) => x.id === input.questionId);
+      if (!q) throw new ApiError(404, `Không có câu hỏi ${input.questionId}`);
+      Object.assign(q, closed);
+    } else if (input.question?.trim()) {
+      questions.push(make({ question: input.question.trim(), sectionId: input.add[0]?.section ?? null, ...closed }));
+    } else throw new ApiError(400, "Cần questionId, hoặc question nếu câu hỏi chưa được ghi");
+    const next = input.next && make(input.next);
+    if (next) questions.push(next);
+
+    outline.updatedAt = now;
+    await writeJson(outlineFile(id), outline);
+    await writeJson(file(id, "questions"), questions);
+    return { nextQuestionId: next?.id ?? null, sections: outline.sections.map((s) => `${s.id}: ${s.items.length} ý${s.done ? ", đủ" : ""}`) };
   });
 
 /* ---------- Bản sao Google Doc ---------- */

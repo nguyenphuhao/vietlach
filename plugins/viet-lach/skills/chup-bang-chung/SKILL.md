@@ -1,6 +1,7 @@
 ---
 name: chup-bang-chung
 description: Tạo ảnh trang PDF của nguồn có tô vàng chỗ được trích và tô xanh chỗ cần lưu ý, để người viết nhìn tận mắt câu gốc trên website duyệt bài. Dùng khi người viết nói "cho xem chỗ đó trong bài gốc", "chụp bằng chứng", "đánh dấu trong PDF", hoặc sau khi kiểm chứng trích dẫn. Bước 5 của quy trình Viết Lách.
+allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
 # Chụp bằng chứng

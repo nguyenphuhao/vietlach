@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
+import type { Run } from "@/lib/google-doc";
 import { STEPS } from "@/lib/schema";
-import { getDocument, list, listEssays } from "@/lib/store";
+import { getDocument, getOutline, list, listEssays } from "@/lib/store";
 import { dueText, previewText } from "@/lib/view";
 
 export const dynamic = "force-dynamic";
@@ -11,8 +12,9 @@ export default async function Home() {
   const { activeEssayId, essays } = await listEssays();
   const cards = await Promise.all(
     essays.map(async (essay) => {
-      const [doc, changes] = await Promise.all([getDocument(essay.id), list(essay.id, "changes")]);
-      return { essay, lines: previewText(doc?.blocks ?? []).slice(0, 14), pending: changes.filter((c) => c.status === "pending").length };
+      const [doc, plan, changes] = await Promise.all([getDocument(essay.id), getOutline(essay.id), list(essay.id, "changes")]);
+      const planned = (plan?.sections ?? []).flatMap((s) => [{ key: s.id, heading: true, runs: [{ t: s.title }] }, ...s.items.map((i, n) => ({ key: `${s.id}-${n}`, heading: false, runs: [{ t: `• ${i.text}` }] }))]);
+      return { essay, lines: (doc ? previewText(doc.blocks) : planned).slice(0, 14) as { key: string | number; heading: boolean; runs: Run[] }[], pending: changes.filter((c) => c.status === "pending").length };
     }),
   );
   cards.sort((a, b) => Number(b.essay.id === activeEssayId) - Number(a.essay.id === activeEssayId) || b.essay.updatedAt.localeCompare(a.essay.updatedAt));

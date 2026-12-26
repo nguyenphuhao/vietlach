@@ -121,6 +121,9 @@ export const questionInput = z.strictObject({
   askedTo: z.enum(["nguoi-viet", "giang-vien"]).default("nguoi-viet"),
   status: z.enum(["open", "answered"]).default("open"),
   answer: z.string().default(""),
+  /** Mục của dàn bài mà câu này làm rõ. */
+  sectionId: z.string().nullable().default(null),
+  answeredAt: z.string().nullable().default(null),
 });
 
 type Stamp = { id: string; createdAt: string };

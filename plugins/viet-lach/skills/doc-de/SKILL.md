@@ -1,6 +1,7 @@
 ---
 name: doc-de
 description: Đọc đề tiểu luận, yêu cầu, hạn nộp, thang điểm, bài mẫu và slide giảng viên, rồi lập danh sách yêu cầu và câu cần hỏi giảng viên. Dùng khi người viết đưa đề bài, hỏi "đề yêu cầu gì", "hạn nộp khi nào", "trình bày thế nào", hoặc bắt đầu một bài mới. Bước 1 của quy trình Viết Lách.
+allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
 # Đọc đề
@@ -26,6 +27,12 @@ Không đoán tiêu chí chấm. Suy ra từ thang điểm thì ghi rõ là suy 
 ## Đề có khảo sát
 
 Đề yêu cầu cỡ mẫu thì đọc `${CLAUDE_PLUGIN_ROOT}/skills/dung-lap-luan/references/co-mau.md`.
+
+## Dựng khung dàn bài lên website
+
+Vừa đọc xong đề là dựng khung ngay, theo đúng cấu trúc và quy định trình bày của đề, để người viết thấy bài sẽ trông ra sao trước khi trả lời câu nào. Cách làm: `${CLAUDE_PLUGIN_ROOT}/skills/dong-bo-web/references/dan-bai.md`, giai đoạn 1. Gửi họ link website và nói một câu: khung này lấy từ đề, các ý sẽ hiện dần khi họ trả lời.
+
+Làm trước khi hỏi Google Doc, thư mục Sources hay quy định AI; những thứ đó chưa cần ở lúc này.
 
 ## Ghi lại
 

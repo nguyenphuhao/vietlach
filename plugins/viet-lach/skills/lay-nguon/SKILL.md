@@ -1,6 +1,7 @@
 ---
 name: lay-nguon
 description: Tìm và tải toàn văn bài báo, sách, báo cáo làm nguồn cho tiểu luận, ưu tiên nguồn sơ cấp, lưu lên thư mục Sources trên Google Drive và ghi thông tin nguồn. Dùng khi người viết nói "tìm nguồn", "tìm nghiên cứu về...", "tải bài này", "bài này có thật không", hoặc khi một luận cứ còn thiếu nguồn. Bước 3 của quy trình Viết Lách.
+allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
 # Lấy nguồn
@@ -11,10 +12,12 @@ Một nguồn chỉ được ghi vào danh sách khi đã mở được trang c�
 
 ## Tìm
 
-- Bám theo bản lập luận, nhất là các dòng `[THIẾU NGUỒN]`. Chưa có bản đã chốt thì chỉ tìm nhanh vài bài để định hướng, rồi quay về `viet-lach:dung-lap-luan`.
+- **Đi từng ý một** trong dàn bài, theo thứ tự trong bài, chỉ những ý `cần nguồn` (Bước 0 in danh sách). Với mỗi ý: chuyển sang `dang_tim`, tìm, ghi nguồn, gắn vào ý, rồi mới sang ý kế. Cách làm: `${CLAUDE_PLUGIN_ROOT}/skills/dong-bo-web/references/dan-bai.md`, giai đoạn 3. Người viết theo dõi được trên website, và phiên có đứt giữa chừng cũng không mất phần đã tìm.
+- Một nguồn dùng được cho nhiều ý thì gắn cho từng ý, sau khi xem nó có thật sự ủng hộ ý đó không.
+- Chưa có dàn ý được duyệt thì chỉ tìm nhanh vài bài để định hướng, rồi quay về `viet-lach:dung-lap-luan`.
 - Nguồn sơ cấp trước. Bài tổng quan dùng để lần ra bài gốc, rồi đọc bài gốc.
 - Tìm cả nghiên cứu cho kết quả ngược (nguồn làm lung lay luận cứ thì báo người viết và quay lại bước 2, không giấu), và nghiên cứu trên mẫu gần với đề tài (cùng nước, cùng lứa tuổi).
-- Báo người viết danh sách ngắn kèm link và một dòng "vì sao hợp", để họ chọn trước khi tải nhiều.
+- Báo người viết theo từng mục của bài: ý nào đã có nguồn (kèm link và một dòng "vì sao hợp"), ý nào chưa thấy. Họ chọn trước khi tải nhiều.
 
 ## Tải toàn văn
 

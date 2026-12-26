@@ -1,6 +1,16 @@
 {
   "name": "viet-lach",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Quy trình 7 bước làm tiểu luận, có website local để người viết duyệt từng thay đổi",
-  "author": { "name": "nguyenphuhao" }
+  "author": {
+    "name": "nguyenphuhao"
+  },
+  "mcpServers": {
+    "web": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/mcp.mjs"
+      ]
+    }
+  }
 }

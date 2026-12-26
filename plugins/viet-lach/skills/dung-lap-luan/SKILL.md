@@ -1,6 +1,7 @@
 ---
 name: dung-lap-luan
 description: Brainstorm và dựng lập luận cho tiểu luận hoặc đề cương nghiên cứu bằng cách hỏi từng câu để người viết tự nghĩ ra luận điểm, phản biện, rồi chốt thành một trang bản lập luận trước khi tìm nguồn và viết. Dùng khi người viết nói "chưa biết viết gì", "brainstorm bài này", "nên đi hướng nào", hỏi về dàn ý, luận điểm, câu hỏi nghiên cứu, giả thuyết, cỡ mẫu, hoặc "lập luận này ổn chưa". Bước 2 của quy trình Viết Lách.
+allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
 # Dựng lập luận
@@ -18,6 +19,10 @@ Bước này đã là phần brainstorm của bài. Không gọi thêm skill bra
 - Đã có bản nháp thì đừng hỏi từ đầu. Đọc bài, nói lại luận điểm bạn thấy trong đó, hỏi có đúng ý họ không, rồi vào phần 2.
 
 Độ dài theo bài: bài ngắn vài trang chỉ cần 3–4 câu hỏi và nửa trang bản lập luận; đề cương hay tiểu luận dài thì đi đủ các phần. Họ đã trả lời câu nào rồi thì bỏ câu đó.
+
+## Mỗi câu trả lời lên website ngay
+
+Trước câu hỏi đầu tiên phải có khung dàn bài. Sau **mỗi** câu trả lời, gọi `ghi` với lệnh `tra-loi` để ý hiện vào đúng mục, rồi mới nhắn câu kế. Cách làm: `${CLAUDE_PLUGIN_ROOT}/skills/dong-bo-web/references/dan-bai.md`, giai đoạn 2. Người viết nhìn bài đầy dần sẽ dễ nghĩ tiếp hơn là đợi tới cuối. Chọn câu hỏi kế tiếp theo mục còn trống trong dàn bài.
 
 ## 1. Hỏi để người viết nói ra ý của mình
 
@@ -86,17 +91,16 @@ Trạng thái: nháp | đã chốt ngày ...
 
 Trước khi đưa người viết, tự soát: có phần nào còn trống hay mơ hồ, hai phần nào mâu thuẫn, phạm vi có quá rộng so với số trang, luận điểm có trả lời đúng câu hỏi của đề không. Rồi lưu và mời họ đọc:
 
-```bash
-node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" put-lap-luan "<id bài>" <<'MD'
-# Bản lập luận
-...
-MD
-```
+công cụ `ghi` với `lenh: "put-lap-luan"`, `dich` là ID bài, `van_ban` là toàn bộ bản trên.
 
 Bản này hiện trong bảng Tiến độ trên website. Chỉ ghi "đã chốt" khi người viết nói rõ là chốt. Sau đó hỏi một câu để biết họ tự bảo vệ được không, vd. "Nếu thầy hỏi vì sao không chọn cách giải thích kia, bạn nói gì?".
 
-Cập nhật `state.md`, đưa chỗ chưa quyết vào `questions` (dùng `viet-lach:dong-bo-web`). Các dòng `[THIẾU NGUỒN]` là danh sách việc cho `viet-lach:lay-nguon`.
+Cập nhật `state.md`, đưa chỗ chưa quyết vào `questions` (dùng `viet-lach:dong-bo-web`). Các ý `cần nguồn` trong dàn bài là danh sách việc cho `viet-lach:lay-nguon`.
 
-## 5. Quay lại khi nguồn nói khác
+## 5. Viết dàn ý chi tiết
+
+Khi bản lập luận đã chốt, gộp các câu trả lời thành dàn ý những điều cần trình bày, theo đúng cấu trúc của đề: giai đoạn 3 trong file dàn bài. Mỗi ý là một dòng, không viết thành đoạn văn. Đánh dấu ý nào cần nguồn. Người viết duyệt dàn ý xong mới sang bước 3; mục nào còn mỏng thì nói rõ và hỏi thêm một câu.
+
+## 6. Quay lại khi nguồn nói khác
 
 Bản đã chốt vẫn sửa được. Khi bước 3 hoặc 4 cho thấy nguồn không ủng hộ luận cứ, hoặc chạm vào mục "Điều gì sẽ khiến mình đổi luận điểm", dừng lại và báo người viết: nguồn nói gì, luận cứ nào lung lay, có mấy hướng. Không đi tìm nguồn khác chỉ để vừa với luận điểm cũ. Đổi thì ghi vào Lịch sử.

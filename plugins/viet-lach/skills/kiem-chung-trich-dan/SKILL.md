@@ -1,6 +1,7 @@
 ---
 name: kiem-chung-trich-dan
 description: Đối chiếu từng câu trích dẫn trong bài với toàn văn nguồn gốc theo 4 câu hỏi (khái niệm, mẫu, chiều và độ mạnh, sơ cấp hay thứ cấp), ghi trang in và trang PDF. Dùng khi người viết hỏi "trích thế này đúng chưa", "kiểm tra trích dẫn", "nguồn có nói vậy không", "khoảng trống nghiên cứu", hoặc trước khi nộp bài. Bước 4 của quy trình Viết Lách.
+allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
 # Kiểm chứng trích dẫn
@@ -36,7 +37,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-trich "<id bài>" bc-1 "
 
 4. Ghi cả **trang in** (số in trên giấy, dùng để trích) và **trang PDF** (để mở nhanh).
 
-Nguồn không ủng hộ một luận cứ trong bản lập luận thì đó là việc của bước 2, không phải của câu chữ: quay lại `viet-lach:dung-lap-luan`, phần 5.
+Nguồn không ủng hộ một luận cứ trong bản lập luận thì đó là việc của bước 2, không phải của câu chữ: quay lại `viet-lach:dung-lap-luan`, phần 6.
 
 ## Câu "khoảng trống nghiên cứu"
 

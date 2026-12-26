@@ -6,25 +6,35 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import type { DocCopy } from "@/lib/google-doc";
 import type { Change, Essay, Evidence, Question, Source } from "@/lib/schema";
 import { cn } from "@/lib/utils";
+import type { Outline } from "@/lib/outline";
 import { outline, visibleChanges } from "@/lib/view";
 import { Icon, type IconName } from "../icon";
 import { ChangeCard, type Decide } from "./change-card";
 import { DocPage } from "./doc-page";
+import { Answers, OutlinePage } from "./outline-page";
 import { PANEL_TITLE, SidePanel, type Panel } from "./side-panel";
 
 const RAIL: { id: Panel | null; label: string; icon: IconName }[] = [
-  { id: null, label: "Đề xuất", icon: "comment" },
+  { id: null, label: "Trao đổi", icon: "comment" },
   { id: "evidence", label: PANEL_TITLE.evidence, icon: "image" },
   { id: "sources", label: PANEL_TITLE.sources, icon: "book" },
   { id: "progress", label: PANEL_TITLE.progress, icon: "checklist" },
 ];
 const GAP = 12;
+const planText = (plan: Outline) => {
+  const items = plan.sections.flatMap((s) => s.items);
+  const need = items.filter((i) => i.source !== "khong_can" && i.source !== "co").length;
+  return items.length ? `${items.length} ý${need ? `, ${need} ý chưa có nguồn` : ""}` : "Chưa có ý nào";
+};
 
-export function Review({ essay, doc, argument, changes, evidence, sources, questions, due, sync }: {
-  essay: Essay; doc: DocCopy | null; argument: string; changes: Change[]; evidence: Evidence[]; sources: Source[]; questions: Question[]; due: string; sync: string;
+export function Review({ essay, doc, plan, argument, changes, evidence, sources, questions, due, sync }: {
+  essay: Essay; doc: DocCopy | null; plan: Outline | null; argument: string; changes: Change[]; evidence: Evidence[]; sources: Source[]; questions: Question[]; due: string; sync: string;
 }) {
   const router = useRouter();
   const [panel, setPanel] = useState<Panel | null>(null);
+  // Lúc còn dựng ý thì dàn bài là thứ cần nhìn; có bài viết rồi thì xem bài
+  const [view, setView] = useState<"plan" | "doc" | null>(null);
+  const showPlan = !!plan && (view ?? (!doc || essay.step <= 3 ? "plan" : "doc")) === "plan";
   const [picked, setPicked] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -35,7 +45,10 @@ export function Review({ essay, doc, argument, changes, evidence, sources, quest
   const cards = useRef(new Map<string, HTMLElement>());
 
   const shown = useMemo(() => visibleChanges(doc, changes), [doc, changes]);
-  const headings = useMemo(() => outline(doc, changes), [doc, changes]);
+  const headings = useMemo(
+    () => (showPlan ? plan.sections.map((s) => ({ id: `dan-${s.id}`, text: s.title, level: Math.max(1, s.level), changeIds: [] as string[], count: s.items.length as number | undefined, done: s.done })) : outline(doc, changes).map((h) => ({ ...h, count: undefined, done: false }))),
+    [changes, doc, plan, showPlan],
+  );
   const bySuggestion = useMemo(() => new Map(changes.flatMap((c) => (c.suggestionId ? [[c.suggestionId, c] as const] : []))), [changes]);
   const pending = useMemo(() => shown.filter((x) => x.change.status === "pending").map((x) => x.change), [shown]);
   const current = shown.find((x) => x.change.id === picked)?.change ?? pending[0] ?? null;
@@ -118,7 +131,7 @@ export function Review({ essay, doc, argument, changes, evidence, sources, quest
     if (stage.current) ro.observe(stage.current);
     for (const el of cards.current.values()) ro.observe(el);
     return () => ro.disconnect();
-  }, [place, panel]);
+  }, [place, panel, showPlan]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -152,9 +165,11 @@ export function Review({ essay, doc, argument, changes, evidence, sources, quest
           <p className="text-[0.8125rem] text-muted-foreground">{essay.subject} · {due} · {sync}</p>
         </div>
         <div className="flex flex-wrap items-center gap-1">
-          <span className="mr-1 text-sm text-muted-foreground">{pending.length ? `Còn ${pending.length} đề xuất` : "Không còn đề xuất nào"}</span>
+          <span className="mr-1 text-sm text-muted-foreground">{showPlan ? planText(plan) : pending.length ? `Còn ${pending.length} đề xuất` : "Không còn đề xuất nào"}</span>
+          {!showPlan && <>
           <Button variant="ghost" size="icon" title="Đề xuất trước (K)" aria-label="Đề xuất trước" className="text-foreground" disabled={!pending.length} onClick={() => step(-1)}><Icon name="up" /></Button>
           <Button variant="ghost" size="icon" title="Đề xuất sau (J)" aria-label="Đề xuất sau" className="text-foreground" disabled={!pending.length} onClick={() => step(1)}><Icon name="down" /></Button>
+          </>}
           {essay.docId && (
             <a href={`https://docs.google.com/document/d/${essay.docId}/edit`} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "secondary" })}>Mở trong Google Docs</a>
           )}
@@ -173,6 +188,7 @@ export function Review({ essay, doc, argument, changes, evidence, sources, quest
               <a key={h.id} href={`#${h.id}`} aria-current={h.id === here ? "location" : undefined} style={{ paddingLeft: `${0.75 + Math.max(0, h.level - 1) * 0.6}rem` }}
                 className={cn("flex min-h-10 items-center justify-between gap-2 rounded-[20px] py-1.5 pr-3 text-sm leading-5 hover:bg-muted", h.id === here && "bg-accent font-medium hover:bg-accent")}>
                 <span className="line-clamp-2">{h.text}</span>
+                {h.done ? <Icon name="check" className="size-4.5 shrink-0 text-good-ink" /> : !!h.count && <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{h.count} ý</span>}
                 {n > 0 && <span aria-label={`${n} đề xuất`} className="min-w-5.5 rounded-full bg-primary px-1 text-center text-xs leading-5.5 font-medium text-primary-foreground">{n}</span>}
               </a>
             );
@@ -182,7 +198,16 @@ export function Review({ essay, doc, argument, changes, evidence, sources, quest
         <main className="min-w-0 flex-1 px-4 pt-4 pb-12">
           <div ref={stage} style={{ "--cards": `${height}px` } as React.CSSProperties} className="relative mx-auto flex max-w-[74rem] flex-col justify-center gap-5 min-[940px]:min-h-(--cards) min-[940px]:flex-row min-[940px]:items-start">
             <div className="min-w-0 min-[940px]:w-[42.5rem] min-[940px]:shrink">
-              {doc ? (
+              {plan && (
+                <div role="group" aria-label="Xem" className="mb-3 flex gap-1 text-sm">
+                  {([["plan", "Dàn bài"], ["doc", "Bài viết"]] as const).map(([v, label]) => (
+                    <button key={v} type="button" aria-pressed={showPlan === (v === "plan")} onClick={() => setView(v)} className={cn("h-9 rounded-full px-4 text-muted-foreground hover:bg-muted", showPlan === (v === "plan") && "bg-accent font-medium text-accent-foreground hover:bg-accent")}>{label}</button>
+                  ))}
+                </div>
+              )}
+              {showPlan ? (
+                <OutlinePage outline={plan} sources={sources} />
+              ) : doc ? (
                 <DocPage blocks={doc.blocks} bySuggestion={bySuggestion} active={active} onPick={onPick} />
               ) : (
                 <div className="border bg-card px-8 py-20 text-center">
@@ -196,9 +221,10 @@ export function Review({ essay, doc, argument, changes, evidence, sources, quest
                 <SidePanel panel={panel} essay={essay} argument={argument} changes={changes} current={current} evidence={evidence} sources={sources} questions={questions} busy={busy} onClose={() => setPanel(null)} onDecide={decide} />
               </div>
             ) : (
-              <div aria-label="Đề xuất của Claude" role="region" className="flex min-w-0 flex-col gap-3 min-[940px]:relative min-[940px]:w-75 min-[940px]:shrink-0">
-                {shown.length === 0 && <p className="px-3 py-2 text-sm text-muted-foreground">Khi Claude đề xuất sửa, thẻ duyệt sẽ hiện ở đây, cạnh chỗ cần sửa.</p>}
-                {shown.map(({ change, anchored }) => (
+              <div aria-label={showPlan ? "Hỏi và trả lời" : "Đề xuất của Claude"} role="region" className="flex min-w-0 flex-col gap-3 min-[940px]:relative min-[940px]:w-75 min-[940px]:shrink-0">
+                {showPlan && <Answers questions={questions} sectionTitle={(id) => plan.sections.find((s) => s.id === id)?.title} />}
+                {!showPlan && shown.length === 0 && <p className="px-3 py-2 text-sm text-muted-foreground">Khi Claude đề xuất sửa, thẻ duyệt sẽ hiện ở đây, cạnh chỗ cần sửa.</p>}
+                {!showPlan && shown.map(({ change, anchored }) => (
                   <div
                     key={change.id}
                     ref={(el) => { if (el) cards.current.set(change.id, el); return () => { cards.current.delete(change.id); }; }}

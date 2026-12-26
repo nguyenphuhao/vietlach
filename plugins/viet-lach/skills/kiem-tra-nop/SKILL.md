@@ -1,6 +1,7 @@
 ---
 name: kiem-tra-nop
 description: Kiểm tra tiểu luận trước khi nộp - xuất PDF, đếm trang, đếm chữ từng mục, tìm placeholder còn sót, khớp trích dẫn với danh mục tài liệu, kiểm mục lục và ghi chú sử dụng AI. Dùng khi người viết nói "chuẩn bị nộp", "kiểm tra lần cuối", "bài mấy trang rồi", "đủ chữ chưa", "xuất PDF". Bước 7 của quy trình Viết Lách.
+allowed-tools: mcp__plugin_viet-lach_web__ghi Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" *)
 ---
 
 # Kiểm tra trước nộp
@@ -22,6 +23,7 @@ Lấy tiêu đề mục từ Doc, chép đúng nguyên văn. Con số lấy từ
 
 Dùng danh sách yêu cầu từ `viet-lach:doc-de`. Số trang tính phần nào (có gồm bìa, mục lục, danh mục không) thì theo đề; đề không nói thì báo cả hai cách tính.
 
+- [ ] Mọi ý trong dàn bài đã vào bài, hoặc người viết đã quyết định bỏ
 - [ ] Bài viết đúng luận điểm trong bản lập luận đã chốt, có trả lời phản đối mạnh nhất hoặc nêu nó ở phần hạn chế
 - [ ] Độ dài, cấu trúc, các mục bắt buộc
 - [ ] Trang bìa, font, cỡ chữ, giãn dòng, lề, đánh số trang

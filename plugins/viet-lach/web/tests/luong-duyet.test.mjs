@@ -98,6 +98,62 @@ test("bản lập luận: ghi, đọc lại, và Bước 0 in ra", async () => {
   assert.equal((await api("PUT", "essays/thu/argument", { content: " " })).status, 400);
 });
 
+test("dàn bài: khung trước, câu trả lời vào đúng mục, rồi gắn nguồn từng ý", async () => {
+  await api("POST", "essays", { id: "dan", title: "Bài có dàn", subject: "Môn" });
+  const ask = (b) => api("POST", "essays/dan/answer", b);
+  assert.equal((await ask({ question: "Vì sao?", answer: "vì thế" })).status, 404, "chưa có dàn bài");
+  const khung = { format: "Times New Roman 13", sections: [{ id: "bia", title: "Bìa", level: 0 }, { id: "tinh-huong", title: "1. Giới thiệu tình huống", need: "Đề, mục 1" }, { id: "phan-tich", title: "3. Phân tích" }] };
+  assert.equal(cli(["put-dan-bai", "dan"], JSON.stringify(khung)).status, 0);
+
+  let r = await ask({ question: "Chuyện gì xảy ra?", answer: "bé khóc", add: [{ section: "tinh-huong", text: "Bé khóc khi bị từ chối" }], next: { question: "Ba làm gì?", sectionId: "phan-tich" } });
+  assert.equal(r.status, 201, JSON.stringify(r.json));
+  const next = r.json.nextQuestionId;
+  r = await ask({ questionId: next, answer: "ba ôm", add: [{ section: "phan-tich", text: "Ba ôm chờ bé nguôi", source: "can" }, { section: "tinh-huong", text: "Bé khóc khi bị từ chối" }] });
+  let plan = (await api("GET", "essays/dan/outline")).json;
+  assert.deepEqual(plan.sections.map((s) => s.items.length), [0, 1, 1], "không ghi trùng ý");
+  const qs = (await api("GET", "essays/dan/questions")).json;
+  assert.deepEqual(qs.map((q) => [q.status, q.answer]), [["answered", "bé khóc"], ["answered", "ba ôm"]]);
+  assert.equal((await ask({ question: "x", answer: "y", add: [{ section: "khong-co", text: "z" }] })).status, 400);
+  assert.equal((await api("GET", "essays/dan/questions")).json.length, 2, "lỗi thì không ghi nửa chừng");
+
+  // Dựng lại dàn bài không được làm mất ý người viết đã nói
+  assert.equal((await api("PUT", "essays/dan/outline", khung)).status, 409);
+  assert.equal((await api("PATCH", "essays/dan/outline/tinh-huong", { items: [] })).status, 409);
+  const at = plan.sections[1].items[0].addedAt;
+  await api("PATCH", "essays/dan/outline/tinh-huong", { done: true });
+  plan = (await api("GET", "essays/dan/outline")).json;
+  assert.deepEqual([plan.sections[1].done, plan.sections[1].need, plan.sections[1].items[0].addedAt], [true, "Đề, mục 1", at]);
+
+  const s = (await api("POST", "essays/dan/sources", { authors: "Bowlby", year: "1969", title: "Attachment", primary: true })).json;
+  const y = { section: "phan-tich", text: "Ba ôm chờ bé nguôi" };
+  assert.equal((await api("PATCH", "essays/dan/item", { ...y, source: "co" })).status, 400, "có nguồn thì phải nói nguồn nào");
+  r = await api("PATCH", "essays/dan/item", { ...y, source: "co", sourceIds: [s.id] });
+  assert.deepEqual([r.json.item.source, r.json.stillNeedSource], ["co", []]);
+  await api("POST", "essays/thu/activate", {});
+});
+
+test("công cụ MCP ghi: ghi được, báo lỗi rõ, không giả làm nút Duyệt", async () => {
+  const call = (id, args) => ({ jsonrpc: "2.0", id, method: "tools/call", params: { name: "ghi", arguments: args } });
+  const c = (await api("POST", "essays/dan/changes", change(20))).json;
+  const lines = [
+    { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } },
+    { jsonrpc: "2.0", method: "notifications/initialized" },
+    { jsonrpc: "2.0", id: 2, method: "tools/list" },
+    call(3, { lenh: "tra-loi", dich: "dan", du_lieu: { question: "Hỏi 'nháy' và ${HOME}?", answer: "đáp \"nháy\"", add: [{ section: "phan-tich", text: "Ý qua MCP" }] } }),
+    call(4, { lenh: "patch", dich: `essays/dan/changes/${c.id}`, du_lieu: { status: "approved", decidedVia: "web" } }),
+    call(5, { lenh: "put-state", dich: "dan", van_ban: "# trạng thái" }),
+    call(6, { lenh: "stop", dich: "dan" }),
+    call(7, { lenh: "tra-loi", dich: "dan", du_lieu: { question: "x", answer: "y", add: [{ section: "sai", text: "z" }] } }),
+  ];
+  const out = spawnSync("node", [path.join(plugin, "scripts/mcp.mjs")], { input: lines.map((l) => JSON.stringify(l)).join("\n") + "\n", encoding: "utf8", env: { ...process.env, VIET_LACH_URL: URL_, VIET_LACH_HOME: tmp } });
+  const r = Object.fromEntries(out.stdout.trim().split("\n").map((l) => JSON.parse(l)).map((x) => [x.id, x.result]));
+  assert.equal(r[2].tools[0].name, "ghi");
+  assert.deepEqual([3, 4, 5, 6, 7].map((i) => r[i].isError), [false, true, false, true, true], out.stdout);
+  assert.match(r[7].content[0].text, /Không có mục "sai"/);
+  assert.equal((await api("GET", "essays/dan/questions")).json.at(-1).question, "Hỏi 'nháy' và ${HOME}?");
+  assert.equal((await api("GET", "essays/dan/changes")).json.at(-1).status, "pending");
+});
+
 test("ghi cùng lúc không mất dữ liệu", async () => {
   const n = (await api("GET", "essays/thu/questions")).json.length;
   await Promise.all(Array.from({ length: 40 }, (_, i) => api("POST", "essays/thu/questions", { question: `câu ${i}` })));

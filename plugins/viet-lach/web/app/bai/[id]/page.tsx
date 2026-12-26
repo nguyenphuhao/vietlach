@@ -7,9 +7,9 @@ export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: PageProps) {
   const { id } = await params;
-  const { essay, doc, argument, changes, sources, evidence, questions } = await loadEssay(id);
+  const { essay, doc, outline, argument, changes, sources, evidence, questions } = await loadEssay(id);
   const work = docWork(changes, doc);
   const waiting = work.accept.length + work.reject.length;
-  const sync = !doc ? "chưa đồng bộ Google Doc" : waiting ? `${waiting} quyết định chờ Claude đưa vào Google Doc` : `đồng bộ lúc ${clock(doc.syncedAt)}`;
-  return <Review key={id} essay={essay} doc={doc} argument={argument} changes={changes} evidence={evidence} sources={sources} questions={questions} due={dueText(essay.dueDate)} sync={sync} />;
+  const sync = !doc ? (outline ? `dàn bài cập nhật ${clock(outline.updatedAt)}` : "chưa đồng bộ Google Doc") : waiting ? `${waiting} quyết định chờ Claude đưa vào Google Doc` : `đồng bộ lúc ${clock(doc.syncedAt)}`;
+  return <Review key={id} essay={essay} doc={doc} plan={outline} argument={argument} changes={changes} evidence={evidence} sources={sources} questions={questions} due={dueText(essay.dueDate)} sync={sync} />;
 }

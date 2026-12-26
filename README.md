@@ -47,7 +47,11 @@ Trong Claude Code:
 
 Skill tự bật website ở http://localhost:3939, nhắc bài đang ở đâu rồi làm tiếp.
 
-Website hiện bài như trang Google Docs, thẻ duyệt nằm ở lề phải cạnh chỗ sửa; Bằng chứng, Nguồn, Tiến độ mở ở cột bên cạnh. Duyệt trên website thì quyết định được đưa vào Google Doc khi Claude làm tiếp, vì website không tự gọi Google.
+Khung dàn bài lên website ngay khi đọc xong đề. Mỗi câu bạn trả lời được đưa vào đúng mục; đủ ý thì thành dàn ý chi tiết, rồi Claude tìm nguồn cho từng ý và gắn vào ngay.
+
+Có Google Doc rồi thì website hiện bài như trang Google Docs, thẻ duyệt nằm ở lề phải cạnh chỗ sửa; Bằng chứng, Nguồn, Tiến độ mở ở cột bên cạnh. Duyệt trên website thì quyết định được đưa vào Google Doc khi Claude làm tiếp, vì website không tự gọi Google.
+
+Lần đầu, Claude Code hỏi cho phép công cụ `ghi` của plugin: chọn luôn cho phép thì các câu trả lời sau tự lên website. Công cụ này chỉ ghi vào dữ liệu bài trên máy bạn và không bấm Duyệt thay bạn được.
 
 Phím tắt: `A` duyệt, `E` trả lời để Claude sửa lại, `R` bác, `U` hoàn tác, `J`/`K` chuyển đề xuất.
 
@@ -80,6 +84,7 @@ Hai phép sau so chữ, không hiểu nghĩa: chúng chỉ ra chỗ cần đọc
   <id bài>/
     essay.json         # môn, đề, docId, hạn nộp, bước hiện tại, quy định dùng AI
     state.md           # trạng thái để nạp lại sau compact
+    dan-bai.json       # dàn bài: mục, ý, nguồn của từng ý
     lap-luan.md        # bản lập luận
     document.json      # bản sao Google Doc và trạng thái các đề xuất
     changes.json       # thay đổi: before, after, reason, status, note, decidedVia, revisionOf, suggestionId
