@@ -43,4 +43,24 @@ File quá lớn để tải lên: `qpdf --compress-streams=y --object-streams=ge
 - Tải lên thư mục Sources (ID trong thông tin bài) bằng công cụ `create_file` của Google Drive: `parentId` là thư mục Sources, `disableConversionToGoogleType: true` để giữ nguyên PDF. Công cụ nhận tham chiếu file thì truyền `base64Content` dạng `sha256:<hex>:<đường dẫn tuyệt đối>`; không thì theo đúng mô tả của công cụ trong phiên.
 - Ghi vào `sources` bằng `viet-lach:dong-bo-web`. `fullTextRead` chỉ là `true` khi đã đọc toàn văn, không phải khi mới tải hay mới đọc tóm tắt.
 
+## Tra nguồn có thật không
+
+Sau khi ghi nguồn, và lần nữa trước khi nộp:
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-nguon "<id bài>"
+```
+
+Lệnh tra OpenAlex, Crossref, DataCite. Nó gửi đi DOI, tên bài, tác giả, năm, không gửi nội dung bài của người viết.
+
+| Kết quả | Làm gì |
+|---|---|
+| KHỚP | Dùng được. Lệnh tìm ra DOI mà nguồn chưa ghi thì hỏi người viết có thêm không |
+| LỆCH THÔNG TIN | Mở trang gốc, xem DOI sai hay phần ghi sai, rồi sửa nguồn và tra lại |
+| KHÔNG THẤY | **Chưa phải là bịa**: nhiều bài tiếng Việt, sách, báo cáo không có trong ba nơi này. Phải mở được trang gốc hoặc bản PDF. Không mở được gì thì không dùng |
+| CHƯA RÕ | Lỗi mạng hoặc máy chủ quá tải. Chạy lại sau, không coi là đạt |
+| BÀI ĐÃ BỊ RÚT | Báo người viết ngay và đề xuất nguồn thay. Chỉ giữ khi bài viết nói về chính việc bị rút |
+
+"Chưa rõ có bị rút không" nghĩa là chưa biết, không phải là không.
+
 Tên tác giả ghi đúng như in trên bài: bài tiếng Việt giữ dấu, bài tiếng Anh giữ cách viết không dấu.

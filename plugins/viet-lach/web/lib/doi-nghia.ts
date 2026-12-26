@@ -1,0 +1,87 @@
+/**
+ * So hai câu để tìm dấu hiệu nghĩa bị đổi. Chỉ so chữ, không hiểu nghĩa:
+ * có cảnh báo thì đọc lại, không có cảnh báo cũng chưa phải là đúng.
+ */
+
+const CITE = /\([^()]*?(?:19|20)\d{2}[a-z]?[^()]*\)|\[\d{1,3}[^\]]*\]/g;
+const flat = (s: string) => ` ${s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+const hits = (s: string, words: string[]) => {
+  const found = words.filter((w) => s.includes(` ${w} `));
+  return found.filter((w) => !found.some((x) => x !== w && ` ${x} `.includes(` ${w} `))); // "gây ra" thì bỏ "gây"
+};
+
+const HEDGE = ["có thể", "có lẽ", "dường như", "có xu hướng", "phần nào", "có khả năng", "gợi ý", "bước đầu", "may", "might", "could", "suggest", "suggests", "appear", "appears", "tend", "tends", "likely"];
+const STRONG = ["chứng minh", "khẳng định", "chắc chắn", "luôn", "luôn luôn", "hoàn toàn", "tất cả", "mọi", "duy nhất", "prove", "proves", "always", "all"];
+const CAUSE = ["gây ra", "gây", "dẫn đến", "dẫn tới", "khiến", "làm giảm", "làm tăng", "quyết định", "cause", "causes", "caused", "leads to", "led to", "results in"];
+const LINK = ["liên quan", "tương quan", "mối liên hệ", "associated", "association", "correlated", "correlation", "correlates", "related", "relationship", "linked"];
+const NOT = ["không", "chưa", "chẳng", "not", "no", "never", "neither", "without"];
+const NOT_FALSE = / không (chỉ|những|gian|khí|kể) /g;
+const UP = ["tăng", "cao hơn", "nhiều hơn", "cùng chiều", "thuận", "higher", "increase", "increased", "increases", "greater", "more", "positive", "positively"];
+const DOWN = ["giảm", "thấp hơn", "ít hơn", "ngược chiều", "nghịch", "lower", "decrease", "decreased", "decreases", "reduced", "less", "fewer", "negative", "negatively"];
+
+const negations = (s: string) => hits(s.replace(NOT_FALSE, " "), NOT).length > 0;
+
+/** "10.000" có thể là mười nghìn hoặc mười: giữ cả hai cách đọc, chỉ cần một cách khớp. */
+function numbers(text: string) {
+  const out: { raw: string; values: number[] }[] = [];
+  for (const m of text.replace(CITE, " ").matchAll(/(?<![\p{L}\d.,])(?:\d+(?:[.,]\d+)*|[.,]\d+)(?![\p{L}])/gu)) {
+    const raw = m[0];
+    const values = [Number(raw.replace(/,/g, ".").replace(/\.(?=.*\.)/g, ""))];
+    if (/^\d{1,3}([.,]\d{3})+$/.test(raw)) values.push(Number(raw.replace(/[.,]/g, "")));
+    out.push({ raw, values });
+  }
+  return out;
+}
+const missingNumbers = (from: string, to: string) => {
+  const have = numbers(to).flatMap((n) => n.values);
+  return [...new Set(numbers(from).filter((n) => !n.values.some((v) => have.includes(v))).map((n) => n.raw))];
+};
+const cites = (s: string) => new Map((s.match(CITE) ?? []).map((c) => [flat(c), c]));
+
+/** Cảnh báo cho một thay đổi trước → sau. */
+export function changeWarnings(before: string, after: string): string[] {
+  const [a, b] = [flat(before), flat(after)];
+  const out: string[] = [];
+  const lost = missingNumbers(before, after);
+  const added = missingNumbers(after, before);
+  if (!before.trim()) {
+    if (added.length && !cites(after).size) out.push(`Câu thêm có số liệu (${added.join(", ")}) nhưng không kèm trích dẫn`);
+    if (hits(b, STRONG).length) out.push(`Câu thêm dùng từ mạnh: ${hits(b, STRONG).join(", ")}`);
+    return out;
+  }
+  if (lost.length || added.length) out.push(`Số liệu đổi: ${lost.join(", ") || "(không có)"} → ${added.join(", ") || "(bỏ)"}`);
+  const [ca, cb] = [cites(before), cites(after)];
+  const gone = [...ca].filter(([key]) => !cb.has(key)).map(([, raw]) => raw);
+  if (gone.length) out.push(`Mất trích dẫn: ${gone.join("; ")}`);
+  if (!after.trim()) return out;
+  if (negations(a) !== negations(b)) out.push(negations(a) ? "Câu cũ có ý phủ định, câu mới thì không" : "Câu mới thêm ý phủ định");
+  const [ha, hb] = [hits(a, HEDGE), hits(b, HEDGE)];
+  if (ha.length && !hb.length) out.push(`Mất từ dè dặt: ${ha.join(", ")}`);
+  const strong = hits(b, [...STRONG, ...CAUSE]).filter((w) => !a.includes(` ${w} `));
+  if (strong.length) out.push(`Câu mới khẳng định mạnh hơn: ${strong.join(", ")}`);
+  const flip = direction(a) && direction(b) && direction(a) !== direction(b);
+  if (flip) out.push("Chiều tăng/giảm bị đảo");
+  return out;
+}
+
+const direction = (s: string) => {
+  const [u, d] = [hits(s, UP).length > 0, hits(s, DOWN).length > 0];
+  return u === d ? null : u ? "up" : "down";
+};
+
+/** Cảnh báo khi câu trong bài đi xa hơn câu gốc của nguồn. */
+export function claimWarnings(claim: string, quote: string): string[] {
+  if (!quote.trim()) return [];
+  const [c, q] = [flat(claim.replace(CITE, " ")), flat(quote)];
+  const out: string[] = [];
+  const lost = missingNumbers(claim, quote);
+  if (lost.length) out.push(`Số trong bài không có trong câu gốc: ${lost.join(", ")}`);
+  if (hits(c, CAUSE).length && !hits(q, CAUSE).length)
+    out.push(`Bài viết nhân quả (${hits(c, CAUSE).join(", ")})${hits(q, LINK).length ? ", câu gốc chỉ nói có liên quan" : ", câu gốc không có từ nhân quả"}`);
+  if (hits(c, STRONG).length && !hits(q, STRONG).length) out.push(`Bài dùng từ tuyệt đối, câu gốc thì không: ${hits(c, STRONG).join(", ")}`);
+  if (negations(c) !== negations(q)) out.push("Bài và câu gốc khác nhau về ý phủ định");
+  const [dc, dq] = [direction(c), direction(q)];
+  if (dc && dq && dc !== dq) out.push("Bài và câu gốc khác chiều tăng/giảm");
+  if (hits(q, HEDGE).length && !hits(c, HEDGE).length) out.push(`Câu gốc dè dặt (${hits(q, HEDGE).join(", ")}), bài thì không`);
+  return out;
+}

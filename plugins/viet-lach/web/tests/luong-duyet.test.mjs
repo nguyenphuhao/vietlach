@@ -70,6 +70,26 @@ test("không trỏ tới nguồn không có", async () => {
   assert.equal((await api("POST", "essays/thu/changes", change(4, { sourceIds: ["ng-99"] }))).status, 400);
 });
 
+test("kết quả kiểm bị xoá khi nội dung đổi, cảnh báo do máy chủ tính", async () => {
+  const at = new Date().toISOString();
+  const s = (await api("POST", "essays/thu/sources", { authors: "Lee", year: "2020", title: "T", primary: true })).json;
+  const p = `essays/thu/sources/${s.id}`;
+  await api("PATCH", p, { lookup: { status: "khop", retracted: "khong", doi: "", note: "", checkedAt: at } });
+  assert.equal((await api("PATCH", p, { fullTextRead: true })).json.lookup.status, "khop");
+  assert.equal((await api("PATCH", p, { title: "T khác" })).json.lookup, null);
+
+  const ok = { result: "dat" };
+  const e = (await api("POST", "essays/thu/evidence", { sourceId: s.id, claimInEssay: "A gây ra B", quote: "A was associated with B", checks: { concept: ok, population: ok, direction: ok, primary: ok } })).json;
+  assert.match(e.warnings.join(), /nhân quả/);
+  await api("PATCH", `essays/thu/evidence/${e.id}`, { quoteCheck: { status: "khop", page: 2, note: "", checkedAt: at } });
+  const fixed = (await api("PATCH", `essays/thu/evidence/${e.id}`, { claimInEssay: "A có liên quan đến B" })).json;
+  assert.deepEqual([fixed.warnings, fixed.quoteCheck.status], [[], "khop"]);
+  assert.equal((await api("PATCH", `essays/thu/evidence/${e.id}`, { quote: "khác" })).json.quoteCheck, null);
+
+  const c = await api("POST", "essays/thu/changes", change(9, { warnings: ["tự khai"] }));
+  assert.equal(c.status, 400, "không tự khai cảnh báo được");
+});
+
 test("ghi cùng lúc không mất dữ liệu", async () => {
   const n = (await api("GET", "essays/thu/questions")).json.length;
   await Promise.all(Array.from({ length: 40 }, (_, i) => api("POST", "essays/thu/questions", { question: `câu ${i}` })));

@@ -14,6 +14,7 @@ Mỗi thay đổi sống ở hai nơi: một **đề xuất trong Google Doc** (
 1. Đọc Doc hiện tại. Với mỗi chỗ cần sửa, chọn cụm chữ **ngắn nhất mà chỉ xuất hiện một lần** làm `before`: cụm càng ngắn, người viết càng dễ thấy cái gì đổi. Mỗi thay đổi một ý, để họ duyệt ý này mà bác ý kia được.
 2. Ghi vào Doc bằng `update_doc` với `writeControl: {"writeMode": "SUGGEST"}`. Thiếu dòng này là sửa thẳng vào bài: kiểm lại trước mỗi lần gọi.
 3. Ghi từng mục vào `changes` (dùng `viet-lach:dong-bo-web`) với `before` và `after` **đúng y chữ đã dùng trong Doc**. Đoạn mới thì `before` để trống.
+   Website tự so trước và sau. Có `CẢNH BÁO` (đổi số, mất trích dẫn, mất từ dè dặt, khẳng định mạnh hơn, đảo ý) thì đọc lại: không cố ý đổi nghĩa thì bác đề xuất vừa ghi trong Doc và làm lại; cố ý thì nói rõ trong `reason`. Người viết cũng thấy cảnh báo này trên thẻ duyệt. Để khỏi phải làm lại, tự soát năm điểm đó trước khi ghi vào Doc.
 4. Đồng bộ Doc lên website (mục "Đồng bộ" bên dưới). Website tự gắn mỗi mục với đề xuất có cùng chữ. Nếu nó báo `CHƯA CÓ ĐỀ XUẤT`, chữ ở hai nơi đang khác nhau: tìm và sửa, đừng bỏ qua.
 5. Báo người viết có bao nhiêu đề xuất, kèm link website và link Doc, rồi dừng chờ.
 

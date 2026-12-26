@@ -16,11 +16,26 @@ const RESULT = {
   chua_kiem: ["Chưa kiểm", "text-muted-foreground"],
 } as const;
 
+const QUOTE = {
+  khop: ["Câu gốc đúng nguyên văn", "text-good-ink"],
+  khong_thay: ["Không thấy câu này trong PDF", "text-bad-ink"],
+  chua_ro: ["Câu gốc chưa được kiểm", "text-muted-foreground"],
+} as const;
+
 export function EvidenceCard({ essayId, evidence: e, source }: { essayId: string; evidence: Evidence; source?: Source }) {
   return (
     <article className="border-t py-4 first:border-t-0 first:pt-0">
       {source && <p className="text-muted-foreground">{source.authors} ({source.year})</p>}
       <blockquote className="mt-1 font-essay text-base leading-6">{e.claimInEssay}</blockquote>
+      {e.quote && (
+        <div className="mt-3 rounded-lg bg-muted px-3 py-2.5">
+          <p className="font-essay text-base leading-6">“{e.quote}”</p>
+          <p className={cn("mt-1 text-xs", QUOTE[e.quoteCheck?.status ?? "chua_ro"][1])}>
+            {QUOTE[e.quoteCheck?.status ?? "chua_ro"][0]}{e.quoteCheck?.page && `, trang PDF ${e.quoteCheck.page}`}{e.quoteCheck?.note && `. ${e.quoteCheck.note}`}
+          </p>
+        </div>
+      )}
+      {!!e.warnings?.length && <ul className="mt-2 rounded-lg bg-warn px-3 py-2 text-warn-ink">{e.warnings.map((w) => <li key={w}>{w}</li>)}</ul>}
       {e.images.map((im) => {
         const src = `/api/essays/${essayId}/files/${encodeURIComponent(im.path)}`;
         const where = [im.printedPage && `trang in ${im.printedPage}`, `trang PDF ${im.pdfPage}`].filter(Boolean).join(" · ");

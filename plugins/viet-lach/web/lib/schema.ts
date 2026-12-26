@@ -68,6 +68,17 @@ export const sourceInput = z.strictObject({
   primary: z.boolean(),
   fullTextRead: z.boolean().default(false),
   citedIn: z.array(z.string()).default([]),
+  /** Kết quả lệnh kiem-nguon; tự xoá khi sửa thông tin nguồn. */
+  lookup: z
+    .strictObject({
+      status: z.enum(["khop", "lech", "khong_thay", "chua_ro"]),
+      retracted: z.enum(["co", "khong", "chua_ro"]),
+      doi: z.string(),
+      note: z.string(),
+      checkedAt: z.string(),
+    })
+    .nullable()
+    .default(null),
 });
 
 const check = z.strictObject({
@@ -78,6 +89,18 @@ const check = z.strictObject({
 export const evidenceInput = z.strictObject({
   sourceId: text,
   claimInEssay: text,
+  /** Câu gốc chép nguyên văn từ nguồn, đúng ngôn ngữ của nguồn. */
+  quote: z.string().default(""),
+  /** Kết quả lệnh kiem-trich; tự xoá khi sửa câu gốc. */
+  quoteCheck: z
+    .strictObject({
+      status: z.enum(["khop", "khong_thay", "chua_ro"]),
+      page: z.number().int().positive().nullable(),
+      note: z.string(),
+      checkedAt: z.string(),
+    })
+    .nullable()
+    .default(null),
   images: z
     .array(
       z.strictObject({
@@ -109,13 +132,15 @@ export type Change = z.output<typeof changeInput> &
     note: string;
     /** docs: người viết bấm chấp nhận hoặc bác ngay trong Google Docs. */
     decidedVia: "web" | "chat" | "docs" | null;
+    /** Dấu hiệu đổi nghĩa, máy chủ tự tính khi tạo. Dữ liệu cũ không có. */
+    warnings?: string[];
     /** Đề xuất tương ứng trong Google Doc; website tự gắn khi đồng bộ. */
     suggestionId: string | null;
     decidedAt: string | null;
     appliedAt: string | null;
   };
 export type Source = z.output<typeof sourceInput> & Stamp;
-export type Evidence = z.output<typeof evidenceInput> & Stamp;
+export type Evidence = z.output<typeof evidenceInput> & Stamp & { warnings?: string[] };
 export type Question = z.output<typeof questionInput> & Stamp;
 
 export type Collections = {

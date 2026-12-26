@@ -27,6 +27,8 @@ Dùng danh sách yêu cầu từ `viet-lach:doc-de`. Số trang tính phần nà
 - [ ] Mục lục khớp tiêu đề và số trang trong PDF
 - [ ] Không còn placeholder, chữ đỏ, comment chưa xử lý
 - [ ] Trích dẫn và danh mục khớp hai chiều
+- [ ] Chạy lại `kiem-nguon`: không còn nguồn bị rút, lệch thông tin hoặc chưa rõ; nguồn "không thấy" đã được xác nhận bằng trang gốc
+- [ ] Mọi `quote` đã khớp nguyên văn hoặc ghi rõ là kiểm bằng mắt; cảnh báo còn lại đã được đọc và giải thích
 - [ ] Mọi câu trích đã qua `viet-lach:kiem-chung-trich-dan`, không còn `chua_kiem` hay `khong_dat`
 - [ ] Không còn đề xuất đang mở trong Google Doc (kể cả của người khác), không còn mục `pending` hoặc `approved` trên website
 - [ ] Tên file và cách nộp đúng yêu cầu

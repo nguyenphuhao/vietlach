@@ -11,6 +11,18 @@ Làm theo `${CLAUDE_PLUGIN_ROOT}/rules.md` (đọc nếu chưa có trong phiên)
 
 1. Đọc bài, lập danh sách mọi câu có trích dẫn, kể cả câu nêu số liệu mà không trích.
 2. Với từng câu, mở **toàn văn** nguồn và tìm đúng đoạn làm căn cứ. Tóm tắt (abstract) không đủ: phần kết quả thường kèm điều kiện mà tóm tắt bỏ qua.
+   **Chép câu làm căn cứ nguyên văn vào `quote`**, đúng ngôn ngữ của nguồn, ít nhất 5 từ. Chép từ toàn văn, không viết lại theo trí nhớ. Lược bớt thì dùng `...`. Căn cứ là số trong bảng thì để `quote` trống và dùng ảnh ở bước 5.
+
+   Ghi vào `evidence` rồi kiểm bằng máy:
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/scripts/viet-lach.mjs" kiem-trich "<id bài>" bc-1 "/đường/dẫn/nguồn.pdf"
+```
+
+   - KHÔNG THẤY TRONG PDF: câu gốc đang sai, hoặc nhầm file. Đọc lại nguồn; không sửa câu gốc cho tới khi khớp mà không nhìn trang.
+   - CHƯA RÕ: PDF quét hoặc hỏng lớp chữ. Nhìn trang bằng mắt và nói rõ là kiểm bằng mắt.
+   - "Cần đọc lại": bài đang nói khác câu gốc về số, chiều, nhân quả, phủ định hoặc mức chắc chắn. Đây là dấu hiệu từ việc so chữ, có thể báo nhầm, và **không có cảnh báo cũng chưa phải là đúng**. Bốn câu hỏi dưới đây vẫn phải tự trả lời.
+
 3. Trả lời 4 câu hỏi, mỗi câu có `result` và `note`:
 
 | Khoá | Câu hỏi | Bẫy hay gặp |

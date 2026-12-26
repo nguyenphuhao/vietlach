@@ -8,6 +8,7 @@ import {
   TRANSITIONS, STATUS_LABEL,
   type Change, type CollectionName, type Collections, type Essay, type Evidence, type Source,
 } from "./schema";
+import { changeWarnings, claimWarnings } from "./doi-nghia";
 import { convertDoc, DocError, type DocCopy } from "./google-doc";
 import { docWork, isOpen, link, reconcile } from "./reconcile";
 
@@ -169,8 +170,10 @@ export const addItem = (id: string, c: CollectionName, body: unknown) =>
     const base = { id: `${META[c].prefix}-${n}`, ...input, createdAt: new Date().toISOString() };
     const item =
       c === "changes"
-        ? { ...base, status: "pending", note: "", decidedVia: null, decidedAt: null, appliedAt: null, suggestionId: null }
-        : base;
+        ? { ...base, status: "pending", note: "", decidedVia: null, decidedAt: null, appliedAt: null, suggestionId: null, warnings: changeWarnings((input as Change).before, (input as Change).after) }
+        : c === "evidence"
+          ? { ...base, warnings: claimWarnings((input as Evidence).claimInEssay, (input as Evidence).quote) }
+          : base;
     let next = [...items, item];
     const doc = c === "changes" ? await getDocument(id) : null;
     if (doc) next = link(next as Change[], doc);
@@ -206,10 +209,17 @@ export const patchItem = (id: string, c: CollectionName, itemId: string, body: u
     if (c === "changes") next = decide(items[i] as Change, body, await getDocument(id));
     else {
       if (typeof body !== "object" || body === null) throw new ApiError(400, "Body phải là object JSON");
-      const { id: keep, createdAt, ...current } = items[i];
+      const { id: keep, createdAt, ...rest } = items[i];
+      const { warnings: _w, ...current } = rest as typeof rest & { warnings?: string[] };
+      void _w;
       const input = META[c].input.parse({ ...current, ...body });
       await checkRefs(id, c, input);
-      next = { id: keep, ...input, createdAt } as Source;
+      // Nội dung đổi thì kết quả kiểm cũ không còn đúng
+      const changed = (keys: string[]) => keys.some((k) => (input as Record<string, unknown>)[k] !== (current as Record<string, unknown>)[k]);
+      if (c === "sources" && !("lookup" in body) && changed(["authors", "year", "title", "doi"])) (input as Source).lookup = null;
+      if (c === "evidence" && !("quoteCheck" in body) && changed(["quote", "sourceId"])) (input as Evidence).quoteCheck = null;
+      const extra = c === "evidence" ? { warnings: claimWarnings((input as Evidence).claimInEssay, (input as Evidence).quote) } : {};
+      next = { id: keep, ...input, ...extra, createdAt } as Source;
     }
     items[i] = next;
     await writeJson(file(id, c), items);

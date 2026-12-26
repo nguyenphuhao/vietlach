@@ -31,12 +31,12 @@ Luôn dùng heredoc có nháy (`<<'JSON'`) để dấu nháy và `$` trong bài 
 | `essays/<id>` | get, patch | như trên, trừ `id` |
 | `essays/<id>/activate` | post `{}` | chuyển sang làm bài này |
 | `essays/<id>/sources` | get, post | `authors`, `year`, `title`, `venue`, `doi`, `url`, `driveFileId`, `primary`, `fullTextRead`, `citedIn[]` |
-| `essays/<id>/evidence` | get, post | `sourceId`, `claimInEssay`, `images[{path, printedPage, pdfPage, caption}]`, `checks{concept, population, direction, primary}` mỗi mục `{result, note}`, `verdict` |
+| `essays/<id>/evidence` | get, post | `sourceId`, `claimInEssay`, `quote` (câu gốc nguyên văn), `images[{path, printedPage, pdfPage, caption}]`, `checks{concept, population, direction, primary}` mỗi mục `{result, note}`, `verdict` |
 | `essays/<id>/changes` | get, post | `section`, `location`, `before`, `after`, `reason`, `sourceIds[]`, `evidenceIds[]`, `revisionOf` |
 | `essays/<id>/document` | get | Lần đồng bộ gần nhất và việc cần làm trong Doc. Ghi bằng lệnh `dong-bo-doc`, xem `viet-lach:sua-bai-docs` |
 | `essays/<id>/questions` | get, post | `question`, `context`, `askedTo` (`nguoi-viet`, `giang-vien`), `status` (`open`, `answered`), `answer` |
 
-Sửa một mục: `patch essays/<id>/<loại>/<id mục>` với những trường cần đổi. `docId` và các ID Drive chỉ là ID, không phải cả link. Ghi theo thứ tự nguồn → bằng chứng → thay đổi, vì mục sau trỏ tới ID của mục trước.
+Sửa một mục: `patch essays/<id>/<loại>/<id mục>` với những trường cần đổi. `docId` và các ID Drive chỉ là ID, không phải cả link. `lookup`, `quoteCheck` do lệnh `kiem-nguon`, `kiem-trich` ghi, và `warnings` do website tính: không tự điền. Ghi theo thứ tự nguồn → bằng chứng → thay đổi, vì mục sau trỏ tới ID của mục trước.
 
 ## Trạng thái của một thay đổi
 

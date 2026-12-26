@@ -58,6 +58,11 @@ export function SidePanel({ panel, essay, changes, current, evidence, sources, q
               <p className="text-muted-foreground">
                 {[s.venue, s.primary ? "Sơ cấp" : "Thứ cấp", s.fullTextRead ? "đã đọc toàn văn" : "chưa đọc toàn văn", s.citedIn.length ? `trích ${s.citedIn.length} câu` : "chưa trích"].filter(Boolean).join(" · ")}
               </p>
+              {s.lookup && (
+                <p className={s.lookup.retracted === "co" || s.lookup.status === "lech" ? "text-bad-ink" : "text-muted-foreground"}>
+                  {s.lookup.retracted === "co" && <b className="font-medium">Bài đã bị rút. </b>}{s.lookup.note}
+                </p>
+              )}
               <p className="mt-1 flex flex-wrap gap-x-4">
                 {s.driveFileId && <Out href={`https://drive.google.com/file/d/${s.driveFileId}/view`}>Mở PDF</Out>}
                 {s.doi && <Out href={`https://doi.org/${s.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, "")}`}>DOI</Out>}

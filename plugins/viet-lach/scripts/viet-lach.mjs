@@ -4,6 +4,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { data, home, plugin, python, rulesFile, web } from "./duong-dan.mjs";
+import { traNguon } from "./tra-nguon.mjs";
 
 const pidFile = path.join(home, "web.pid");
 const base = process.env.VIET_LACH_URL || "http://localhost:3939";
@@ -17,6 +18,8 @@ const HELP = `Cách dùng: node viet-lach.mjs <lệnh>
   patch  <đường dẫn>         sửa; JSON đọc từ stdin
   put-state <id>             ghi state.md; nội dung Markdown đọc từ stdin
   dong-bo-doc <id> [file]    nạp kết quả đọc Google Doc (từ file, hoặc stdin)
+  kiem-nguon <id> [ng-1 …]   tra nguồn có thật, có bị rút không (mặc định: nguồn chưa tra xong)
+  kiem-trich <id> <bc-1> <file.pdf>   kiểm câu gốc có đúng nguyên văn trong PDF
   bang-chung    <tham số>    ảnh trang PDF có tô màu (--help để xem tham số)
   kiem-tra-nop  <tham số>    kiểm tra bản PDF trước khi nộp (--help để xem tham số)
 Tài liệu của người dùng: ${home}`;
@@ -129,6 +132,37 @@ function printWork(w) {
   if (w.lost.length) console.log(`ĐỀ XUẤT BỊ XOÁ khỏi Doc, cần hỏi người viết: ${w.lost.join(", ")}`);
   for (const x of w.replies) console.log(`TRẢ LỜI TRONG DOC cho ${x.change}: ${JSON.stringify(x.replies)}`);
 }
+async function checkSources(id, only) {
+  const all = await api("GET", `essays/${id}/sources`);
+  const unknown = only.filter((x) => !all.some((s) => s.id === x));
+  if (unknown.length) die(`Không có nguồn: ${unknown.join(", ")}`);
+  const todo = all.filter((s) => (only.length ? only.includes(s.id) : !s.lookup || s.lookup.status === "chua_ro" || s.lookup.retracted === "chua_ro"));
+  if (!todo.length) return console.log("Mọi nguồn đã tra.");
+  for (const s of todo) {
+    const r = await traNguon(s);
+    await api("PATCH", `essays/${id}/sources/${s.id}`, { lookup: { ...r, checkedAt: new Date().toISOString() } });
+    const bad = r.retracted === "co" ? "  *** BÀI ĐÃ BỊ RÚT ***" : r.retracted === "chua_ro" && r.status === "khop" ? "  (chưa rõ có bị rút không)" : "";
+    console.log(`${s.id} ${s.authors} (${s.year}): ${LOOKUP[r.status]}. ${r.note}${bad}${r.doi && !s.doi ? `  DOI tìm được: ${r.doi}` : ""}`);
+    await new Promise((x) => setTimeout(x, 400)); // Crossref giới hạn 5 lần mỗi giây
+  }
+}
+const LOOKUP = { khop: "KHỚP", lech: "LỆCH THÔNG TIN", khong_thay: "KHÔNG THẤY", chua_ro: "CHƯA RÕ" };
+
+async function checkQuote(id, evidenceId, pdf) {
+  if (!evidenceId || !pdf) die(HELP);
+  if (!existsSync(python)) die("CHƯA CÀI Python venv. Dùng skill viet-lach:cai-dat.");
+  if (!existsSync(pdf)) die(`Không có file ${pdf}`);
+  const e = (await api("GET", `essays/${id}/evidence`)).find((x) => x.id === evidenceId);
+  if (!e) die(`Không có ${evidenceId}`);
+  if (!e.quote?.trim()) die(`${evidenceId} chưa có câu gốc (quote).`);
+  const r = spawnSync(python, [path.join(plugin, "scripts/kiem_trich.py"), "--pdf", pdf, "--cau", e.quote], { encoding: "utf8" });
+  if (r.status !== 0) die(r.stderr || "Không đọc được PDF.");
+  const quoteCheck = { ...JSON.parse(r.stdout), checkedAt: new Date().toISOString() };
+  const saved = await api("PATCH", `essays/${id}/evidence/${evidenceId}`, { quoteCheck });
+  const say = { khop: `ĐÚNG NGUYÊN VĂN, trang PDF ${quoteCheck.page}`, khong_thay: "KHÔNG THẤY TRONG PDF", chua_ro: "CHƯA RÕ" };
+  console.log(`${evidenceId}: ${say[quoteCheck.status]}. ${quoteCheck.note}`);
+  for (const w of saved.warnings ?? []) console.log(`  Cần đọc lại: ${w}`);
+}
 const print = (v) => console.log(JSON.stringify(v, null, 2));
 
 async function buoc0() {
@@ -137,10 +171,11 @@ async function buoc0() {
   const { activeEssayId: id, essays } = await api("GET", "essays");
   console.log(`===== Website: ${base} · thư mục dữ liệu: ${data} =====`);
   if (!id) return console.log("CHƯA CÓ BÀI NÀO.");
-  const [essay, state, changes, questions, doc] = await Promise.all([
+  const [essay, state, changes, questions, doc, sources, evidence] = await Promise.all([
     api("GET", `essays/${id}`), api("GET", `essays/${id}/state`),
     api("GET", `essays/${id}/changes`), api("GET", `essays/${id}/questions`),
     api("GET", `essays/${id}/document`),
+    api("GET", `essays/${id}/sources`), api("GET", `essays/${id}/evidence`),
   ]);
   const by = (s) => changes.filter((c) => c.status === s);
   const revised = new Set(changes.map((c) => c.revisionOf));
@@ -152,6 +187,12 @@ async function buoc0() {
   printWork(doc.work);
   for (const c of by("needs_revision")) if (!revised.has(c.id)) console.log(`CẦN SỬA LẠI ${c.id} (${c.section}): ${c.note}`);
   if (changes.length) console.log(`Xem nội dung: node "${path.join(plugin, "scripts/viet-lach.mjs")}" get essays/${id}/changes`);
+  const ids = (xs) => xs.map((x) => x.id).join(", ") || "không";
+  console.log(`\n===== Nguồn và trích dẫn =====`);
+  console.log(`BÀI ĐÃ BỊ RÚT: ${ids(sources.filter((s) => s.lookup?.retracted === "co"))}`);
+  console.log(`Nguồn chưa tra xong hoặc có vấn đề: ${ids(sources.filter((s) => s.lookup?.status !== "khop"))}`);
+  console.log(`Câu trích chưa khớp nguyên văn: ${ids(evidence.filter((e) => e.quoteCheck?.status !== "khop"))}`);
+  console.log(`Câu trích có cảnh báo: ${ids(evidence.filter((e) => e.warnings?.length))}`);
   console.log(`\n===== Câu hỏi mở =====`);
   const open = questions.filter((q) => q.status === "open");
   console.log(open.map((q) => `${q.id} [${q.askedTo}] ${q.question}`).join("\n") || "không");
@@ -166,8 +207,14 @@ else if (cmd === "bang-chung") py("bang_chung.py");
 else if (cmd === "kiem-tra-nop") py("kiem_tra_nop.py");
 else if (cmd === "buoc-0") await buoc0();
 else if (cmd === "get") print(await api("GET", need()));
-else if (cmd === "post") print(await api("POST", need(), jsonIn()));
+else if (cmd === "post") {
+  const r = await api("POST", need(), jsonIn());
+  print(r);
+  if (r.warnings?.length) console.error(`CẢNH BÁO ${r.id}, đọc lại trước khi làm tiếp:\n- ${r.warnings.join("\n- ")}`);
+}
 else if (cmd === "patch") print(await api("PATCH", need(), jsonIn()));
 else if (cmd === "dong-bo-doc") await syncDoc(need(), process.argv[4]);
+else if (cmd === "kiem-nguon") await checkSources(need(), process.argv.slice(4));
+else if (cmd === "kiem-trich") await checkQuote(need(), process.argv[4], process.argv[5]);
 else if (cmd === "put-state") print(await api("PUT", `essays/${need()}/state`, { content: stdin() }));
 else die(HELP);

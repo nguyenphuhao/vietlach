@@ -32,7 +32,7 @@ export function ChangeCard({ change: c, anchored, evidence, active, asking, busy
   }
 
   const [verb, what] = !c.before.trim() ? ["Thêm:", `“${c.after.trim()}”`] : !c.after.trim() ? ["Xoá:", `“${c.before.trim()}”`] : ["Thay:", `“${c.before.trim()}” bằng “${c.after.trim()}”`];
-  const worst = evidence.flatMap((e) => Object.values(e.checks)).some((k) => k.result !== "dat");
+  const worst = evidence.flatMap((e) => Object.values(e.checks)).some((k) => k.result !== "dat") || evidence.some((e) => e.warnings?.length || (e.quote && e.quoteCheck?.status !== "khop"));
   const page = evidence[0]?.images[0]?.printedPage;
   return (
     <section
@@ -55,6 +55,9 @@ export function ChangeCard({ change: c, anchored, evidence, active, asking, busy
         </>
       )}
       <p className="mt-1.5 text-muted-foreground">{c.reason}</p>
+      {!!c.warnings?.length && (
+        <ul className="mt-2 rounded-lg bg-warn px-3 py-2 text-warn-ink">{c.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
+      )}
       {c.revisionOf && <p className="mt-1 text-xs text-muted-foreground">Sửa lại từ {c.revisionOf}</p>}
       {evidence.length > 0 && (
         <button

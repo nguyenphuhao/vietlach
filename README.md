@@ -62,6 +62,16 @@ Phím tắt: `A` duyệt, `E` trả lời để Claude sửa lại, `R` bác, `U
 | 7 | `kiem-tra-nop` | Kiểm tra trước khi nộp |
 | | `cai-dat`, `dong-bo-web` | Hỗ trợ |
 
+## Ba phép kiểm bằng máy
+
+| Lệnh | Kiểm gì |
+|---|---|
+| `kiem-nguon` | Nguồn có trong OpenAlex, Crossref, DataCite không, thông tin có khớp không, bài có bị rút không |
+| `kiem-trich` | Câu gốc có đúng nguyên văn trong PDF không; câu trong bài có lệch số, chiều, nhân quả so với câu gốc không |
+| tự chạy khi đề xuất sửa | Trước và sau có đổi số, mất trích dẫn, mất từ dè dặt, đảo ý không |
+
+Hai phép sau so chữ, không hiểu nghĩa: chúng chỉ ra chỗ cần đọc lại, không thay được việc đọc. `kiem-nguon` gửi DOI, tên bài, tác giả, năm tới ba dịch vụ trên; nội dung bài của bạn không được gửi đi.
+
 ## Dữ liệu
 
 ```
