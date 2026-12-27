@@ -1,6 +1,6 @@
 # Brainstorm tự động
 
-Ba agent hỏi, trả lời và phản biện nhau từ những gì người viết đã kể, rồi người viết xem lại một lần. Dùng khi họ **chọn**: "làm tự động đi", "tự brainstorm giúp mình", hoặc chọn ở tin đầu. Mặc định vẫn là brainstorm từng phần; giữa chừng đổi cách nào cũng được.
+Ba agent hỏi, trả lời và phản biện nhau từ những gì người viết đã kể, rồi người viết xem lại một lần. Dùng khi họ **chọn**: "làm tự động đi", "tự brainstorm giúp mình", hoặc chọn ở câu "Chọn cách làm" lúc mở phiên. Chưa chọn thì brainstorm từng phần; giữa chừng đổi cách nào cũng được.
 
 Chỉ chạy tới hết dàn ý. Tìm nguồn và viết bài làm như thường.
 

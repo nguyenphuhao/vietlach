@@ -11,7 +11,7 @@ import { traNguon } from "./tra-nguon.mjs";
 
 const HELP = `Cách dùng: node viet-lach.mjs <lệnh>
   buoc-0                     in quy tắc, bài đang làm và link của nó
-  bai <id> [--ten ..] [--nganh ..] [--doc <link Claude Doc>] [--google-doc <ID>] [--drive <ID thư mục bài>] [--sources <ID thư mục Nguồn>] [--han "YYYY-MM-DD HH:MM"] [--buoc 1-7] [--quyen "doc,tai,trinh-duyet,agent,drive"]
+  bai <id> [--ten ..] [--nganh ..] [--doc <link Claude Doc>] [--google-doc <ID>] [--drive <ID thư mục bài>] [--sources <ID thư mục Nguồn>] [--han "YYYY-MM-DD HH:MM"] [--buoc 1-7] [--quyen "doc,tai,trinh-duyet,agent,drive"] [--cach cap|tu-dong]
                              ghi hoặc sửa link của bài, tạo thư mục trên máy, và chuyển sang làm bài đó; bài mới phải có --ten
   kiem-nguon --tac-gia .. --nam .. --ten .. [--doi ..]     nguồn có thật không, có bị rút không
   kiem-trich --pdf <file> --cau "câu gốc" [--bai "câu trong bài"]   câu gốc có đúng nguyên văn không, bài có nói quá không
@@ -48,6 +48,8 @@ async function buoc0() {
     else if (con.late) console.log(`ĐÃ QUA HẠN NỘP${con.days ? ` ${-con.days} ngày` : ""} (${all[0].han}): hỏi người viết bài đã nộp chưa hay được gia hạn.`);
     else console.log(`HẠN NỘP: ${con.days === 0 ? "HÔM NAY" : `còn ${con.days} ngày`} (${all[0].han}).${con.days <= 3 ? " SÁT HẠN: làm theo mục \"Khi sát hạn\"." : ""}`);
     if (all[0].quyen === undefined) console.log("CHƯA XIN QUYỀN: hỏi một lần theo mục \"Xin quyền một lần\".");
+    if (all[0].cach) console.log(`Cách làm đã chọn: ${CACH[all[0].cach] ?? all[0].cach}.`);
+    else if (!(Number(all[0].buoc) > 2)) console.log("CHƯA CHỌN CÁCH LÀM: hỏi theo mục \"Chọn cách làm\".");
     if (!all[0].nganh) console.log("CHƯA CÓ NGÀNH: xác nhận với người viết rồi lưu bằng --nganh.");
     const sources = path.join(folder(all[0].id), "nguon");
     const pdfs = existsSync(sources) ? readdirSync(sources).filter((f) => /\.pdf$/i.test(f)) : [];
@@ -71,6 +73,7 @@ const folder = (id) => path.join(essays, id);
 const makeFolders = (id) => ["de", "nguon", "bang-chung", "bai-nop"].forEach((d) => mkdirSync(path.join(folder(id), d), { recursive: true }));
 
 /** Các việc người viết cho làm mà không hỏi lại, xem skills/tieu-luan/SKILL.md. */
+const CACH = { cap: "làm cặp với AI", "tu-dong": "AI tự đóng nhiều vai, người viết quyết định" };
 const QUYEN = ["doc", "tai", "trinh-duyet", "agent", "drive"];
 
 const realDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
@@ -90,13 +93,14 @@ const daysLeft = (han) => {
 };
 
 function saveEssay() {
-  const { values, positionals: [id] } = flags(["ten", "nganh", "doc", "google-doc", "drive", "sources", "han", "buoc", "quyen"]);
+  const { values, positionals: [id] } = flags(["ten", "nganh", "doc", "google-doc", "drive", "sources", "han", "buoc", "quyen", "cach"]);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id ?? "")) die("ID bài chỉ gồm chữ thường không dấu, số, gạch ngang.");
   if (values.doc && !/^https:\/\/claude\.ai\//.test(values.doc)) die("--doc phải là link claude.ai của Claude Doc.");
   if (values.han && !deadline(values.han)) die('--han phải là ngày có thật, dạng YYYY-MM-DD hoặc "YYYY-MM-DD HH:MM".');
   if (values.buoc && !/^[1-7]$/.test(values.buoc)) die("--buoc từ 1 đến 7.");
   const la = (values.quyen || "").split(",").filter((q) => q && !QUYEN.includes(q));
   if (la.length) die(`--quyen chỉ nhận: ${QUYEN.join(", ")}. Không nhận: ${la.join(", ")}.`);
+  if (values.cach && !CACH[values.cach]) die(`--cach chỉ nhận: ${Object.keys(CACH).join(", ")}.`);
   const file = path.join(essays, `${id}.json`);
   const all = listEssays();
   const old = all.find((e) => e.id === id);

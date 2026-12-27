@@ -56,6 +56,18 @@ Hộp thoại xin phép của Claude Code, của trình duyệt và hộp thoạ
 
 Sau mỗi lần compact, hook luôn nạp lại quy tắc và link của bài. Không thấy phần đó thì chạy lại Bước 0 trước khi làm bất cứ việc gì. Hook báo chưa rõ bài nào thì hỏi người viết.
 
+## Chọn cách làm
+
+Bài mới thì hỏi ở tin đầu, cùng tin xin quyền. Bài cũ thì hỏi khi Bước 0 báo `CHƯA CHỌN CÁCH LÀM`. Hỏi đúng một câu, nêu cả hai lối ngang nhau:
+
+> Bạn muốn làm bài này theo cách nào?
+> 1. **Làm cặp với AI:** mình hỏi từng câu, bạn trả lời dần. Nắm chắc từng ý, nhiều lượt hơn.
+> 2. **AI tự đóng nhiều vai:** bạn kể hết một lần, ba agent hỏi, trả lời, phản biện nhau từ điều bạn kể, rồi bạn xem lại và quyết định. Ít lượt hơn, tốn hạn mức hơn nhiều.
+
+Kèm một câu đề xuất theo tình hình: chưa rõ mình nghĩ gì, hoặc dàn ý đã gần xong, thì cách 1; đã có nhiều điều để kể mà ít thời gian thì cách 2. Lưu bằng `--cach cap` hoặc `--cach tu-dong`. Chưa trả lời thì làm như cách 1, chưa chạy agent nào.
+
+Phiên sau không hỏi lại, chỉ nói một dòng đang làm theo cách nào và đổi được bất cứ lúc nào. Chọn cách 2 mà chưa cho quyền `agent` thì nói ngay là cần quyền đó. Cách làm chỉ áp dụng cho bước brainstorm; ở cả hai cách, người viết vẫn là người chốt.
+
 ## Chưa có bài
 
 **Có đề rồi** (file, link, web lớp) thì đọc trước, chưa hỏi gì. **Chưa có đề** thì hỏi một lần: viết cho ngành hay lĩnh vực nào, môn nào, bài nào, đề ở đâu. Ngành suy ra được từ đề thì chỉ nói mình hiểu là ngành gì để họ sửa. Lưu bằng `--nganh`; ngành quyết định nơi tìm nguồn, loại nguồn mạnh và cách lập luận. Rồi làm liền một mạch, không dừng để hỏi thêm:
@@ -66,9 +78,10 @@ Sau mỗi lần compact, hook luôn nạp lại quy tắc và link của bài. K
    - hạn nộp (còn mấy ngày) và link Doc;
    - ngành mình hiểu, chỗ đề mâu thuẫn hoặc phải hỏi giảng viên gấp, mỗi thứ một dòng;
    - danh sách quyền, mỗi quyền một dòng ngắn, và một câu về những việc vẫn hỏi từng lần;
-   - **một** câu mời trả lời câu dễ nhất trong Doc, và một dòng cho biết có cách khác: "kể hết một lần rồi để Claude tự brainstorm" (chế độ tự động của `viet-lach:dung-lap-luan`).
+   - câu "Chọn cách làm" ở mục trên;
+   - **một** câu mời: làm cặp thì trả lời câu dễ nhất trong Doc, tự động thì kể hết trong một tin.
 
-   Lịch chi tiết khi sát hạn thì ghi vào tab Ghi nhớ, trong tin chỉ nói một câu. Đường dẫn thư mục, cách gọi Claude bằng comment để tin sau. Câu xin quyền không tính vào quy tắc "mỗi lần hỏi một câu".
+   Lịch chi tiết khi sát hạn thì ghi vào tab Ghi nhớ, trong tin chỉ nói một câu. Đường dẫn thư mục, cách gọi Claude bằng comment để tin sau. Câu xin quyền và câu chọn cách làm không tính vào quy tắc "mỗi lần hỏi một câu".
 
 Google Doc, thư mục trên Google Drive chưa cần ở lúc này.
 

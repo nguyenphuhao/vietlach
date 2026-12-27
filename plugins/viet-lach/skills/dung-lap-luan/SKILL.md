@@ -16,13 +16,13 @@ Bước này đã là phần brainstorm. Không gọi thêm skill brainstorming 
 
 ## Hai cách làm
 
-| | Từng phần (mặc định) | Tự động |
+| | Làm cặp, từng phần (`cap`) | Tự động, AI đóng nhiều vai (`tu-dong`) |
 |---|---|---|
 | Người viết | Trả lời dần từng câu | Kể một lần, xem lại một lần |
 | Hợp khi | Muốn nắm từng ý, chưa rõ mình nghĩ gì | Đã có nhiều điều để kể, ít thời gian |
 | Cái giá | Nhiều lượt | Tốn hạn mức hơn, dễ gật cho qua ở lượt xem lại |
 
-Họ chọn tự động thì đọc `references/tu-dong.md` và làm theo đó. Không tự chuyển sang tự động khi họ chưa chọn. Các mục dưới đây là cách từng phần; phần soi ý, phản biện và chốt dùng cho cả hai.
+Bước 0 in cách đã chọn; chưa có thì hỏi theo `viet-lach:tieu-luan`, mục "Chọn cách làm". Đổi cách giữa chừng thì lưu lại bằng `--cach`. Họ chọn tự động thì đọc `references/tu-dong.md` và làm theo đó. Không tự chuyển sang tự động khi họ chưa chọn. Các mục dưới đây là cách từng phần; phần soi ý, phản biện và chốt dùng cho cả hai.
 
 ## Một vòng
 

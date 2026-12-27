@@ -52,7 +52,7 @@ Doc của bài có bốn tab:
 
 Trả lời ngay dưới câu hỏi, comment vào một câu, hoặc nhắn trong chat đều được. Muốn comment tự gọi Claude thì dán link Doc vào chat một lần; không thì trả lời xong nhắn "xem Doc".
 
-**Brainstorm tự động:** đã có nhiều điều để kể mà ít thời gian thì kể hết một lần rồi nhắn "làm tự động đi". Ba agent hỏi, trả lời, phản biện nhau, chỉ dùng điều bạn đã kể; chỗ thiếu để trống và hỏi lại bạn. Bạn xem lại dàn ý rồi mới chốt. Cách này tốn hạn mức hơn.
+**Hai cách làm:** lúc bắt đầu bài, Claude hỏi bạn muốn **làm cặp với AI** (hỏi đáp từng câu) hay để **AI tự đóng nhiều vai** rồi bạn quyết định. Đổi lúc nào cũng được. Ở cách thứ hai, bạn kể hết một lần. Ba agent hỏi, trả lời, phản biện nhau, chỉ dùng điều bạn đã kể; chỗ thiếu để trống và hỏi lại bạn. Bạn xem lại dàn ý rồi mới chốt. Cách này tốn hạn mức hơn.
 
 | Bước | Skill | Việc |
 |---|---|---|

@@ -24,6 +24,10 @@ test("sổ link: thêm, sửa từng trường, bài vừa ghi thành bài đang
   assert.equal(cli("bai", "bai-hai", "--quyen", "").status, 0);
   assert.doesNotMatch(cli("buoc-0").stdout, /CHƯA XIN QUYỀN/);
   assert.match(cli("bai", "bai-hai", "--quyen", "doc,tai").stdout, /"quyen": "doc,tai"/);
+  assert.match(cli("buoc-0").stdout, /CHƯA CHỌN CÁCH LÀM/);
+  assert.notEqual(cli("bai", "bai-hai", "--cach", "la").status, 0);
+  assert.equal(cli("bai", "bai-hai", "--cach", "tu-dong").status, 0);
+  assert.match(cli("buoc-0").stdout, /Cách làm đã chọn: AI tự đóng nhiều vai/);
   const saved = cli("bai", "bai-mot", "--doc", doc, "--buoc", "2").stdout;
   assert.deepEqual(JSON.parse(saved.slice(0, saved.lastIndexOf("}") + 1)), { id: "bai-mot", ten: "Bài một", han: "2027-01-02", doc, buoc: "2" });
   const folder = path.join(tmp, "bai/bai-mot");
