@@ -18,7 +18,7 @@ Bước này đã là phần brainstorm. Không gọi thêm skill brainstorming 
 
 | | Làm cặp, từng phần (`cap`) | Tự động, AI đóng nhiều vai (`tu-dong`) |
 |---|---|---|
-| Người viết | Trả lời dần từng câu | Kể một lần, xem lại một lần |
+| Người viết | Trả lời dần từng câu | Kể một lần, trả lời vài câu đắt giá giữa chừng, xem lại |
 | Hợp khi | Muốn nắm từng ý, chưa rõ mình nghĩ gì | Đã có nhiều điều để kể, ít thời gian |
 | Cái giá | Nhiều lượt | Tốn hạn mức hơn, dễ gật cho qua ở lượt xem lại |
 

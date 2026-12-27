@@ -62,7 +62,7 @@ Bài mới thì hỏi ở tin đầu, cùng tin xin quyền. Bài cũ thì hỏi
 
 > Bạn muốn làm bài này theo cách nào?
 > 1. **Làm cặp với AI:** mình hỏi từng câu, bạn trả lời dần. Nắm chắc từng ý, nhiều lượt hơn.
-> 2. **AI tự đóng nhiều vai:** bạn kể hết một lần, ba agent hỏi, trả lời, phản biện nhau từ điều bạn kể, rồi bạn xem lại và quyết định. Ít lượt hơn, tốn hạn mức hơn nhiều.
+> 2. **AI tự đóng nhiều vai:** bạn kể một lần, ba agent hỏi, trả lời, phản biện nhau từ điều bạn kể. Giữa chừng mình dừng hỏi bạn vài câu quan trọng nhất, cuối cùng bạn xem lại và quyết định. Ít lượt hơn, tốn hạn mức hơn nhiều.
 
 Kèm một câu đề xuất theo tình hình: chưa rõ mình nghĩ gì, hoặc dàn ý đã gần xong, thì cách 1; đã có nhiều điều để kể mà ít thời gian thì cách 2. Lưu bằng `--cach cap` hoặc `--cach tu-dong`. Chưa trả lời thì làm như cách 1, chưa chạy agent nào.
 
