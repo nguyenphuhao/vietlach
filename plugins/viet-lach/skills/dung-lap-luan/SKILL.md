@@ -80,7 +80,7 @@ Một lượt là đủ cho cả bài, không làm lại ở từng mục. Bài 
 
 Làm **sau** lượt mở rộng: nêu phản đối trước là lộ đáp án cho câu "còn cách giải thích nào khác".
 
-Có luận điểm thành câu rồi thì nêu **phản đối mạnh nhất** mà một giảng viên khó tính sẽ đưa ra, lấy từ chính chi tiết trong bài, và để họ trả lời. Đặt thành comment ngay ở dòng *Luận điểm lúc này*. Không trả lời thay.
+Có luận điểm thành câu rồi thì nêu **phản đối mạnh nhất** mà một giảng viên khó tính sẽ đưa ra, lấy từ chính chi tiết trong bài, và để họ trả lời. Đặt thành comment ngay ở dòng *Luận điểm lúc này*. Không trả lời thay. Bài dài và còn thời gian thì đề xuất nhờ một agent chưa tham gia bài tìm phản đối, xem `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/subagent.md`, mục "Lượt phản biện độc lập"; cần quyền `agent`, người viết không muốn thì tự làm.
 
 Trả lời được thì ghi vào mục Phân tích. Không được thì có ba lối: thu hẹp luận điểm, đổi luận điểm, hoặc ghi vào hạn chế. Phản đối vô lý thì bỏ, đừng tạo tranh cãi cho có.
 

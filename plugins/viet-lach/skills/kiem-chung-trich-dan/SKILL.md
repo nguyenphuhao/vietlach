@@ -12,7 +12,7 @@ Làm theo `${CLAUDE_PLUGIN_ROOT}/rules.md` (đọc nếu chưa có trong phiên)
 
 Nguồn là slide, Wikipedia hay blog thì không kiểm tiếp: quay về bước 3 tìm sách hoặc báo cáo khoa học thay.
 
-Từ 4 nguồn trở lên thì chia cho subagent đọc toàn văn, để PDF không chiếm chỗ trong phiên chính: đọc `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/subagent.md`. Kết quả của agent phải kiểm lại bằng máy trước khi ghi vào Doc.
+Từ 4 nguồn trở lên thì chia cho subagent đọc toàn văn, để PDF không chiếm chỗ trong phiên chính: đọc `${CLAUDE_PLUGIN_ROOT}/skills/tieu-luan/references/subagent.md`. Kết quả của agent phải kiểm lại bằng máy trước khi ghi vào Doc. Agent đã tìm nguồn ở bước 3 không kiểm nguồn của chính nó.
 
 1. Đọc bài, lập danh sách mọi câu có trích dẫn, kể cả câu nêu số liệu mà không trích.
 2. Với từng câu, mở **toàn văn** nguồn và tìm đúng đoạn làm căn cứ. Tóm tắt (abstract) không đủ: phần kết quả thường kèm điều kiện mà tóm tắt bỏ qua.

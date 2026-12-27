@@ -1,10 +1,18 @@
 # Chia việc cho subagent
 
-Chỉ cho bước 3 (lấy nguồn), bước 4 (kiểm chứng trích dẫn) và lượt đọc độc lập ở bước 7 (một agent, bài nào cũng mời). **Viết bài luôn làm trong phiên chính**, brainstorm cũng vậy, vì cần mạch trò chuyện và giọng của người viết. Ngoại lệ duy nhất: người viết chọn brainstorm tự động, khi đó theo `${CLAUDE_PLUGIN_ROOT}/skills/dung-lap-luan/references/tu-dong.md` thay cho file này.
+Chỉ cho bước 3 (lấy nguồn), bước 4 (kiểm chứng trích dẫn), lượt phản biện độc lập ở bước 2 (một agent, tuỳ chọn) và lượt đọc độc lập ở bước 7 (một agent, bài nào cũng mời). Các bước khác không giao: đọc đề thì phiên chính phải tự nắm, chụp bằng chứng đã có script. **Viết bài luôn làm trong phiên chính**, brainstorm cũng vậy, vì cần mạch trò chuyện và giọng của người viết. Ngoại lệ duy nhất: người viết chọn brainstorm tự động, khi đó theo `${CLAUDE_PLUGIN_ROOT}/skills/dung-lap-luan/references/tu-dong.md` thay cho file này.
 
 ## Khi nào
 
-Có từ 4 ý cần nguồn, hoặc từ 4 nguồn cần đọc. Ít hơn thì làm thẳng. Tối đa **3 agent một lúc**; nói với người viết trước một câu là sẽ chia mấy agent, mỗi agent lo nguồn nào, vì mỗi agent tốn thêm hạn mức.
+Có từ 4 ý cần nguồn, hoặc từ 4 nguồn cần đọc. Ít hơn thì làm thẳng. Mỗi agent tốn nhiều chỉ để khởi động, nên số agent đi theo lượng việc:
+
+| Ý hoặc nguồn | Số agent |
+|---|---|
+| 4–7 | 1 |
+| 8–12 | 2 |
+| Từ 13 | 3, là mức tối đa một lúc |
+
+Các mốc này là ước lượng. Sát hạn mà cần nhanh hơn thì thêm một agent, vẫn không quá 3. Nói với người viết trước một câu là sẽ chia mấy agent, mỗi agent lo nguồn nào, vì mỗi agent tốn thêm hạn mức.
 
 ## Cho người viết thấy tiến độ
 
@@ -13,6 +21,7 @@ Trước khi giao, hiện danh sách việc ngay trong phiên: mỗi agent một
 ## Chia thế nào
 
 - Bước 3: mỗi agent một nhóm ý gần nhau. Các ý dùng chung nguồn thì về cùng một agent.
+- **Agent nào tìm nguồn thì không tự kiểm nguồn đó ở bước 4.** Đã chọn một bài thì dễ đọc nó theo hướng ủng hộ. Giao cho agent khác, hoặc phiên chính tự kiểm. Brief của người kiểm chỉ có câu trong bài và file nguồn, không kèm nhận xét của người tìm.
 - Bước 4: mỗi agent vài nguồn, đọc toàn văn. Nguồn nói ngược nhau về cùng một ý thì về cùng một agent.
 
 ## Brief cho agent
@@ -41,6 +50,14 @@ Mục **"Cần phiên chính mở"**: phiên chính mở từng link bằng trì
 Ý mà agent không tìm thấy thì phiên chính tìm tiếp theo mục "Chưa tìm thấy nguồn" của `viet-lach:lay-nguon`, từ chỗ agent dừng. Không giao lại nguyên việc cũ cho agent khác.
 
 Chỉ phiên chính ghi vào Doc, một lần cho mỗi nhóm. Đặt đúng bảng theo mức đã làm: vào bảng "đã đọc toàn văn" chỉ khi câu gốc đã khớp máy hoặc đã nhìn trang bằng mắt.
+
+## Lượt phản biện độc lập
+
+Dùng ở bước 2 khi làm cặp, **tuỳ chọn, một lần**, ngay trước khi chốt luận điểm. Phiên chính đã cùng dựng luận điểm nên dễ nương tay, mà lỗi luận điểm tới bước 7 mới lộ thì sửa rất tốn. Bài ngắn hoặc sát hạn thì bỏ, phiên chính tự phản biện như thường. Chế độ tự động đã có người phản biện, không chạy thêm.
+
+- Agent chỉ thấy đề và dàn ý đã ẩn danh. Không thấy cuộc trò chuyện, không biết ý nào là của Claude.
+- Trả về tối đa 3 phản đối, mạnh nhất trước: nhằm vào ý nào, vì sao, chi tiết nào trong dàn ý nói ngược lại hoặc còn thiếu. Không viết sẵn câu trả lời, không lên mạng, không ghi vào đâu.
+- Phiên chính bỏ phản đối vô lý, rồi đưa phản đối mạnh nhất cho người viết trả lời theo `viet-lach:dung-lap-luan`, mục "Phản biện".
 
 ## Lượt đọc độc lập
 
