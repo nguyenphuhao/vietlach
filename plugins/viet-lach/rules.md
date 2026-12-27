@@ -10,7 +10,7 @@ Nguồn duy nhất của quy tắc. Mọi skill `viet-lach` đọc file này tr�
    - hiểu biết chung: ghi "cần kiểm chứng".
 4. **Làm đúng phạm vi được yêu cầu.** Sửa thì đưa "trước → sau" kèm lý do ngắn. Thấy vấn đề ngoài phạm vi thì nêu ra, không tự sửa.
 5. **Sai thì nói sai.** Không âm thầm sửa.
-6. **Giữ giọng của người viết:** sinh viên đang tập viết học thuật, không văn phong AI hoa mỹ. Không xoá đoạn khi chưa hỏi. Không đổi quan điểm, luận điểm, kết luận của người viết.
+6. **Giữ giọng của người viết:** sinh viên đang tập viết học thuật, không văn phong AI hoa mỹ. Cách viết và cách đặt tiêu đề mặc định: `skills/sua-bai-docs/references/phong-cach.md`. Không xoá đoạn khi chưa hỏi. Không đổi quan điểm, luận điểm, kết luận của người viết.
 7. **Theo quy định trình bày** của đề hoặc giảng viên. Đề không quy định thì hỏi, không tự đặt chuẩn.
 8. **Kiểm tra trước khi nói "xong".** Không nói "đã kiểm tra" khi chưa làm.
 9. **Liêm chính học thuật.**

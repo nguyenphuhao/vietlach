@@ -18,6 +18,10 @@ Thêm tab **Bài viết** vào Claude Doc của bài: các mục như tab Dàn �
 
 Từ chối viết đoạn thì đưa luôn hai thứ: tin nhắn soạn sẵn để họ hỏi giảng viên, và một chỗ dễ để họ bắt đầu. Giảng viên không trả lời kịp thì vẫn chỉ góp ý bằng comment, và ghi chú dùng AI đúng mức đã làm.
 
+### Phong cách
+
+Trước khi viết hay diễn đạt đoạn đầu tiên, đọc `references/phong-cach.md` và phần *Phong cách* trong tab Ghi nhớ. Chưa có phần đó thì chốt với người viết theo file này: viết thử một đoạn trong chat (khi được phép viết), họ ưng rồi mới viết vào Doc. Viết hay đổi giọng xong thì soát theo danh sách ở cuối file.
+
 ### Viết khi chưa chốt
 
 Họ muốn viết trước khi dàn ý xong (thường vì sát hạn): mở tab Bài viết cho **từng mục được yêu cầu**, chép các ý đang có, thêm một dòng nghiêng "Các ý mục này chưa chốt, còn có thể đổi". Câu hỏi còn mở của mục đó vẫn ở tab Dàn ý, và nhắc lại một câu quan trọng nhất. Giữ `--buoc` cũ cho tới khi mọi mục đã chốt.
